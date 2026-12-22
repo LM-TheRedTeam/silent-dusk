@@ -1,0 +1,14 @@
+# Art direction — HD pixel side view
+## Khóa phong cách
+Không top-down, isometric, xoay camera, góc chiến đấu riêng, chibi hoặc hình khối giả sprite trong bản thương mại. Tỷ lệ trưởng thành; tóc đen, kính đen, jacket xanh rêu, quần tối và balo là silhouette bắt buộc của Minh. Tỉ lệ sprite Phase 1: ô 128×128, chiều cao hình 110–114px, một pixel asset = một pixel viewport ở 960×540. Căn bàn chân y=122; mặt đất y=428. Phóng theo nearest-neighbour, không trộn pixel density. Bản thử còn cần duyệt animation và nghệ thuật.
+
+## Palette và texture
+Thử bảng tối xanh đen (#121d27), xanh rêu (#59634a), xi măng xanh xám (#68786c), gạch nâu (#996b57), ánh điện vàng (#c5ac78), đèn pin lạnh (#dce8ff). Độ tương phản có đọc silhouette; dấu thời gian, ẩm mốc, rỉ, kính, vải, tường/cửa cũ. Biển hiệu Việt có dấu. Ưu tiên cảnh điện ảnh, mất mát đời thường, không làm thành phố phương Tây đổi tên.
+## Layer
+Sky (0.08), Far (0.20), Near (0.54), architecture (1), gameplay, foreground, lighting, weather. Camera bám ngang smoothing, look-ahead, giới hạn area. CanvasModulate ngày/đêm, PointLight2D, đèn pin, pole occluder, rain layer, phản chiếu tĩnh của mặt đường. Phase 1: chưa fog động, phản xạ vật lý, lá chuyển động, camera shake hoặc zoom/cinematic framing hoàn chỉnh. Thực hiện từng lớp sau review.
+## Animation
+Idle 4, walk 8, run 8, crouch 6, interact 4 frame trong atlas 1024×640. Dùng AnimatedSprite2D, atlas đồng nhất. Thử cảm giác trọng lượng/tiếp xúc đất và tránh trượt chân; animation thương mại cần pass review. Còn climb/jump phù hợp, stumble/hurt/death, melee/aim/shoot/reload/push, open door/loot/eat/drink/heal/sleep/vehicle. Equipment overlays về sau.
+## Audio & presentation
+Rain bed tổng hợp dùng để thử không khí, không dùng như âm thanh đã đạt chuẩn. Bản thương mại cần âm thanh bề mặt, mưa/gió/sấm/côn trùng, cửa, zombie, máy xe, radio/loa, thở/va chạm; âm thanh theo khoảng cách, ambient melancholic minimalist, không nhạc liên tục. UI trầm, dễ đọc, font dấu Việt; không dùng icon rực rỡ. Hỗ trợ độ sáng/cỡ chữ/phụ đề.
+## Quy trình
+Asset gốc PNG, source generator lưu tools; artist pass có palette, material & animation sheet, kiểm tra scale, viền, giấy phép, frame, in-game lighting. Không xem concept art là gameplay sprite. Không đưa asset chưa duyệt hoặc chưa xác nhận giấy phép vào release. Ảnh render kiểm thử thực tế trong docs/previews.

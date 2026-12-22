@@ -1,0 +1,33 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/game_session.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/actors/minh.tscn" id="2"]
+[ext_resource type="Script" path="res://scripts/world/day_night.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/world/weather.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="5"]
+
+[ext_resource type="Script" path="res://scripts/world/ambient_audio.gd" id="6"]
+
+[node name="GameSession" type="Node2D"]
+script = ExtResource("1")
+
+[node name="AreaHost" type="Node2D" parent="."]
+
+[node name="Minh" parent="." instance=ExtResource("2")]
+
+[node name="Lighting" type="CanvasModulate" parent="."]
+color = Color(0.60, 0.65, 0.73, 1)
+script = ExtResource("3")
+
+[node name="Weather" type="CanvasLayer" parent="."]
+layer = 4
+
+[node name="WeatherFX" type="Node2D" parent="Weather"]
+script = ExtResource("4")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+layer = 10
+script = ExtResource("5")
+
+[node name="Ambience" type="AudioStreamPlayer" parent="."]
+script = ExtResource("6")

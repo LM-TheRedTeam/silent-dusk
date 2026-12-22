@@ -1,0 +1,29 @@
+# PROGRESS — 0.1.0 / 22-12-2026
+Current gate: **Phase 0 migration + first Phase 1 Visual Prototype delivered for review. Phase 1 not accepted yet.**
+| System | State | Evidence / limitation |
+|---|---|---|
+| Legacy archive, audit | Implemented / Tested | archive/web-v1 at original commit; old web test passes |
+| Godot project / Main Menu | Implemented / Tested | Godot 4.8 import/boot; menu real render |
+| Side-view Minh / movement / animations | Implemented / Tested (logic) | original art, 5 clips; PC feel and animation polish need review |
+| Vietnamese street and lodging | Implemented / Tested | textures and live render, floor and boundaries, other buildings mostly facades |
+| Camera / parallax | Implemented / Tested (logic + render) | smoothing/lookahead/limits, multiple layers; cinematic tuning pending |
+| Day/night / flashlight / rain / local light | Implemented / Tested (logic + render) | dynamic light, rain; no full weather/fog, dynamic reflections |
+| Two-way area traversal / story interaction | Implemented / Tested | door fade, phone / notice; no persistent entity state |
+| Audio ambience | Partially Implemented | synthetic rain bed, sound-design approval pending |
+| Visual art | Prototype | 11 original PNGs; not final HD commercial asset set; artist/user review required |
+| VI/EN / settings | Partially Implemented / Tested | keys paired, localized menu, settings file; other modules not built |
+| Input | Partially Implemented | keyboard and mapped controller tested in code, no physical controller |
+| Windows .exe | Blocked | export attempted; Windows 4.8 stable templates missing in environment; PCK exported |
+| Steamworks/Steam Deck, save/progression, combat, zombie, NPC, survival, truck, quest, achievements | Not Started | Phase 2+; do not claim integration |
+| Performance | Not Started (target-hardware profiler) | compatibility render via Mesa llvmpipe successful, vsync not supported in virtual driver; no 60 FPS claim |
+
+## QA
+- Legacy `node test.cjs` PASS.
+- Full Godot import, headless menu boot, phase 1 smoke: **25/25** passed (key maps, translation, 7 menu entries, startup, floor, animation, speeds, flashlight, reading/closing note, area transitions, camera limits, rain, parallax, cycle, invalid area).
+- Render QA: actual Compatibility OpenGL 4.5 via Mesa llvmpipe virtual display; menu, room and street captured. Screenshots inspected for readable Vietnamese, silhouette, scene and bounds.
+- Raster dimensions/catalog via verify_assets.py.
+- Export attempted: Windows desktop blocked (missing windows_debug_x86_64.exe and windows_release_x86_64.exe templates); PCK pack generated.
+## Next
+1. User review of art, framing, atmosphere, sprite proportions, movement/animation, street layout; iterate before gameplay scope expansion.
+2. Install 4.8 stable Windows export templates on PC; build and run .exe, test keyboard and hardware controller and profile frame pacing at 720p/1080p.
+3. Improve environment diversity/lighting/fog, animation grounding, sound and accessible settings as requested by review. Approve Phase 1; then begin Phase 2 through tests.

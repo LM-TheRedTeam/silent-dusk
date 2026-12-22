@@ -1,0 +1,30 @@
+extends Node
+# Optional render QA, needs a graphical display and working Compatibility context.
+func _ready() -> void:
+	call_deferred("_capture")
+
+func _capture() -> void:
+	var menu: Control = (load("res://scenes/main/main_menu.tscn") as PackedScene).instantiate()
+	add_child(menu)
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	await RenderingServer.frame_post_draw
+	var folder: String = OS.get_environment("SD_PREVIEW_DIR")
+	if folder.is_empty():
+		folder = "user://"
+	DirAccess.make_dir_recursive_absolute(folder)
+	get_viewport().get_texture().get_image().save_png(folder.path_join("menu.png"))
+	remove_child(menu)
+	menu.queue_free()
+	var scene: SDSession = (load("res://scenes/main/game_session.tscn") as PackedScene).instantiate()
+	add_child(scene)
+	await get_tree().create_timer(0.5).timeout
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(folder.path_join("room.png"))
+	scene.change_area_now(&"street", &"start")
+	scene.player.toggle_flashlight()
+	await get_tree().create_timer(0.5).timeout
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(folder.path_join("street.png"))
+	print("Rendered menu, lodging and street to ", folder)
+	get_tree().quit()

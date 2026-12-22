@@ -1,20 +1,54 @@
-# SILENT DUSK — Hoàng hôn tĩnh lặng
+# SILENT DUSK
+**Hoàng Hôn Tĩnh Lặng** — *Survival has a price. Humanity has another.*
 
-Game web kinh dị sinh tồn pixel nguyên bản của LM. Bối cảnh hư cấu: thị trấn An Bình, miền Nam Việt Nam, năm 1998.
+Original Vietnamese post-apocalyptic side-scrolling survival horror. Commercial indie project targeting Windows and Steam, presently **0.1.0 Visual Prototype**, not a finished game. Lead project: LM — The Red Team.
 
-## Chơi
-GitHub Pages: https://lm-theredteam.github.io/silent-dusk/
+![Actual Godot street preview](docs/previews/street.jpg)
 
-- PC: WASD / mũi tên di chuyển; Shift chạy; E tương tác; F đèn pin; R radio; Tab túi đồ; M bản đồ; Esc tạm dừng.
-- Mobile: joystick ảo, giữ Chạy, nút tương tác, đèn pin, radio, túi đồ và bản đồ. Hỗ trợ cả dọc và ngang.
-- Khám phá 8 địa điểm: nhà bác Tư, tạp hóa, trạm y tế, trường học, đài truyền thanh, bến xe, đình, cà phê.
-- Thu thập vật tư, manh mối, sửa bộ phát và dò tần số để gọi cứu hộ. Có lựa chọn cứu cô Hạnh và hai kết thúc chiến thắng.
-- Sinh vật đi tuần, truy đuổi dựa trên ánh sáng/tiếng động; định tuyến tránh tường. Đói, khát, máu, thể lực, pin, tinh thần, thời gian ngày/đêm.
-- Toàn bộ đồ họa pixel vẽ bằng Canvas; âm thanh tổng hợp Web Audio. Không dùng tài nguyên hoặc game engine bên ngoài.
-- Lưu tiến trình tự động qua localStorage. Mỗi trình duyệt/thiết bị có bản lưu riêng. Khi hết máu hoặc hoàn thành, bản lưu lượt chơi sẽ kết thúc.
+## Chạy trên PC
+1. Cài **Godot 4.8 stable** bản Standard (GDScript), từ https://godotengine.org/download/.
+2. Clone hoặc tải ZIP của repository, giải nén. Trong Godot Project Manager chọn Import → `project.godot` ngay tại thư mục gốc; mở project rồi F5.
+3. Chọn Trò chơi mới. Minh bắt đầu trong nhà trọ; đi tới cửa LỐI RA và nhấn E để ra phố, trở lại cửa nhà trọ để vào. Đọc điện thoại trong phòng và bảng thông báo ngoài phố. T dùng thử chu kỳ sáng/tối.
+4. Menu **Tiếp tục / Tải trò chơi** chưa hoạt động vì chưa có gameplay save system.
 
-## Phạm vi V1.0
-Chương chơi đầu tiên với bản đồ thị trấn, tám nội thất, hai kết thúc chiến thắng và một kết thúc thất bại. Các hệ thống cốt truyện dài, thêm vùng, NPC phức tạp, AI giả giọng nói nâng cao và chế tạo sẽ là nội dung cho bản sau. Không sử dụng địa danh hay vụ việc có thật.
+| Keyboard | Controller | Tác dụng |
+|---|---|---|
+| A/D hoặc ←/→ | Left stick / D-pad | Di chuyển |
+| Shift | RB | Chạy |
+| C / Ctrl | B | Đi khom |
+| E | A | Tương tác |
+| F | X | Đèn pin |
+| T | Y | Preview ngày/đêm |
+| Esc | Start | Tạm dừng |
 
-## Phát triển
-Mở qua máy chủ HTTP tĩnh: `python -m http.server 8000`. Kiểm thử logic: `node test.cjs`.
+Mouse điều khiển menu. Mappings controller có trong code, chưa kiểm trên tay cầm thật.
+
+## Build / QA
+```bash
+godot --headless --path . --editor --import --quit
+godot --headless --path . res://tests/phase1_smoke.tscn
+godot --path . res://tests/render_preview.tscn
+```
+Render test cần graphical display; lưu PNG trong `user://` hoặc thư mục môi trường `SD_PREVIEW_DIR`. Python + Pillow chỉ cần khi tái tạo/kiểm asset: `python tools/build_art.py` và `python tools/verify_assets.py`.
+Để xuất Windows: trong Godot cài Export Templates **đúng 4.8 stable**, Project → Export → Windows Prototype → Export Project. Hoặc:
+```bash
+mkdir -p builds
+godot --headless --path . --export-release "Windows Prototype" builds/SilentDusk.exe
+```
+Phải có cả .exe và .pck nếu preset không embed. Môi trường hiện tại thiếu Windows templates, nên chưa giao build .exe. PCK export thử thành công; không phải chương trình chạy độc lập.
+
+## Cấu trúc
+- scenes/: menu, phiên chơi, hai khu vực, actor Minh.
+- scripts/: app/config, player, world, HUD/menu.
+- assets/: nguyên bản 2D, pixel art sprite sheet, light masks.
+- localization/: VI/EN translation key.
+- tests/, tools/, docs/: QA, art generator, tài liệu audit / preview.
+- Tài liệu gốc: [AGENTS](AGENTS.md), [Game Design](GAME_DESIGN.md), [Art Direction](ART_DIRECTION.md), [Story Bible](STORY_BIBLE.md), [World Design](WORLD_DESIGN.md), [Technical Design](TECHNICAL_DESIGN.md), [Asset Registry](ASSET_REGISTRY.md), [Roadmap](ROADMAP.md), [Progress](PROGRESS.md), [Changelog](CHANGELOG.md).
+
+[Web prototype cũ được lưu nguyên tại archive/web-v1](https://github.com/LM-TheRedTeam/silent-dusk/tree/archive/web-v1). Không duy trì Phaser/song song. Website Pages không còn là mục tiêu chính.
+
+## Current screenshots
+![Menu render](docs/previews/menu.jpg)
+![Room render](docs/previews/room.jpg)
+
+Đồ họa chưa được chủ dự án duyệt, chưa đạt chuẩn thương mại cuối cùng. Không combat, zombie, inventory, xe tải hay lưu tiến độ gameplay ở build hình ảnh này; xem PROGRESS.md.

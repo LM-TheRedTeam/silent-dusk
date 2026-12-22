@@ -1,0 +1,12 @@
+# World design
+## World topology (concept)
+Thiết kế region thủ công có thể trở lại, tuyến kết nối bằng xe tải + đường đi bộ; không tuyến vượt màn cố định. Quan tâm hẻm, nội thất, tầng/lầu/sân thượng/tầng hầm qua scene cửa và cầu thang. 6–8 vùng là mục tiêu tham khảo, không cam kết production. Các cụm dự kiến: đô thị/khu trọ và chợ; khu sơ tán; quốc lộ/nhà nghỉ; quê, ruộng, kênh và cầu; công nghiệp; vành đai/rừng cao su; vùng kết truyện. Vị trí cụ thể chốt khi map blockout.
+Kiến trúc: nhà ống/cấp bốn/khu trọ/chung cư, hẻm, chợ/tiệm/cà phê/cơm/nhậu/bánh mì, nhà nghỉ, xăng, trường/bệnh viện/đồn công an, xưởng, kênh/rạch. Props: biển dấu Việt, xe máy/tải, cột/dây điện, quạt, ghế nhựa, bàn thờ, lịch/mâm cơm, loa, cửa sắt/cửa cuốn.
+## Implemented prototype
+- Nhà trọ An Bình (1280×540), một phòng cutaway, giường, cửa, quạt, lịch 2032, bảng thông báo, điện thoại (ký ức tin nhắn). Cửa x145 → phố.
+- Phố ven quốc lộ (3520×540), nhà mặt phố, tiệm tạp hóa/cà phê/sửa xe, xe máy, băng ghế, cột, dây điện, trời và cảnh xa. Cửa x489 → phòng trọ; bảng thông báo x1180. Các facade khác mới là art, không phải nội thất hoàn chỉnh. Có biển NHÀ NGHỈ LÊ MINH, chưa thành khu vực chơi.
+## Easter egg / future
+**NHÀ NGHỈ LÊ MINH**: ven quốc lộ, neon cũ, lễ tân, bãi xe, hành lang/phòng/cầu thang/sân thượng/sổ khách/kho; nơi trú tạm của tài xế/gia đình/tị nạn. Quest “Vị Khách Cuối Cùng”.
+**KHU CÔNG NGHIỆP THE RED TEAM** / **THE RED TEAM INDUSTRIAL PARK**: cổng/logo, nhà máy/kho/xưởng cơ khí/văn phòng/nhà ăn/bãi container/xe tải, điện, bảo vệ/xử lý nước/hầm kỹ thuật; phụ tùng, dầu, công cụ và tranh giành tài nguyên. Quest “Ca Làm Cuối”. Không làm căn cứ/cơ sở sản xuất.
+## World state contract (planned)
+Stable IDs cho area/entity, loot collected, doors, NPC known/left/dead/hostile, zombie dead, event time, vehicle, quest and consequence memory. Scene loading không reset world; procedural chỉ phụ trợ loot/sự kiện, không làm bản đồ vô hồn. Phase 1 chỉ chuyển scene và giữ player/light/time khi quay lại trong phiên, chưa lưu gameplay persistent.

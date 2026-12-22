@@ -1,0 +1,146 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/area.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/interaction.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/lighting/glow.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/environment/sky.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/environment/far.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/environment/near.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/environment/street.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/environment/foreground.png" id="8"]
+
+[sub_resource type="RectangleShape2D" id="Ground"]
+size = Vector2(3520, 36)
+
+[sub_resource type="RectangleShape2D" id="Wall"]
+size = Vector2(30, 540)
+
+[sub_resource type="OccluderPolygon2D" id="PoleOccluder"]
+polygon = PackedVector2Array(-4, -326, 4, -326, 4, 0, -4, 0)
+
+[node name="Street" type="Node2D"]
+script = ExtResource("1")
+area_id = &"street"
+world_width = 3520
+interior = false
+location_key = &"AREA_STREET"
+
+[node name="Sky" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.08, 0)
+z_index = -30
+
+[node name="Art" type="Sprite2D" parent="Sky"]
+texture = ExtResource("4")
+centered = false
+texture_filter = 1
+
+[node name="Far" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.2, 0)
+z_index = -20
+
+[node name="Art" type="Sprite2D" parent="Far"]
+texture = ExtResource("5")
+centered = false
+texture_filter = 1
+
+[node name="Near" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.54, 0)
+z_index = -10
+
+[node name="Art" type="Sprite2D" parent="Near"]
+texture = ExtResource("6")
+centered = false
+texture_filter = 1
+
+[node name="Architecture" type="Sprite2D" parent="."]
+texture = ExtResource("7")
+centered = false
+texture_filter = 1
+z_index = 0
+
+[node name="Foreground" type="Sprite2D" parent="."]
+texture = ExtResource("8")
+centered = false
+texture_filter = 1
+z_index = 15
+
+[node name="Ground" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 2
+[node name="Collision" type="CollisionShape2D" parent="Ground"]
+position = Vector2(1760.0, 446)
+shape = SubResource("Ground")
+
+[node name="LeftBoundary" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 2
+[node name="Collision" type="CollisionShape2D" parent="LeftBoundary"]
+position = Vector2(0, 270)
+shape = SubResource("Wall")
+
+[node name="RightBoundary" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 2
+[node name="Collision" type="CollisionShape2D" parent="RightBoundary"]
+position = Vector2(3520, 270)
+shape = SubResource("Wall")
+
+[node name="Spawns" type="Node2D" parent="."]
+[node name="start" type="Marker2D" parent="Spawns"]
+position = Vector2(530, 427)
+[node name="return_door" type="Marker2D" parent="Spawns"]
+position = Vector2(570, 427)
+
+[node name="Interactions" type="Node2D" parent="."]
+[node name="Lodging" type="Marker2D" parent="Interactions"]
+position = Vector2(489, 427)
+script = ExtResource("2")
+prompt_key = &"DOOR_IN"
+target_area = &"rental_room"
+target_spawn = &"from_street"
+[node name="Notice" type="Marker2D" parent="Interactions"]
+position = Vector2(1180, 427)
+script = ExtResource("2")
+prompt_key = &"STREET_NOTE"
+narrative_key = &"STREET_NOTE_TEXT"
+
+[node name="LocalLight0" type="PointLight2D" parent="."]
+position = Vector2(480, 190)
+color = Color(1, 0.66, 0.34, 1)
+energy = 0.7
+texture_scale = 1.8
+texture = ExtResource("3")
+
+[node name="LocalLight1" type="PointLight2D" parent="."]
+position = Vector2(1100, 188)
+color = Color(0.75, 0.95, 0.88, 1)
+energy = 0.7
+texture_scale = 1.65
+texture = ExtResource("3")
+
+[node name="LocalLight2" type="PointLight2D" parent="."]
+position = Vector2(2750, 183)
+color = Color(1, 0.4, 0.29, 1)
+energy = 0.7
+texture_scale = 1.7
+texture = ExtResource("3")
+
+[node name="PoleShadow0" type="LightOccluder2D" parent="."]
+position = Vector2(306, 428)
+occluder = SubResource("PoleOccluder")
+
+[node name="PoleShadow1" type="LightOccluder2D" parent="."]
+position = Vector2(873, 428)
+occluder = SubResource("PoleOccluder")
+
+[node name="PoleShadow2" type="LightOccluder2D" parent="."]
+position = Vector2(1548, 428)
+occluder = SubResource("PoleOccluder")
+
+[node name="PoleShadow3" type="LightOccluder2D" parent="."]
+position = Vector2(2207, 428)
+occluder = SubResource("PoleOccluder")
+
+[node name="PoleShadow4" type="LightOccluder2D" parent="."]
+position = Vector2(2992, 428)
+occluder = SubResource("PoleOccluder")

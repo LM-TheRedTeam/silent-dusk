@@ -1,0 +1,170 @@
+{
+  "MENU_SUBTITLE": {
+    "vi": "HOÀNG HÔN TĨNH LẶNG",
+    "en": "SOUTHERN VIETNAM • 2032"
+  },
+  "TAGLINE": {
+    "vi": "Sống sót có cái giá của nó. Giữ lại nhân tính cũng vậy.",
+    "en": "Survival has a price. Humanity has another."
+  },
+  "MENU_NEW": {
+    "vi": "Trò chơi mới",
+    "en": "New game"
+  },
+  "MENU_CONTINUE": {
+    "vi": "Tiếp tục",
+    "en": "Continue"
+  },
+  "MENU_LOAD": {
+    "vi": "Tải trò chơi",
+    "en": "Load game"
+  },
+  "MENU_SETTINGS": {
+    "vi": "Cài đặt",
+    "en": "Settings"
+  },
+  "MENU_GUIDE": {
+    "vi": "Hướng dẫn",
+    "en": "Controls"
+  },
+  "MENU_CREDITS": {
+    "vi": "Credits",
+    "en": "Credits"
+  },
+  "MENU_QUIT": {
+    "vi": "Thoát game",
+    "en": "Quit"
+  },
+  "PROTOTYPE": {
+    "vi": "BẢN THỬ NGHIỆM HÌNH ẢNH • 0.1.0",
+    "en": "VISUAL PROTOTYPE • 0.1.0"
+  },
+  "SAVE_UNAVAILABLE": {
+    "vi": "Lưu tiến độ sẽ được triển khai ở Phase 2.",
+    "en": "Progress saving is planned for Phase 2."
+  },
+  "LANGUAGE": {
+    "vi": "Ngôn ngữ",
+    "en": "Language"
+  },
+  "RAIN": {
+    "vi": "Hiệu ứng mưa",
+    "en": "Rain effects"
+  },
+  "BRIGHTNESS": {
+    "vi": "Độ sáng",
+    "en": "Brightness"
+  },
+  "VOLUME": {
+    "vi": "Âm lượng tổng",
+    "en": "Master volume"
+  },
+  "FULLSCREEN": {
+    "vi": "Toàn màn hình",
+    "en": "Fullscreen"
+  },
+  "BACK": {
+    "vi": "Quay lại",
+    "en": "Back"
+  },
+  "ON": {
+    "vi": "Bật",
+    "en": "On"
+  },
+  "OFF": {
+    "vi": "Tắt",
+    "en": "Off"
+  },
+  "GUIDE_BODY": {
+    "vi": "A / D hoặc ← / →  ·  Di chuyển\nShift  ·  Chạy\nC  ·  Đi khom\nE  ·  Tương tác / cửa\nF  ·  Đèn pin\nT  ·  Đổi ngày / đêm (thử nghiệm)\nEsc  ·  Tạm dừng\n\nTay cầm: cần trái / D-pad, RB chạy, B khom, A tương tác, X đèn pin, Y đổi thời gian, Start tạm dừng.",
+    "en": "A / D or ← / →  ·  Move\nShift  ·  Sprint\nC  ·  Crouch\nE  ·  Interact / door\nF  ·  Flashlight\nT  ·  Preview day/night\nEsc  ·  Pause\n\nController: left stick / D-pad, RB sprint, B crouch, A interact, X flashlight, Y time preview, Start pause."
+  },
+  "CREDITS_BODY": {
+    "vi": "Một dự án game độc lập của LM — The Red Team.\nBối cảnh, nhân vật và hình ảnh prototype được phát triển riêng cho Silent Dusk.",
+    "en": "An indie game project by LM — The Red Team.\nOriginal setting, characters and prototype artwork developed for Silent Dusk."
+  },
+  "AREA_ROOM": {
+    "vi": "NHÀ TRỌ AN BÌNH",
+    "en": "AN BINH LODGING"
+  },
+  "AREA_STREET": {
+    "vi": "KHU PHỐ VEN QUỐC LỘ",
+    "en": "HIGHWAY NEIGHBOURHOOD"
+  },
+  "STORY_DATE": {
+    "vi": "Miền Nam Việt Nam · 2032",
+    "en": "Southern Vietnam · 2032"
+  },
+  "CHAPTER": {
+    "vi": "NGÀY KHÔNG CÒN AI",
+    "en": "THE DAY NO ONE REMAINED"
+  },
+  "INTRO": {
+    "vi": "Điện thoại hết pin. Bên ngoài, mọi thứ im ắng đến lạ.",
+    "en": "The phone is dead. Outside, the silence feels wrong."
+  },
+  "DOOR_OUT": {
+    "vi": "Ra đường",
+    "en": "Go outside"
+  },
+  "DOOR_IN": {
+    "vi": "Vào phòng trọ",
+    "en": "Enter lodging"
+  },
+  "PHONE": {
+    "vi": "Xem điện thoại",
+    "en": "Look at phone"
+  },
+  "PHONE_TEXT": {
+    "vi": "Tin nhắn cuối cùng Minh còn nhớ:\n“Em đang ở khu sơ tán. Đừng về nhà tìm em. Nếu anh còn sống, hãy đến đó. Em đợi anh.”",
+    "en": "The last message Minh remembers:\n“I’m at the evacuation centre. Don’t go home looking for me. If you’re alive, come here. I’ll be waiting.”"
+  },
+  "STREET_NOTE": {
+    "vi": "Biển thông báo",
+    "en": "Read notice"
+  },
+  "STREET_NOTE_TEXT": {
+    "vi": "THÔNG BÁO: Tuyến đường về khu sơ tán bị gián đoạn. Người dân không tự ý di chuyển.",
+    "en": "NOTICE: The route to the evacuation centre has been disrupted. Residents are advised not to travel."
+  },
+  "PAUSED": {
+    "vi": "TẠM DỪNG",
+    "en": "PAUSED"
+  },
+  "RESUME": {
+    "vi": "Tiếp tục",
+    "en": "Resume"
+  },
+  "RETURN_MENU": {
+    "vi": "Về menu chính",
+    "en": "Main menu"
+  },
+  "LIGHT_ON": {
+    "vi": "Đèn pin · bật",
+    "en": "Flashlight · on"
+  },
+  "LIGHT_OFF": {
+    "vi": "Đèn pin · tắt",
+    "en": "Flashlight · off"
+  },
+  "PROMPT": {
+    "vi": "E / A  ·  %s",
+    "en": "E / A  ·  %s"
+  },
+  "CLOSE_NOTE": {
+    "vi": "E / A  ·  Đóng",
+    "en": "E / A  ·  Close"
+  },
+  "DAY": {
+    "vi": "BAN NGÀY",
+    "en": "DAY"
+  },
+  "DUSK": {
+    "vi": "HOÀNG HÔN",
+    "en": "DUSK"
+  },
+  "NIGHT": {
+    "vi": "BAN ĐÊM",
+    "en": "NIGHT"
+  }
+}

@@ -1,0 +1,24 @@
+class_name SDLocation
+extends Node2D
+
+@export var area_id: StringName
+@export var world_width: int = 3520
+@export var interior: bool = false
+@export var location_key: StringName
+@export var spawn_default: Vector2 = Vector2(290, 427)
+
+func spawn_point(marker: StringName) -> Vector2:
+	var node: Marker2D = get_node_or_null(NodePath("Spawns/" + String(marker))) as Marker2D
+	return node.global_position if node != null else spawn_default
+
+func nearest_interaction(player: MinhController) -> SDInteraction:
+	var closest: SDInteraction = null
+	var distance: float = 76.0
+	for child: Node in $Interactions.get_children():
+		var point: SDInteraction = child as SDInteraction
+		if point != null:
+			var d: float = absf(point.global_position.x - player.global_position.x)
+			if d <= distance:
+				closest = point
+				distance = d
+	return closest

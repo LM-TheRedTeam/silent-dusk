@@ -1,0 +1,97 @@
+class_name MinhController
+extends CharacterBody2D
+
+const WALK_SPEED: float = 126.0
+const RUN_SPEED: float = 225.0
+const CROUCH_SPEED: float = 67.0
+const GRAVITY: float = 1250.0
+const FRAME_SIZE: Vector2i = Vector2i(128, 128)
+const ATLAS: Texture2D = preload("res://assets/characters/minh_atlas.png")
+
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var camera: Camera2D = $Camera2D
+@onready var torch: PointLight2D = $Flashlight
+var facing: int = 1
+var input_enabled: bool = true
+var interacting: float = 0.0
+var flashlight_enabled: bool = false
+var look_ahead: float = 0.0
+
+func _ready() -> void:
+	var frames: SpriteFrames = SpriteFrames.new()
+	frames.remove_animation("default")
+	_add_animation(frames, &"idle", 0, 4, 3.0, true)
+	_add_animation(frames, &"walk", 1, 8, 8.8, true)
+	_add_animation(frames, &"run", 2, 8, 13.0, true)
+	_add_animation(frames, &"crouch", 3, 6, 7.0, true)
+	_add_animation(frames, &"interact", 4, 4, 9.0, false)
+	sprite.sprite_frames = frames
+	sprite.play(&"idle")
+	_refresh_torch()
+
+func _add_animation(frames: SpriteFrames, name: StringName, row: int, count: int, fps: float, loop: bool) -> void:
+	frames.add_animation(name)
+	frames.set_animation_speed(name, fps)
+	frames.set_animation_loop(name, loop)
+	for i: int in range(count):
+		var texture: AtlasTexture = AtlasTexture.new()
+		texture.atlas = ATLAS
+		texture.region = Rect2(i * FRAME_SIZE.x, row * FRAME_SIZE.y, FRAME_SIZE.x, FRAME_SIZE.y)
+		frames.add_frame(name, texture)
+
+func _physics_process(delta: float) -> void:
+	var direction: float = Input.get_axis("move_left", "move_right") if input_enabled else 0.0
+	var crouch: bool = input_enabled and Input.is_action_pressed("crouch")
+	var run: bool = input_enabled and Input.is_action_pressed("sprint") and not crouch
+	var speed: float = CROUCH_SPEED if crouch else (RUN_SPEED if run else WALK_SPEED)
+	interacting = maxf(0.0, interacting - delta)
+	if interacting > 0.0:
+		direction = 0.0
+	velocity.x = move_toward(velocity.x, direction * speed, 1050.0 * delta)
+	if not is_on_floor():
+		velocity.y += GRAVITY * delta
+	else:
+		velocity.y = 0.0
+	move_and_slide()
+	if absf(direction) > 0.1:
+		facing = 1 if direction > 0 else -1
+	sprite.flip_h = facing < 0
+	_refresh_torch()
+	if interacting > 0.0:
+		_play(&"interact")
+	elif absf(velocity.x) > 8.0:
+		_play(&"crouch" if crouch else (&"run" if run else &"walk"))
+	elif crouch:
+		_play(&"crouch")
+		sprite.pause()
+	else:
+		_play(&"idle")
+	look_ahead = lerpf(look_ahead, float(facing) * 65.0 if absf(velocity.x) > 12.0 else 0.0, minf(delta * 4.0, 1.0))
+	camera.offset.x = look_ahead
+
+func _play(name: StringName) -> void:
+	if sprite.animation != name or not sprite.is_playing():
+		sprite.play(name)
+
+func toggle_flashlight() -> void:
+	flashlight_enabled = not flashlight_enabled
+	_refresh_torch()
+
+func _refresh_torch() -> void:
+	torch.enabled = flashlight_enabled
+	torch.rotation = 0.0 if facing > 0 else PI
+	torch.position.x = 12.0 * facing
+
+func play_interaction() -> void:
+	interacting = 0.45
+	sprite.stop()
+	sprite.play(&"interact")
+
+func configure_camera(width: int) -> void:
+	camera.limit_left = 0
+	camera.limit_right = width
+	camera.limit_top = 0
+	camera.limit_bottom = 540
+	camera.offset = Vector2.ZERO
+	look_ahead = 0.0
+	camera.reset_smoothing()

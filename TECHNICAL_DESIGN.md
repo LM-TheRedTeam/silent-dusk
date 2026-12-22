@@ -1,0 +1,16 @@
+# Technical design
+Godot 4.8 stable, Compatibility, typed GDScript, 960×540 viewport, nearest texture. Windows x86_64 preset; desktop first. Godot project tại repository root. Không cần Python để chạy.
+## Phase 1 architecture
+- App autoload: InputMap keyboard/gamepad, Translation từ JSON, preferences ConfigFile `user://settings.cfg`.
+- MainMenu Control, SDUI style helpers, SDHUD CanvasLayer; luồng navigation và panel đọc tin nhắn. Continue/Load disabled có thông báo, không phải hệ thống save.
+- SDSession giữ MinhController, area host, HUD, SDDayNight, SDWeather, SDAmbience. SDLocation scene chứa layers, floor, boundaries, Spawns, Interactions. SDInteraction Marker2D keyed by translation, link target/spawn; chọn điểm trong 76px.
+- Minh CharacterBody2D + AnimatedSprite2D atlas + Camera2D smoothing và look-ahead + PointLight2D. Collision x/y, gravity, acceleration. InputMap có action keyboard và joy; phần cứng chưa kiểm.
+- Scene transfer unload scene cũ, spawn theo marker, giữ player/cycle, crossfade. Lighting CanvasModulate and light nodes; Weather screen overlay per delta; rain audio generated runtime.
+- JSON localization VI/EN; bản dịch nạp lúc boot. Không hardcode text gameplay trong script ngoài brand và lựa chọn tên ngôn ngữ. Sign Việt là artwork diegetic.
+- Tests: headless smoke scene và optional real-render scene; asset dimensions / catalog Python.
+## Module contract (planned)
+AnimationController, CombatSystem, HealthSystem, SurvivalSystem, MentalStateSystem; Inventory/Equipment/Crafting; InteractionSystem mở rộng; ZombieAI và NPCController; NPCMemorySystem, Dialogue, Quest, Consequence; WorldManager, WorldState, AreaStreaming; VehicleController/Upgrade; Lighting/Weather/DayNight/Audio; SaveManager, Input/Localization, AchievementManager, UIManager. Tách khi có feature thực, không tạo module rỗng giả hoàn thành. Resources, signals, stable IDs, typed enums.
+## Save (Phase 2+)
+Serialize có schema_version, player, inventory, equipment, mental, vehicle, quest, choices, world (areas/entity IDs, flags, NPC memory), pending consequences. Multiple slots, autosave/manual ở thời điểm an toàn; temp file/atomic rename, backup và xác nhận xóa; migration schema, validate corruption, Steam Cloud sau. Không lưu trên IndexedDB desktop.
+## Steam & shipping
+Internal achievement IDs, Cloud slots, Overlay, Rich Presence, controller, Deck, localization, crash logging, Windows demo and release presets. Steamworks cần SDK/plugin, App ID, tài khoản và thử nghiệm store: **Not Started**, không giả lập thành tích tích hợp. Web export tùy chọn (không gameplay song song Phaser). Target 60FPS PC; profile tải texture/light/particles/AI/audio/memory/scene/save thật trước khẳng định.
