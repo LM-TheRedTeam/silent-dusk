@@ -8,3 +8,5 @@ extends Marker2D
 
 func is_door() -> bool:
 	return not target_area.is_empty()
+@export var record_evidence: bool = false
+@export var thought_key: StringName

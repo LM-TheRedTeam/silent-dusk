@@ -12,6 +12,8 @@ layout = {
 "environment/street.png": (3520,540),
 "environment/foreground.png": (3520,540),
 "environment/rental_room.png": (1280,540),
+"environment/evidence_room.png": (1280,540),
+"environment/evidence_street.png": (3520,540),
 "lighting/flashlight.png": (512,256),
 "lighting/glow.png": (192,192),
 "ui/menu_backdrop.png": (960,540),

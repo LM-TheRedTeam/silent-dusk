@@ -36,8 +36,8 @@
     "en": "Quit"
   },
   "PROTOTYPE": {
-    "vi": "BẢN THỬ NGHIỆM HÌNH ẢNH • 0.1.2",
-    "en": "VISUAL PROTOTYPE • 0.1.2"
+    "vi": "BẢN THỬ NGHIỆM • 0.1.3",
+    "en": "PROTOTYPE • 0.1.3"
   },
   "SAVE_UNAVAILABLE": {
     "vi": "Lưu tiến độ sẽ được triển khai ở Phase 2.",
@@ -76,8 +76,8 @@
     "en": "Off"
   },
   "GUIDE_BODY": {
-    "vi": "A / D hoặc ← / →  ·  Di chuyển\nShift  ·  Chạy\nC  ·  Đi khom\nE  ·  Tương tác / cửa\nF  ·  Đèn pin\nT  ·  Đổi ngày / đêm (thử nghiệm)\nEsc  ·  Tạm dừng\n\nTay cầm: cần trái / D-pad, RB chạy, B khom, A tương tác, X đèn pin, Y đổi thời gian, Start tạm dừng.",
-    "en": "A / D or ← / →  ·  Move\nShift  ·  Sprint\nC  ·  Crouch\nE  ·  Interact / door\nF  ·  Flashlight\nT  ·  Preview day/night\nEsc  ·  Pause\n\nController: left stick / D-pad, RB sprint, B crouch, A interact, X flashlight, Y time preview, Start pause."
+    "vi": "A / D hoặc ← / →  ·  Di chuyển\nShift  ·  Chạy\nC  ·  Đi khom\nE  ·  Tương tác / cửa\nF  ·  Đèn pin\nT  ·  Đổi ngày / đêm (thử nghiệm)\nEsc  ·  Tạm dừng\n\nTay cầm: cần trái / D-pad, RB chạy, B khom, A tương tác, X đèn pin, Y đổi thời gian, Start tạm dừng.\nJ / BACK  ·  Sổ ghi chép",
+    "en": "A / D or ← / →  ·  Move\nShift  ·  Sprint\nC  ·  Crouch\nE  ·  Interact / door\nF  ·  Flashlight\nT  ·  Preview day/night\nEsc  ·  Pause\n\nController: left stick / D-pad, RB sprint, B crouch, A interact, X flashlight, Y time preview, Start pause.\nJ / BACK  ·  Field notes"
   },
   "CREDITS_BODY": {
     "vi": "Một dự án game độc lập của LM — The Red Team.\nBối cảnh, nhân vật và hình ảnh prototype được phát triển riêng cho Silent Dusk.",
@@ -100,8 +100,8 @@
     "en": "THE DAY NO ONE REMAINED"
   },
   "INTRO": {
-    "vi": "Điện thoại hết pin. Bên ngoài, mọi thứ im ắng đến lạ.",
-    "en": "The phone is dead. Outside, the silence feels wrong."
+    "vi": "Mình ngủ bao lâu rồi? Điện thoại hết pin. Im ắng quá.",
+    "en": "How long was I out? Phone’s dead. It’s too quiet."
   },
   "DOOR_OUT": {
     "vi": "Ra đường",
@@ -116,16 +116,16 @@
     "en": "Look at phone"
   },
   "PHONE_TEXT": {
-    "vi": "Tin nhắn cuối cùng Minh còn nhớ:\n“Em đang ở khu sơ tán. Đừng về nhà tìm em. Nếu anh còn sống, hãy đến đó. Em đợi anh.”",
-    "en": "The last message Minh remembers:\n“I’m at the evacuation centre. Don’t go home looking for me. If you’re alive, come here. I’ll be waiting.”"
+    "vi": "Tin nhắn cuối cùng Minh còn nhớ — 22/08/2032, 19:41\n\n“Em đang ở khu sơ tán. Đừng về nhà tìm em. Nếu anh còn sống, hãy đến đó. Em đợi anh.”",
+    "en": "The last message Minh remembers — 22 Aug 2032, 19:41\n\n“I’m at the evacuation centre. Don’t go home looking for me. If you’re alive, come here. I’ll be waiting.”"
   },
   "STREET_NOTE": {
     "vi": "Biển thông báo",
     "en": "Read notice"
   },
   "STREET_NOTE_TEXT": {
-    "vi": "THÔNG BÁO: Tuyến đường về khu sơ tán bị gián đoạn. Người dân không tự ý di chuyển.",
-    "en": "NOTICE: The route to the evacuation centre has been disrupted. Residents are advised not to travel."
+    "vi": "THÔNG BÁO KHẨN · 23/08/2032\n\nTuyến đường về khu sơ tán bị gián đoạn. Tạm ngưng tiếp nhận người dân tại điểm tập trung cũ. Chờ thông báo tiếp theo.",
+    "en": "EMERGENCY NOTICE · 23 Aug 2032\n\nThe route to the evacuation centre is disrupted. Admissions at the former assembly point are suspended. Await further instructions."
   },
   "PAUSED": {
     "vi": "TẠM DỪNG",
@@ -166,5 +166,93 @@
   "NIGHT": {
     "vi": "BAN ĐÊM",
     "en": "NIGHT"
+  },
+  "RECEIPT": {
+    "vi": "Xem biên nhận phòng",
+    "en": "Read room receipt"
+  },
+  "RECEIPT_TEXT": {
+    "vi": "NHÀ TRỌ AN BÌNH · PHIẾU THU\n22/08/2032 · Phòng 02\nNguyễn Minh · 1 đêm · Đã thanh toán\nGhi tay: Xe để bên tiệm sửa xe.",
+    "en": "AN BINH LODGING · PAYMENT RECEIPT\n22 Aug 2032 · Room 02\nNguyen Minh · 1 night · Paid\nHandwritten: Truck at the repair shop."
+  },
+  "REPAIR": {
+    "vi": "Xem phiếu sửa xe",
+    "en": "Read repair ticket"
+  },
+  "REPAIR_TEXT": {
+    "vi": "PHIẾU NHẬN XE · 22/08/2032\nKhách: Nguyễn Minh · Xe tải\nHạng mục: Kiểm tra rò nước làm mát, máy nóng bất thường.\nTình trạng: Chờ phụ tùng. Chưa giao xe.",
+    "en": "REPAIR TICKET · 22 Aug 2032\nCustomer: Nguyen Minh · Truck\nWork: Check coolant leak and overheating.\nStatus: Awaiting parts. Vehicle not released."
+  },
+  "DELIVERY": {
+    "vi": "Xem phiếu giao hàng",
+    "en": "Read delivery slip"
+  },
+  "DELIVERY_TEXT": {
+    "vi": "PHIẾU GIAO HÀNG · 22/08/2032\nTài xế: Nguyễn Minh\nHàng: thực phẩm đóng gói, thùng giấy.\nGhi tay: Đường bị chặn. Báo điều phối chưa giao được.",
+    "en": "DELIVERY SLIP · 22 Aug 2032\nDriver: Nguyen Minh\nCargo: Packaged food, cardboard cartons.\nHandwritten: Road blocked. Dispatch notified; delivery pending."
+  },
+  "MEDICINE": {
+    "vi": "Kiểm tra thuốc và nước",
+    "en": "Inspect medicine and water"
+  },
+  "MEDICINE_TEXT": {
+    "vi": "Hai vỉ thuốc hạ sốt, một chai nước đã mở và hộp cháo ăn dở. Không có toa thuốc hay kết quả xét nghiệm.",
+    "en": "Two blister packs of fever medicine, an opened bottle of water and a half-eaten bowl of porridge. No prescription or test results."
+  },
+  "NEWS_EARLY": {
+    "vi": "Đọc tờ báo cũ",
+    "en": "Read old newspaper"
+  },
+  "NEWS_EARLY_TEXT": {
+    "vi": "BÁO SÁNG · 12/08/2032\nGHI NHẬN CA SỐT BẤT THƯỜNG\nMột số cơ sở y tế ghi nhận bệnh nhân sốt, mất ngủ kéo dài. Nguyên nhân đang được xác minh.",
+    "en": "MORNING NEWS · 12 Aug 2032\nUNUSUAL FEVER CASES REPORTED\nSeveral clinics report patients experiencing fever and prolonged insomnia. The cause remains under investigation."
+  },
+  "NEWS_LATE": {
+    "vi": "Đọc báo bỏ lại",
+    "en": "Read discarded newspaper"
+  },
+  "NEWS_LATE_TEXT": {
+    "vi": "BÁO SÁNG · 21/08/2032\nNHIỀU TUYẾN ĐƯỜNG TẠM ĐÓNG\nCác điểm khám bệnh quá tải. Một số chuyến xe khách tạm ngừng hoạt động. Người dân được khuyến cáo theo dõi thông báo địa phương.",
+    "en": "MORNING NEWS · 21 Aug 2032\nSEVERAL ROUTES TEMPORARILY CLOSED\nClinics are overwhelmed. Some bus services have been suspended. Residents are advised to follow local announcements."
+  },
+  "PHARMACY_NOTE": {
+    "vi": "Đọc thông báo nhà thuốc",
+    "en": "Read pharmacy notice"
+  },
+  "PHARMACY_NOTE_TEXT": {
+    "vi": "23/08/2032\nHẾT THUỐC HẠ SỐT.\nHôm nay nghỉ bán. Chưa biết khi nào mở cửa lại.",
+    "en": "23 Aug 2032\nFEVER MEDICINE OUT OF STOCK.\nClosed today. Reopening date unknown."
+  },
+  "MINH_RECEIPT": {
+    "vi": "Cô Hạnh đâu rồi? Cô bảo khỏe thì xuống ăn cơm mà…",
+    "en": "Where’s Aunt Hanh? She told me to come down for a meal when I felt better…"
+  },
+  "MINH_REPAIR": {
+    "vi": "Xe vẫn ở tiệm sửa. Mong là chìa khóa còn đó.",
+    "en": "The truck’s still at the shop. Hope the keys are still there."
+  },
+  "MINH_MEDICINE": {
+    "vi": "Mình sốt từ lúc dừng xe. Không nhớ đã ngủ bao lâu.",
+    "en": "I’d been running a fever since I pulled over. Can’t remember how long I slept."
+  },
+  "JOURNAL": {
+    "vi": "Sổ ghi chép",
+    "en": "Field notes"
+  },
+  "JOURNAL_EMPTY": {
+    "vi": "Chưa ghi nhận manh mối nào. Khám phá và đọc tài liệu để lưu lại.",
+    "en": "No clues recorded yet. Explore and inspect documents to add them."
+  },
+  "JOURNAL_CLOSE": {
+    "vi": "J / BACK · Đóng",
+    "en": "J / BACK · Close"
+  },
+  "MINH_SPEAKER": {
+    "vi": "Minh",
+    "en": "Minh"
+  },
+  "EVIDENCE_RECORDED": {
+    "vi": "Đã ghi lại manh mối",
+    "en": "Clue recorded"
   }
 }

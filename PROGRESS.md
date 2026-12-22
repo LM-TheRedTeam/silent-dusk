@@ -1,4 +1,4 @@
-# PROGRESS — 0.1.2 / 22-12-2026
+# PROGRESS — 0.1.3 / 22-12-2026
 Current gate: **Phase 0 migration + first Phase 1 Visual Prototype delivered for review. Phase 1 not accepted yet.**
 | System | State | Evidence / limitation |
 |---|---|---|
@@ -42,3 +42,8 @@ Current gate: **Phase 0 migration + first Phase 1 Visual Prototype delivered for
 ### Main menu title cleanup (0.1.2)
 - Implemented / Tested: removed subtitle and tagline from the menu scene and script in both languages; retained the title, seven buttons, version label, animated background and existing behavior.
 - 34/34 smoke checks passed; refreshed real Godot Compatibility-render preview. No new Windows build.
+
+## 0.1.3 — grounded prologue clues
+- Implemented: nine optional contextual records in the existing room/street, physical pixel props, 3 localized first-read thoughts, session-only journal and nonverbal character vocal cues. Title and prior gameplay maintained.
+- Prologue scope locked to 25–30 minutes target; current play area is still a short prototype. No accessible new interiors, NPC, zombie combat, inventory/loot, truck or persistent save yet. 18 original synthesized clips: Minh (deep slightly rough baritone) and five additional age/timbre profiles; only Minh integrated into scenes. No English dub or actor clone; sonic quality needs listening approval.
+- QA: Godot 4.8 import and 44/44 smoke checks passed (including 18 clips load, dialogue cue, journal). 14 base rasters, 10 signs and 64 translated keys verified. Actual Compatibility render of repair clue and journal inspected (virtual GPU); render exit emitted two ObjectDB leak warnings, not yet diagnosed.

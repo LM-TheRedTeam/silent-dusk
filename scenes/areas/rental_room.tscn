@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" path="res://assets/lighting/glow.png" id="3"]
 [ext_resource type="Texture2D" path="res://assets/environment/rental_room.png" id="4"]
 
+[ext_resource type="Texture2D" path="res://assets/environment/evidence_room.png" id="evidence"]
+
 [sub_resource type="RectangleShape2D" id="Ground"]
 size = Vector2(1280, 36)
 
@@ -23,6 +25,12 @@ texture = ExtResource("4")
 centered = false
 texture_filter = 1
 z_index = 0
+
+[node name="EvidenceArt" type="Sprite2D" parent="."]
+texture = ExtResource("evidence")
+centered = false
+texture_filter = 1
+z_index = 1
 
 [node name="Ground" type="StaticBody2D" parent="."]
 collision_layer = 1
@@ -59,10 +67,42 @@ prompt_key = &"DOOR_OUT"
 target_area = &"street"
 target_spawn = &"return_door"
 [node name="Phone" type="Marker2D" parent="Interactions"]
-position = Vector2(780, 427)
+position = Vector2(948, 427)
 script = ExtResource("2")
 prompt_key = &"PHONE"
 narrative_key = &"PHONE_TEXT"
+record_evidence = true
+
+[node name="Medicine" type="Marker2D" parent="Interactions"]
+position = Vector2(400, 427)
+script = ExtResource("2")
+prompt_key = &"MEDICINE"
+narrative_key = &"MEDICINE_TEXT"
+record_evidence = true
+thought_key = &"MINH_MEDICINE"
+
+[node name="Receipt" type="Marker2D" parent="Interactions"]
+position = Vector2(635, 427)
+script = ExtResource("2")
+prompt_key = &"RECEIPT"
+narrative_key = &"RECEIPT_TEXT"
+record_evidence = true
+thought_key = &"MINH_RECEIPT"
+
+[node name="Repair" type="Marker2D" parent="Interactions"]
+position = Vector2(830, 427)
+script = ExtResource("2")
+prompt_key = &"REPAIR"
+narrative_key = &"REPAIR_TEXT"
+record_evidence = true
+thought_key = &"MINH_REPAIR"
+
+[node name="Delivery" type="Marker2D" parent="Interactions"]
+position = Vector2(1051, 427)
+script = ExtResource("2")
+prompt_key = &"DELIVERY"
+narrative_key = &"DELIVERY_TEXT"
+record_evidence = true
 
 [node name="LocalLight0" type="PointLight2D" parent="."]
 position = Vector2(520, 170)

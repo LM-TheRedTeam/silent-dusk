@@ -21,6 +21,22 @@ func _capture() -> void:
 	await get_tree().create_timer(0.5).timeout
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(folder.path_join("room.png"))
+	scene.player.position = Vector2(830, 427)
+	scene.player.camera.reset_smoothing()
+	await get_tree().physics_frame
+	scene.interact_nearby()
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(folder.path_join("prologue_repair.png"))
+	scene.interact_nearby()
+	scene.player.position = Vector2(948, 427)
+	await get_tree().physics_frame
+	scene.interact_nearby()
+	scene.interact_nearby()
+	scene._toggle_journal()
+	await RenderingServer.frame_post_draw
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(folder.path_join("prologue_journal.png"))
+	scene._toggle_journal()
 	scene.change_area_now(&"street", &"start")
 	scene.player.toggle_flashlight()
 	await get_tree().create_timer(0.5).timeout
@@ -37,6 +53,9 @@ func _capture() -> void:
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(folder.path_join("street_pharmacy.png"))
 	scene.ambience.stop()
+	scene.voice.stop()
+	scene.queue_free()
+	await get_tree().process_frame
 	await get_tree().create_timer(0.15).timeout
 	print("Rendered menu, room and three street sections to ", folder)
 	get_tree().quit()

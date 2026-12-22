@@ -9,6 +9,8 @@
 [ext_resource type="Texture2D" path="res://assets/environment/street.png" id="7"]
 [ext_resource type="Texture2D" path="res://assets/environment/foreground.png" id="8"]
 
+[ext_resource type="Texture2D" path="res://assets/environment/evidence_street.png" id="evidence"]
+
 [sub_resource type="RectangleShape2D" id="Ground"]
 size = Vector2(3520, 36)
 
@@ -64,6 +66,12 @@ centered = false
 texture_filter = 1
 z_index = 15
 
+[node name="EvidenceArt" type="Sprite2D" parent="."]
+texture = ExtResource("evidence")
+centered = false
+texture_filter = 1
+z_index = 1
+
 [node name="Ground" type="StaticBody2D" parent="."]
 collision_layer = 1
 collision_mask = 2
@@ -103,6 +111,28 @@ position = Vector2(1180, 427)
 script = ExtResource("2")
 prompt_key = &"STREET_NOTE"
 narrative_key = &"STREET_NOTE_TEXT"
+record_evidence = true
+
+[node name="EarlyPaper" type="Marker2D" parent="Interactions"]
+position = Vector2(101, 427)
+script = ExtResource("2")
+prompt_key = &"NEWS_EARLY"
+narrative_key = &"NEWS_EARLY_TEXT"
+record_evidence = true
+
+[node name="LatePaper" type="Marker2D" parent="Interactions"]
+position = Vector2(742, 427)
+script = ExtResource("2")
+prompt_key = &"NEWS_LATE"
+narrative_key = &"NEWS_LATE_TEXT"
+record_evidence = true
+
+[node name="PharmacyNotice" type="Marker2D" parent="Interactions"]
+position = Vector2(2052, 427)
+script = ExtResource("2")
+prompt_key = &"PHARMACY_NOTE"
+narrative_key = &"PHARMACY_NOTE_TEXT"
+record_evidence = true
 
 [node name="LocalLight0" type="PointLight2D" parent="."]
 position = Vector2(480, 190)

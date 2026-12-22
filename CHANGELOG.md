@@ -1,4 +1,9 @@
 # Changelog
+## 0.1.3 — 2026-12-22
+- Grounded opening backstory: Minh’s stalled delivery, overheated truck, lodging receipt and illness, minimal non-spoiler epidemic headlines.
+- Nine optional evidence interactions, journal, first-read character thoughts, original small environment prop overlays.
+- Six nonverbal voice profiles, eighteen original cues, deep Minh voice with subtitle-driven narrative. No actor clone or English dub.
+
 ## 0.1.2 — 2026-12-22
 - Main-menu title-only presentation per user feedback; remove subtitle and tagline, retain all functions. 34/34 smoke checks.
 - Dedicated original sunset main menu texture and animated Minh walking toward the horizon; gentle backdrop drift and atmospheric dust.

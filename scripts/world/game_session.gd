@@ -16,13 +16,17 @@ var area: SDLocation
 var current_area_id: StringName
 var transitioning: bool = false
 var paused: bool = false
+var evidence: SDEvidenceLog = SDEvidenceLog.new()
+var voice: SDVoicePlayer = SDVoicePlayer.new()
 
 func _ready() -> void:
+	add_child(voice)
 	hud.resume_requested.connect(_toggle_pause)
 	hud.menu_requested.connect(func() -> void: get_tree().change_scene_to_file("res://scenes/main/main_menu.tscn"))
 	App.settings_changed.connect(_apply_atmosphere)
 	change_area_now(&"rental_room", &"start")
 	hud.set_intro()
+	voice.play_line(&"INTRO")
 
 func change_area_now(id: StringName, spawn: StringName) -> bool:
 	if not AREAS.has(id):
@@ -52,13 +56,22 @@ func _process(_delta: float) -> void:
 	if not is_instance_valid(area):
 		return
 	hud.period.text = tr("STORY_DATE") + "  /  " + tr(lighting.period_key())
-	if paused or transitioning or hud.note_open:
+	if paused or transitioning or hud.note_open or hud.journal.visible:
 		hud.prompt.text = ""
 		return
 	var interaction: SDInteraction = area.nearest_interaction(player)
 	hud.prompt.text = tr("PROMPT") % tr(interaction.prompt_key) if interaction != null else ""
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("journal") and not transitioning and not paused:
+		_toggle_journal()
+		get_viewport().set_input_as_handled()
+		return
+	if hud.journal.visible:
+		if event.is_action_pressed("pause_game"):
+			_toggle_journal()
+			get_viewport().set_input_as_handled()
+		return
 	if event.is_action_pressed("pause_game"):
 		if hud.note_open:
 			_close_note()
@@ -79,7 +92,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func interact_nearby() -> void:
-	if paused or transitioning:
+	if paused or transitioning or hud.journal.visible:
 		return
 	if hud.note_open:
 		_close_note()
@@ -92,13 +105,33 @@ func interact_nearby() -> void:
 		_travel(point.target_area, point.target_spawn)
 	elif not point.narrative_key.is_empty():
 		player.input_enabled = false
-		hud.show_note(point.narrative_key)
+		var first_read: bool = false
+		if point.record_evidence:
+			first_read = evidence.discover(point.narrative_key, point.prompt_key)
+		hud.show_note(point.narrative_key, point.prompt_key, point.thought_key if first_read else &"")
+		if first_read:
+			voice.play_line(point.thought_key)
 
 func _close_note() -> void:
+	voice.stop()
 	hud.close_note()
 	player.input_enabled = true
 
+func _toggle_journal() -> void:
+	if hud.note_open:
+		_close_note()
+	if hud.journal.visible:
+		hud.journal.hide()
+		hud.prompt.show()
+		player.input_enabled = true
+	else:
+		voice.stop()
+		hud.journal.open_records(evidence.records)
+		hud.prompt.hide()
+		player.input_enabled = false
+
 func _travel(destination: StringName, spawn: StringName) -> void:
+	voice.stop()
 	transitioning = true
 	player.input_enabled = false
 	var out: Tween = create_tween()
@@ -122,6 +155,7 @@ func _toggle_pause() -> void:
 	else:
 		player.sprite.play()
 	ambience.stream_paused = paused
+	voice.stream_paused = paused
 	lighting.advancing = not paused
 	weather.set_process(not paused)
 	hud.show_pause(paused)

@@ -10,3 +10,6 @@ Kiến trúc: nhà ống/cấp bốn/khu trọ/chung cư, hẻm, chợ/tiệm/c�
 **KHU CÔNG NGHIỆP THE RED TEAM** / **THE RED TEAM INDUSTRIAL PARK**: cổng/logo, nhà máy/kho/xưởng cơ khí/văn phòng/nhà ăn/bãi container/xe tải, điện, bảo vệ/xử lý nước/hầm kỹ thuật; phụ tùng, dầu, công cụ và tranh giành tài nguyên. Quest “Ca Làm Cuối”. Không làm căn cứ/cơ sở sản xuất.
 ## World state contract (planned)
 Stable IDs cho area/entity, loot collected, doors, NPC known/left/dead/hostile, zombie dead, event time, vehicle, quest and consequence memory. Scene loading không reset world; procedural chỉ phụ trợ loot/sự kiện, không làm bản đồ vô hồn. Phase 1 chỉ chuyển scene và giữ player/light/time khi quay lại trong phiên, chưa lưu gameplay persistent.
+
+## Prologue 0.1.3
+Room: actual contextual props and five inspectable records (phone memory, medicine/water, lodging payment receipt, repair ticket, delivery slip). Street: four records (two old newspapers, emergency closure notice, pharmacy stock/closure notice). Only one accessible interior and two linked scenes remain; facade doors are not represented as accessible. Nine optional records are retained within the current play session in the Field Notes UI. No physical item inventory or persistent save yet.

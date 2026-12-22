@@ -80,13 +80,35 @@ func _run() -> void:
 	check(session.player.torch.enabled, "Flashlight toggles real light node")
 	session.player.toggle_flashlight()
 	check(not session.player.torch.enabled, "Flashlight switches off")
-	session.player.position = Vector2(780, 427)
+	session.player.position = Vector2(948, 427)
 	session.player.velocity = Vector2.ZERO
 	await _frames(2)
 	session.interact_nearby()
 	check(session.hud.note_open and not session.player.input_enabled, "Phone story interaction blocks movement")
 	session.interact_nearby()
 	check(not session.hud.note_open and session.player.input_enabled, "Close narrative interaction")
+	check(session.evidence.records.has(&"PHONE_TEXT"), "Phone clue recorded")
+	session.interact_nearby()
+	session.interact_nearby()
+	check(session.evidence.records.size() == 1, "Repeated clue never duplicates")
+	session.player.position = Vector2(830, 427)
+	await _frames(2)
+	session.interact_nearby()
+	check(session.evidence.records.has(&"REPAIR_TEXT") and session.hud.note_body.text.contains(tr("MINH_REPAIR")), "Repair ticket explains truck and triggers Minh thought")
+	session.interact_nearby()
+	session._toggle_journal()
+	check(session.hud.journal.visible and not session.player.input_enabled and session.hud.journal.entries.item_count == 2, "Journal lists discovered evidence and blocks movement")
+	session._toggle_journal()
+	check(not session.hud.journal.visible and session.player.input_enabled, "Closing journal restores movement")
+	check(not session.voice.play_line(&"MISSING_TEST_LINE"), "Unknown voice cue falls back to silent subtitles without error")
+	var all_voices: bool = true
+	for profile: StringName in SDVoicePlayer.PROFILES:
+		for variant: int in range(1, 4):
+			all_voices = all_voices and session.voice.play_profile(profile, variant)
+	check(all_voices, "All six voice profiles and eighteen nonverbal clips load")
+	check(session.voice.play_line(&"MINH_REPAIR"), "Minh deep vocal cue plays")
+	session.voice.stop()
+
 	session.player.position = Vector2(145, 427)
 	session.player.velocity = Vector2.ZERO
 	await _frames(2)
@@ -95,6 +117,12 @@ func _run() -> void:
 	check(session.current_area_id == &"street" and not session.transitioning, "Door transition from lodging to street")
 	check(session.player.camera.limit_right == 3520, "Street camera bounds")
 	check(session.weather.active == bool(app.get("rain_enabled")), "Outdoor rain honors setting")
+	session.player.position = Vector2(101, 427)
+	await _frames(2)
+	session.interact_nearby()
+	check(session.evidence.records.has(&"NEWS_EARLY_TEXT"), "Outdoor newspaper records epidemic clue")
+	session.interact_nearby()
+
 	check(session.area.get_node("Sky") is Parallax2D and session.area.get_node("Near") is Parallax2D, "Parallax environment layers")
 	var phase: float = session.lighting.phase
 	session.lighting.preview_next()
@@ -106,6 +134,7 @@ func _run() -> void:
 	await get_tree().create_timer(0.85).timeout
 	check(session.current_area_id == &"rental_room" and session.player.position.x < 240.0, "Return to lodging from street")
 	check(not session.weather.active, "Indoor weather restored")
+	check(session.evidence.records.size() == 3, "Evidence survives area transitions")
 	check(not session.change_area_now(&"unknown", &"start"), "Unknown area rejected")
 	session.ambience.stop()
 	await get_tree().create_timer(0.15).timeout
