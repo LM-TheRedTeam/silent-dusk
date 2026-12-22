@@ -22,6 +22,8 @@ var impact_audio: AudioStreamPlayer2D
 var step_audio: AudioStreamPlayer2D
 var step_clock: float = 0.0
 var impact_hold: float = 0.0
+var actor_scale: float = 1.0
+var contact_shadow: Sprite2D
 const COVER_MASK: int = 4
 @export var runner: bool = false
 @export var patrol_min: float = 720.0
@@ -34,6 +36,7 @@ func _ready() -> void:
 	last_known = origin
 	patrol_target = origin + 95.0
 	var shadow: Sprite2D = Sprite2D.new()
+	contact_shadow = shadow
 	shadow.texture = preload("res://assets/lighting/contact_shadow.png")
 	shadow.position = Vector2(0, -1)
 	shadow.scale = Vector2(1.3, 1.0)
@@ -65,6 +68,13 @@ func _ready() -> void:
 	step_audio.attenuation = 1.6
 	add_child(step_audio)
 
+func configure_actor_scale(value: float) -> void:
+	actor_scale = value
+	actor.scale = Vector2.ONE * value
+	actor.position.y = SDActorFrames.OFFSET * value
+	contact_shadow.scale = Vector2(1.3,1.0) * value
+	patrol_target = origin + 95.0 * value
+
 func _clear_path(start: Vector2, end: Vector2) -> bool:
 	var query: PhysicsRayQueryParameters2D = PhysicsRayQueryParameters2D.create(start, end, COVER_MASK)
 	return get_world_2d().direct_space_state.intersect_ray(query).is_empty()
@@ -73,7 +83,7 @@ func can_see(player: MinhController, crouched: bool) -> bool:
 	if state == State.DEAD:
 		return false
 	var dx: float = player.global_position.x - global_position.x
-	var distance: float = absf(dx)
+	var distance: float = absf(dx) / actor_scale
 	var max_range: float = 118.0 if crouched else 235.0
 	if player.flashlight_enabled and signf(dx) != float(player.facing):
 		max_range += 100.0
@@ -81,13 +91,13 @@ func can_see(player: MinhController, crouched: bool) -> bool:
 		max_range += 45.0
 	if distance > max_range or (distance > 31.0 and signf(dx) != float(facing)):
 		return false
-	return _clear_path(global_position + Vector2(0, -125), player.global_position + Vector2(0, -58 if crouched else -125))
+	return _clear_path(global_position + Vector2(0, -125)*actor_scale, player.global_position + Vector2(0, -58 if crouched else -125)*actor_scale)
 
 func hear_noise(source: Vector2, radius: float) -> bool:
 	if state == State.DEAD:
 		return false
-	var blocked: bool = not _clear_path(global_position + Vector2(0, -65), source + Vector2(0, -18))
-	var effective: float = radius * (0.56 if blocked else 1.0)
+	var blocked: bool = not _clear_path(global_position + Vector2(0, -65)*actor_scale, source + Vector2(0, -18)*actor_scale)
+	var effective: float = radius * actor_scale * (0.56 if blocked else 1.0)
 	if global_position.distance_to(source) > effective:
 		return false
 	last_known = source.x
@@ -115,7 +125,7 @@ func receive_impact(damage: int, direction: int, distance: float) -> void:
 	if state == State.DEAD:
 		return
 	health = maxi(0, health-damage)
-	knockback = float(direction)*distance
+	knockback = float(direction)*distance*actor_scale
 	state_time = 0.0
 	state = State.DEAD if health <= 0 else State.STAGGER
 	actor.play(&"fall" if state == State.DEAD else &"hurt")
@@ -140,10 +150,10 @@ func restore_corpse() -> void:
 func _advance(target: float, speed: float, delta: float) -> bool:
 	target = clampf(target, patrol_min, patrol_max)
 	var diff: float = target - global_position.x
-	if absf(diff) < 4.0:
+	if absf(diff) < 4.0 * actor_scale:
 		return false
 	facing = 1 if diff > 0.0 else -1
-	position.x = move_toward(position.x, target, speed * delta)
+	position.x = move_toward(position.x, target, speed * delta * actor_scale)
 	return true
 
 func tick(delta: float, player: MinhController, crouched: bool) -> void:
@@ -161,7 +171,7 @@ func tick(delta: float, player: MinhController, crouched: bool) -> void:
 		return
 	unheard += delta
 	cooldown = maxf(0.0, cooldown - delta)
-	var distance: float = absf(player.global_position.x - global_position.x)
+	var distance: float = absf(player.global_position.x - global_position.x) / actor_scale
 	var visible: bool = can_see(player, crouched)
 	var walking: bool = false
 	if visible:
@@ -177,7 +187,7 @@ func tick(delta: float, player: MinhController, crouched: bool) -> void:
 	match state:
 		State.IDLE:
 			if state_time > 3.2:
-				patrol_target = origin + 95.0 if facing > 0 else origin - 75.0
+				patrol_target = origin + 95.0 * actor_scale if facing > 0 else origin - 75.0 * actor_scale
 				_enter(State.PATROL)
 		State.PATROL:
 			walking = _advance(patrol_target, WALK_SPEED, delta)
@@ -185,22 +195,22 @@ func tick(delta: float, player: MinhController, crouched: bool) -> void:
 				facing = -facing
 				_enter(State.IDLE)
 		State.INVESTIGATE:
-			walking = _advance(last_known, 54.0, delta) if absf(last_known-global_position.x) > 28.0 else false
+			walking = _advance(last_known, 54.0, delta) if absf(last_known-global_position.x) > 28.0 * actor_scale else false
 			if unheard > 1.65 and not walking:
 				_enter(State.SEARCH)
 		State.CHASE:
 			if visible and distance < 38.0 and cooldown <= 0.0:
 				facing = 1 if player.global_position.x > global_position.x else -1
 				_enter(State.ATTACK)
-			elif unheard > 1.25 and absf(last_known-global_position.x) < 12.0:
+			elif unheard > 1.25 and absf(last_known-global_position.x) < 12.0 * actor_scale:
 				_enter(State.SEARCH)
 			elif unheard > 3.0:
 				_enter(State.SEARCH)
-			elif absf(last_known-global_position.x) > 26.0:
+			elif absf(last_known-global_position.x) > 26.0 * actor_scale:
 				walking = _advance(last_known, 155.0 if runner else CHASE_SPEED, delta)
 		State.SEARCH:
 			if state_time < 1.8:
-				walking = _advance(last_known + (46.0 if state_time < 0.9 else -42.0), 38.0, delta)
+				walking = _advance(last_known + (46.0 if state_time < 0.9 else -42.0) * actor_scale, 38.0, delta)
 			elif state_time < 3.2:
 				facing = 1 if state_time < 2.5 else -1
 			else:

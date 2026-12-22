@@ -37,3 +37,6 @@ SDCombat (RefCounted) maintains state, time, stamina, recovery and one contact p
 
 ## 0.1.8 actor presentation
 ActorFrames centralizes atlas slicing and clip definitions, not art identity. Each actor has a separate texture. PlayerController uses taller standing/crouch shapes, adult-height torch and combat ray. Local visual hitstop and camera impulse do not stop survival clock. Survivor nodes are fixed optional interactables with separate localized note-style dialogue and voice cue; no NPC memory/consequences yet.
+
+## 0.1.9 — authored area unit
+SDLocation.actor_scale configures the player, infected and survivor art on each instantiation. Explicit sprite offset / scale, collider dimensions, shadow, torch, weapon, horizontal movement/acceleration, interaction radius and AI distances preserve the physical relationship; normalized logical speed feeds needs/foley/stamina thresholds. Camera remains unscaled. Save schema unchanged, since scale derives from area ID on load. tools/calibrate_street.gd remaps the existing street and evidence artwork offline, retaining fixed width and sidewalk coordinates; no runtime shader or dependency.

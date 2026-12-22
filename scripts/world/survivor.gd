@@ -6,6 +6,8 @@ extends SDInteraction
 @export var speaker_key: StringName
 var actor: AnimatedSprite2D
 var talking: bool = false
+var actor_scale: float = 1.0
+var contact_shadow: Sprite2D
 
 func _ready() -> void:
 	super._ready()
@@ -22,12 +24,21 @@ func _ready() -> void:
 	actor.sprite_frames = f
 	add_child(actor)
 	var shadow: Sprite2D = Sprite2D.new()
+	contact_shadow = shadow
 	shadow.texture = preload("res://assets/lighting/contact_shadow.png")
 	shadow.position = Vector2(0,-1)
 	shadow.scale = Vector2(1.1,1)
 	shadow.z_index = 3
 	add_child(shadow)
 	actor.play(&"idle")
+
+func configure_actor_scale(value: float) -> void:
+	actor_scale = value
+	actor.scale = Vector2.ONE * value
+	actor.position.y = SDActorFrames.OFFSET * value
+	contact_shadow.scale = Vector2(1.1,1.0) * value
+	# Icon remains full-sized for readability, but follows the head.
+	indicator.position = indicator_offset * value
 
 func update_indicator(player_x: float, selected: bool, enabled: bool) -> void:
 	super.update_indicator(player_x, selected, enabled)

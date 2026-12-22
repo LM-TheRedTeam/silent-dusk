@@ -22,11 +22,14 @@ var dodge_timer: float = 0.0
 var pipe_swing: bool = false
 var impact_hold: float = 0.0
 var pipe_art: Node2D
+var actor_scale: float = 1.0
+var contact_shadow: Sprite2D
 
 func _ready() -> void:
 	var frames: SpriteFrames = SDActorFrames.minh_frames()
 	$CollisionShape2D.shape = $CollisionShape2D.shape.duplicate()
 	var shadow: Sprite2D = Sprite2D.new()
+	contact_shadow = shadow
 	shadow.texture = preload("res://assets/lighting/contact_shadow.png")
 	shadow.position = Vector2(0, -1)
 	shadow.scale = Vector2(1.30,1.0)
@@ -46,20 +49,20 @@ func _physics_process(delta: float) -> void:
 	var crouch: bool = input_enabled and Input.is_action_pressed("crouch")
 	var body: CollisionShape2D = $CollisionShape2D
 	var shape: RectangleShape2D = body.shape as RectangleShape2D
-	var height: float = CROUCH_HEIGHT if crouch else STAND_HEIGHT
-	shape.size = Vector2(42.0,height)
+	var height: float = (CROUCH_HEIGHT if crouch else STAND_HEIGHT) * actor_scale
+	shape.size = Vector2(42.0 * actor_scale,height)
 	body.position.y = -height/2.0
 	var run: bool = input_enabled and Input.is_action_pressed("sprint") and not crouch
-	var speed: float = CROUCH_SPEED if crouch else (RUN_SPEED if run else WALK_SPEED)
+	var speed: float = (CROUCH_SPEED if crouch else (RUN_SPEED if run else WALK_SPEED)) * actor_scale
 	impact_hold = maxf(0.0,impact_hold-delta)
 	interacting = maxf(0.0, interacting - delta)
 	hurt_timer = maxf(0.0, hurt_timer - delta)
 	dodge_timer = maxf(0.0, dodge_timer - delta)
 	if interacting > 0.0 or hurt_timer > 0.0 or not combat_pose.is_empty():
 		direction = 0.0
-	velocity.x = move_toward(velocity.x, direction * speed, (850.0 if direction != 0.0 else 1250.0) * delta)
+	velocity.x = move_toward(velocity.x, direction * speed, (850.0 if direction != 0.0 else 1250.0) * delta * actor_scale)
 	if combat_pose == &"dodge" and dodge_timer > 0.0 and input_enabled:
-		velocity.x = -float(facing) * 290.0
+		velocity.x = -float(facing) * 290.0 * actor_scale
 	if not is_on_floor():
 		velocity.y += GRAVITY * delta
 	else:
@@ -84,13 +87,13 @@ func _physics_process(delta: float) -> void:
 	pipe_art.visible = pipe_swing and combat_pose == &"punch"
 	if pipe_art.visible:
 		var progress: float = clampf(float(sprite.frame)/5.0,0.0,1.0)
-		pipe_art.position = Vector2(float(facing)*(23.0+44.0*sin(PI*progress)),-112.0)
+		pipe_art.position = Vector2(float(facing)*(23.0+44.0*sin(PI*progress)),-112.0) * actor_scale
 		pipe_art.rotation = float(facing)*lerpf(-1.1,0.9,progress)
-		pipe_art.scale = Vector2(1.35*float(facing),1.35)
+		pipe_art.scale = Vector2(1.35*float(facing),1.35) * actor_scale
 	sprite.speed_scale = clampf(absf(velocity.x) / speed, 0.45, 1.15) if sprite.animation in [&"walk", &"run", &"crouch"] else 1.0
 	if impact_hold > 0.0:
 		sprite.speed_scale = 0.0
-	look_ahead = lerpf(look_ahead, float(facing) * 65.0 if absf(velocity.x) > 12.0 else 0.0, minf(delta * 4.0, 1.0))
+	look_ahead = lerpf(look_ahead, float(facing) * 65.0 * actor_scale if absf(velocity.x) > 12.0 else 0.0, minf(delta * 4.0, 1.0))
 	camera.offset.x = look_ahead
 
 func _play(name: StringName) -> void:
@@ -122,12 +125,29 @@ func toggle_flashlight() -> void:
 func _refresh_torch() -> void:
 	torch.enabled = flashlight_enabled
 	torch.rotation = 0.0 if facing > 0 else PI
-	torch.position.x = 12.0 * facing
+	torch.position.x = 12.0 * facing * actor_scale
 
 func play_interaction() -> void:
 	interacting = 0.45
 	sprite.stop()
 	sprite.play(&"interact")
+
+## Preserve foot pivot, collider and light reach as the area unit changes.
+func configure_actor_scale(value: float) -> void:
+	actor_scale = value
+	sprite.scale = Vector2.ONE * value
+	sprite.position.y = SDActorFrames.OFFSET * value
+	contact_shadow.scale = Vector2(1.30,1.0) * value
+	torch.position.y = -110.0 * value
+	torch.texture_scale = value
+	torch.offset = Vector2(228,0) * value
+	var body: CollisionShape2D = $CollisionShape2D
+	(body.shape as RectangleShape2D).size = Vector2(42.0, STAND_HEIGHT) * value
+	body.position.y = -STAND_HEIGHT * value / 2.0
+	_refresh_torch()
+
+func logical_speed() -> float:
+	return absf(velocity.x) / actor_scale
 
 func configure_camera(width: int) -> void:
 	camera.limit_left = 0

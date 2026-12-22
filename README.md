@@ -1,11 +1,13 @@
 # SILENT DUSK
 **Hoàng Hôn Tĩnh Lặng** — *Survival has a price. Humanity has another.*
 
-Original Vietnamese post-apocalyptic side-scrolling survival horror. Commercial indie project targeting Windows and Steam, presently **0.1.8 Character & Art Prototype**, not a finished game. Lead project: LM — The Red Team.
+Original Vietnamese post-apocalyptic side-scrolling survival horror. Commercial indie project targeting Windows and Steam, presently **0.1.9 Street Scale & Movement Prototype**, not a finished game. Lead project: LM — The Red Team.
 
-![Actual Godot street preview](docs/previews/street.jpg)
+![0.1.9 CPU layout proof — An Bình](docs/previews/scale_019_street_after.jpg)
 
-[Character scale](docs/previews/character_scale.jpg) · [Combat](docs/previews/combat_contact.jpg) · [Survivor dialogue](docs/previews/survivor_dialogue.jpg) · [Runner](docs/previews/runner_hd.jpg)
+**0.1.9 — ảnh kiểm tra tỷ lệ từ asset thực tế, không phải screenshot gameplay:** [Đoạn nhà trọ trước](docs/previews/scale_019_street_before.jpg) / [sau](docs/previews/scale_019_street_after.jpg) · [Kho vật tư trước](docs/previews/scale_019_runner_before.jpg) / [sau](docs/previews/scale_019_runner_after.jpg).
+
+Ảnh gameplay Godot thực tế của **0.1.8 (lưu tham chiếu, tỷ lệ ngoài phố cũ)**: [Character scale](docs/previews/character_scale.jpg) · [Combat](docs/previews/combat_contact.jpg) · [Survivor dialogue](docs/previews/survivor_dialogue.jpg) · [Runner](docs/previews/runner_hd.jpg).
 
 ## Chạy trên PC
 1. Cài **Godot 4.8 stable** bản Standard (GDScript), từ https://godotengine.org/download/.
@@ -71,3 +73,10 @@ Voice preview: [Minh — deep nonverbal cue](audio/voice/cues/minh/cue_1.ogg). O
 
 ## 0.1.8
 Minh, Walker, Runner, Lan và chú Bảy có atlas riêng. Hai người sống sót trên phố có tương tác hội thoại VI/EN và tiếng phản hồi riêng. Mới thay đoạn phố đầu; sprite/animation và art thương mại vẫn cần duyệt. QA: 121/121 smoke checks; actual Godot render (software GPU), chưa kiểm thử Windows EXE/hardware controller.
+
+## 0.1.9 — Street Scale
+- Ngoài phố dùng 0.75 world units/actor pixel; Minh 120px, trong nhà 160px. Không đổi atlas hay tỷ lệ cơ thể; cùng hệ số áp dụng cho NPC, zombie, chân, collider, đèn pin, vũ khí, thể lực, vận tốc và AI.
+- Hiệu chỉnh riêng hai đoạn mặt tiền, giữ nguyên chiều rộng, chân kiến trúc, đường, các tọa độ điểm tương tác và save. Xem ảnh CPU layout proof ở trên; chưa có screenshot gameplay mới vì môi trường không mở được X11/Wayland.
+- Chạy lại toàn bộ QA, hướng dẫn render khi có màn hình: `godot --path . res://tests/render_preview.tscn`. Tái tạo asset hiệu chỉnh: `godot --headless --path . --script tools/calibrate_street.gd`.
+
+QA 0.1.9: **138/138** headless checks, PCK export successful; no new graphical screenshot or Windows EXE.

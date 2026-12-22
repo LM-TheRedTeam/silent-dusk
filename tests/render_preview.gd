@@ -4,7 +4,7 @@ func _ready() -> void:
 	call_deferred("_capture")
 
 func _capture() -> void:
-	App.tutorial_path = "user://preview18_tutorials.cfg"
+	App.tutorial_path = "user://preview19_tutorials.cfg"
 	App.tutorial_seen.clear()
 	var menu: Control = (load("res://scenes/main/main_menu.tscn") as PackedScene).instantiate()
 	add_child(menu)

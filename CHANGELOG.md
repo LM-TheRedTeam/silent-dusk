@@ -1,4 +1,10 @@
 # Changelog
+## 0.1.9 — 2026-12-22 — Street scale & movement
+- Corrected exterior actors to 75% world scale, with full indoor scale restored on return; retained art identity and foot pivot.
+- Calibrated facade/door heights across the entire existing street strip, including evidence anchors; no map or save coordinates changed.
+- Synchronized collider, movement, combat/AI, torch, interaction and footstep intensity across area scales.
+- CPU before/after layout proofs, not rendered gameplay; graphics display unavailable in this session.
+
 ## 0.1.8 — 2026-12-22 — Character identity & scale
 - Five distinct original HD character atlases; adult Minh with glasses, backpack, grounded feet and adjusted collision and melee reach. Six wake poses, updated menu walk, local hitstop and camera feedback.
 - Two optional survivors with separate bilingual dialogue and nonverbal voice cues.

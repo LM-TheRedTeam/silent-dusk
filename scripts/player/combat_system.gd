@@ -35,7 +35,7 @@ func tick(delta: float, player: MinhController, walker: SDWalker) -> bool:
 	recovery = maxf(0.0, recovery-delta)
 	regen_delay = maxf(0.0, regen_delay-delta)
 	if action == Action.NONE:
-		if regen_delay <= 0.0 and absf(player.velocity.x) < 145.0:
+		if regen_delay <= 0.0 and player.logical_speed() < 145.0:
 			stamina = minf(100.0, stamina+delta*17.0*regen_scale)
 		return false
 	elapsed += delta
@@ -44,7 +44,7 @@ func tick(delta: float, player: MinhController, walker: SDWalker) -> bool:
 		resolved = true
 		if is_instance_valid(walker) and walker.state != SDWalker.State.DEAD:
 			var dx: float = walker.global_position.x-player.global_position.x
-			if absf(dx) <= (108.0 if action == Action.STRIKE else (86.0 if action == Action.PUNCH else 76.0)) and dx*player.facing >= 0.0 and walker._clear_path(player.global_position+Vector2(0,-110),walker.global_position+Vector2(0,-110)):
+			if absf(dx) <= (108.0 if action == Action.STRIKE else (86.0 if action == Action.PUNCH else 76.0)) * player.actor_scale and dx*player.facing >= 0.0 and walker._clear_path(player.global_position+Vector2(0,-110)*player.actor_scale,walker.global_position+Vector2(0,-110)*walker.actor_scale):
 				walker.receive_impact(40 if action == Action.STRIKE else (25 if action == Action.PUNCH else 0), player.facing, 42.0 if action == Action.STRIKE else (30.0 if action == Action.PUNCH else 72.0))
 				contact = true
 				last_contact = true

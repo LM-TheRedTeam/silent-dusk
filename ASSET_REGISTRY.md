@@ -79,3 +79,8 @@ Original 0.1.5 atlases and background textures preserved, new atlases generated 
 | `assets/environment/street_hd.webp` | 3520×540 | AI-assisted original project art, packed via tools/pack_hd_actors.py; prototype, commercial/Steam AI review pending |
 
 Source generated for Silent Dusk in this session, based on approved original concept; no game asset copied. Runtime files retained; source-generation sheets are not included in this commit. Preview JPEGs are actual Godot screenshots. Previous assets preserved.
+
+## 0.1.9 — derived layout calibration
+- `assets/environment/street_calibrated.webp` (3520×540, lossless WebP), derived from existing original/AI-assisted `street_hd.webp` via Godot tool `tools/calibrate_street.gd`; no new external assets, earlier source licensing/review status unchanged.
+- `assets/environment/evidence_street_calibrated.webp` (3520×540, lossless WebP), derived from own evidence art, same calibration.
+- CPU proof JPEGs `docs/previews/scale_019_*.jpg` use existing art and atlas at actual layout positions, without runtime effects. Do not present as gameplay screenshots. Old screenshots retained for comparison.

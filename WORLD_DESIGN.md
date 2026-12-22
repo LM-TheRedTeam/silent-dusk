@@ -21,3 +21,6 @@ Room 02 exits to a 1600×540 corridor with return doors to room 02, room 04, and
 
 ## 0.1.8 An Bình
 Hai tương tác tùy chọn ngoài phố: Lan và chú Bảy, mỗi người có sprite và thoại riêng, không mở chương mới và không tiết lộ H-32. Chưa có hậu quả/di chuyển NPC. Đoạn đầu phố được thay texture HD, giữ nguyên các điểm tương tác.
+
+## 0.1.9
+Phố An Bình dùng actor_scale 0.75. Chân mặt đường, vị trí cửa, dấu vết, NPC, patrol và các tọa độ x không thay đổi. Mặt tiền và giấy tờ được hiệu chỉnh theo chiều cao, không mở thêm địa điểm. Đoạn phố cũ vẫn cần repaint HD.

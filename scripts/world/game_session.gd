@@ -70,8 +70,10 @@ func change_area_now(id: StringName, spawn: StringName) -> bool:
 	area = packed.instantiate() as SDLocation
 	area_host.add_child(area)
 	current_area_id = id
+	player.configure_actor_scale(area.actor_scale)
 	walker = area.get_node_or_null("Walker") as SDWalker
 	if walker != null:
+		walker.configure_actor_scale(area.actor_scale)
 		var memory: Dictionary = street_walker_memory if id == &"street" else walker_memory
 		if not memory.is_empty():
 			walker.position.x = float(memory["x"])
@@ -86,6 +88,10 @@ func change_area_now(id: StringName, spawn: StringName) -> bool:
 		walker.spotted.connect(func() -> void: hud.flash_status(tr("DANGER_ALERT")))
 	for node: Node in area.get_node("Interactions").get_children():
 		var point: SDInteraction = node as SDInteraction
+		if point != null:
+			point.interaction_scale = area.actor_scale
+		if point is SDSurvivor:
+			(point as SDSurvivor).configure_actor_scale(area.actor_scale)
 		if point != null and not point.pickup_id.is_empty() and inventory.collected.has(point.pickup_id):
 			point.hide()
 	hud.status.text = ""
@@ -341,7 +347,7 @@ func _finish_wake() -> void:
 func _physics_process(delta: float) -> void:
 	if paused or transitioning or waking or dead or hud.note_open or hud.bag.visible or hud.journal.visible:
 		return
-	var damage: int = needs.tick(delta,absf(player.velocity.x)>165.0)
+	var damage: int = needs.tick(delta,player.logical_speed()>165.0)
 	if damage > 0:
 		health = maxi(0,health-damage)
 		hud.update_health(health)
@@ -370,15 +376,15 @@ func _physics_process(delta: float) -> void:
 		var shake: Tween = create_tween()
 		shake.tween_property(player.camera, "offset:y", 0.0, 0.12)
 	var crouched: bool = Input.is_action_pressed("crouch")
-	var step: bool = foley.step(delta, absf(player.velocity.x), area.interior, crouched)
+	var step: bool = foley.step(delta, player.logical_speed(), area.interior, crouched)
 	if not is_instance_valid(walker):
 		return
-	if not warned and walker.state != SDWalker.State.DEAD and absf(player.global_position.x-walker.global_position.x) < 390.0:
+	if not warned and walker.state != SDWalker.State.DEAD and absf(player.global_position.x-walker.global_position.x) < 390.0 * area.actor_scale:
 		warned = true
 		hud.queue_tutorial(&"STEALTH")
 		hud.queue_tutorial(&"COMBAT")
 	if step:
-		walker.hear_noise(player.global_position, 50.0 if crouched else (295.0 if absf(player.velocity.x) > 165.0 else 125.0))
+		walker.hear_noise(player.global_position, 50.0 if crouched else (295.0 if player.logical_speed() > 165.0 else 125.0))
 	walker.tick(delta, player, crouched)
 
 func _toggle_bag() -> void:
@@ -451,7 +457,7 @@ func _rest() -> void:
 	hud.show_bag(inventory,needs)
 
 func _save_game() -> bool:
-	if not paused or dead or waking or transitioning or combat.action != SDCombat.Action.NONE or (is_instance_valid(walker) and walker.state != SDWalker.State.DEAD and absf(walker.position.x-player.position.x)<260.0):
+	if not paused or dead or waking or transitioning or combat.action != SDCombat.Action.NONE or (is_instance_valid(walker) and walker.state != SDWalker.State.DEAD and absf(walker.position.x-player.position.x)<260.0 * area.actor_scale):
 		hud.flash_status(tr("SAVE_UNSAFE"))
 		return false
 	_remember_walker()

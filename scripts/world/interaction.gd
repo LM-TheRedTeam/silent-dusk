@@ -16,6 +16,7 @@ func is_door() -> bool:
 ## World-space icon anchor; separate from ground-level interaction range.
 @export var indicator_offset: Vector2 = Vector2(0, -92)
 var indicator: SDInteractionIndicator
+var interaction_scale: float = 1.0
 
 func _ready() -> void:
 	indicator = SDInteractionIndicator.new()
@@ -29,4 +30,4 @@ func _ready() -> void:
 
 func update_indicator(player_x: float, selected: bool, enabled: bool) -> void:
 	if indicator != null:
-		indicator.present(enabled and visible and absf(global_position.x-player_x) <= 175.0, selected and enabled and visible)
+		indicator.present(enabled and visible and absf(global_position.x-player_x) <= 175.0 * interaction_scale, selected and enabled and visible)

@@ -12,3 +12,5 @@
 - Không commit .godot, build nhị phân, thông tin bí mật hoặc save cá nhân. Giữ UID/import settings và test. Không xóa archive.
 
 - Mỗi NPC và zombie được đặt vào thế giới phải có art identity riêng (khuôn mặt, tóc, trang phục, dáng người, pose); tái dùng module code được, không dùng chung sprite rồi chỉ đổi màu. Kiểm tra chiều cao người với cửa/nội thất, chân và collider; gửi concept duyệt trước khi thay nhận diện chính.
+
+- Kiểm tra tỷ lệ riêng theo khu vực. Ngoài phố An Bình 0.75, trong nhà 1.0; chỉ đổi theo art/layout đã duyệt. Căn pivot chân, collider, vận tốc, reach và AI theo cùng world scale; không thu phóng CharacterBody/Camera2D root hoặc đổi atlas. Bắt buộc kiểm thử ra/vào và load save. Phân biệt ảnh CPU layout proof với screenshot gameplay thực.

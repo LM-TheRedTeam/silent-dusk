@@ -1,4 +1,4 @@
-# PROGRESS — 0.1.8 / 22-12-2026
+# PROGRESS — 0.1.9 / 22-12-2026
 Current gate: **Phase 0 migration + first Phase 1 Visual Prototype delivered for review. Phase 1 not accepted yet.**
 | System | State | Evidence / limitation |
 |---|---|---|
@@ -90,3 +90,11 @@ Current gate: **Phase 0 migration + first Phase 1 Visual Prototype delivered for
 - Partially implemented: HD facade texture covers first ~1,175px of 3,520px street; rest retained. Distinct pose drawings reused in animation sequences; full commercial frame-by-frame cleanup pending.
 - QA: 121/121 smoke checks, Godot 4.8 import and 21 real Compatibility screenshots; no script errors. Virtual Mesa llvmpipe; VSync unsupported and exit ObjectDB warnings. Windows performance and controller hardware not tested.
 - Next: art approval and remaining street texture, pose continuity/foot planting, richer NPC/AI only after visual gate.
+
+## 0.1.9 — exterior scale & movement
+- Implemented: authored street scale 0.75, Minh 120px; indoors 1.0 / 160px. Separate sprite offset, shape, equipment, torch, foot shadow; no scaling CharacterBody root or Camera2D. Scale is assigned on area entry including save restore, never multiplied cumulatively.
+- Implemented: facade and evidence texture calibration (fixed x and ground y427; legacy doors enlarged, previously tall HD doors compressed). Original assets kept. New CPU geometry previews of before/after use actual game atlases and textures, not gameplay screenshots.
+- Implemented: logical movement/needs/foley/combat/perception and AI distances maintain relative scale; NPC and pickup/door marker proximity scaled, icons readable. No new chapter, no change in character identity.
+- Render QA blocked: virtual display could not connect (X11/Wayland unavailable); do not label CPU proofs as live gameplay. Visual lighting/animation, Windows EXE, measured PC performance and controller hardware still need manual QA. Old street art still less detailed; HD repaint is a separate future art task.
+
+- Final QA: 138/138 smoke checks passed (17 new scale/transition/interaction/combat/save checks), no script errors or warnings in final headless run. PCK export succeeded (8.2 MiB); no Windows EXE.
