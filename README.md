@@ -1,7 +1,7 @@
 # SILENT DUSK
 **Hoàng Hôn Tĩnh Lặng** — *Survival has a price. Humanity has another.*
 
-Original Vietnamese post-apocalyptic side-scrolling survival horror. Commercial indie project targeting Windows and Steam, presently **0.1.1 Visual Prototype**, not a finished game. Lead project: LM — The Red Team.
+Original Vietnamese post-apocalyptic side-scrolling survival horror. Commercial indie project targeting Windows and Steam, presently **0.1.2 Visual Prototype**, not a finished game. Lead project: LM — The Red Team.
 
 ![Actual Godot street preview](docs/previews/street.jpg)
 

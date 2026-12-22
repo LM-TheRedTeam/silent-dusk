@@ -14,7 +14,8 @@ layout = {
 "environment/rental_room.png": (1280,540),
 "lighting/flashlight.png": (512,256),
 "lighting/glow.png": (192,192),
-"ui/menu_backdrop.png": (960,540)}
+"ui/menu_backdrop.png": (960,540),
+"ui/menu_sunset.webp": (960,540)}
 for name, dimensions in layout.items():
     with Image.open(root/"assets"/name) as im:
         assert im.size == dimensions, (name, im.size, dimensions)

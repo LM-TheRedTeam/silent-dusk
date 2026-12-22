@@ -34,6 +34,25 @@ func _run() -> void:
 	get_tree().root.add_child(menu)
 	await get_tree().process_frame
 	check(menu.get_node("Margin/Content/Options").get_child_count() == 7, "Main menu has seven entries")
+	var atmosphere: Node2D = menu.get_node("Atmosphere")
+	var walker: AnimatedSprite2D = atmosphere.get("walker")
+	check(walker.is_playing() and walker.sprite_frames.get_frame_count(&"walk") == 8, "Menu uses animated Minh atlas")
+	var old_x: float = walker.position.x
+	await get_tree().create_timer(0.25).timeout
+	check(walker.position.x > old_x and not walker.flip_h, "Menu Minh walks toward sunset")
+	var options: VBoxContainer = menu.get_node("Margin/Content/Options")
+	check((options.get_child(0) as Button).disabled and (options.get_child(2) as Button).disabled, "Unavailable save actions remain disabled")
+	(options.get_child(3) as Button).pressed.emit()
+	check(options.get_child_count() == 6, "Settings reachable")
+	(options.get_child(5) as Button).pressed.emit()
+	check(options.get_child_count() == 7, "Settings back returns to main menu")
+	(options.get_child(4) as Button).pressed.emit()
+	check(options.get_child_count() == 2, "Guide reachable")
+	(options.get_child(1) as Button).pressed.emit()
+	(options.get_child(5) as Button).pressed.emit()
+	check(options.get_child_count() == 2, "Credits reachable")
+	(options.get_child(1) as Button).pressed.emit()
+	check((options.get_child(1) as Button).has_focus(), "New game receives keyboard focus")
 	menu.queue_free()
 	await get_tree().process_frame
 	var session: SDSession = (load("res://scenes/main/game_session.tscn") as PackedScene).instantiate() as SDSession

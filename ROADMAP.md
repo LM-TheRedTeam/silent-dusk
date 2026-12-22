@@ -11,4 +11,4 @@ Phase gates — không triển khai tất cả một lượt.
 | 6 Alpha | toàn gameplay/cốt truyện, data | chơi xuyên suốt từ đầu tới kết thúc |
 | 7 Beta | bug/balance/optimization, localization/accessibility, Steamworks | release candidate & giấy phép |
 | 8 Release | commercial build, store/trailer, achievements/cloud, license, support | Steam release thật, không giả tích hợp |
-Mốc hiện tại: 0.1.0 (migration + Visual Prototype đầu tiên), chưa được phép nhảy thẳng Phase 2 trước art review.
+Mốc hiện tại: 0.1.2 (migration + Visual Prototype đầu tiên), chưa được phép nhảy thẳng Phase 2 trước art review.

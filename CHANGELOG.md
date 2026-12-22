@@ -1,4 +1,9 @@
 # Changelog
+## 0.1.2 — 2026-12-22
+- Dedicated original sunset main menu texture and animated Minh walking toward the horizon; gentle backdrop drift and atmospheric dust.
+- Retained the existing Godot menu functions and localization, plus the previous HUD cleanup.
+- Expanded headless smoke suite to 33 checks, verified texture dimensions and rendered the new menu.
+
 ## 0.1.1 — 2026-12-22
 - Art iteration based on user feedback: ten distinct original storefront textures (enamel, painted metal, timber, neon, canvas, lightbox, directional signs), individually generated and registered.
 - Rich sunset palette, differentiated facades, colored local storefront light and wet road highlights.

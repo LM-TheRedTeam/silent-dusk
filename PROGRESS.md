@@ -1,4 +1,4 @@
-# PROGRESS — 0.1.1 / 22-12-2026
+# PROGRESS — 0.1.2 / 22-12-2026
 Current gate: **Phase 0 migration + first Phase 1 Visual Prototype delivered for review. Phase 1 not accepted yet.**
 | System | State | Evidence / limitation |
 |---|---|---|
@@ -32,3 +32,9 @@ Current gate: **Phase 0 migration + first Phase 1 Visual Prototype delivered for
 - Separate authored sign art, warmer sunset / richer colored lighting, improved menu fonts and focus presentation; all remain prototype art, not commercial final.
 - Godot import, 25/25 smoke checks and real Compatibility render; extended preview for motel and pharmacy blocks. Rendering uses virtual software GPU, not target PC performance.
 - Gameplay systems and Phase 1 gate unchanged; awaiting art feedback.
+
+## 0.1.2 — Main Menu
+- Implemented / Tested: independent sunset backdrop, right-facing Minh walk from the existing 8-frame atlas, gentle background drift, contact shadow and screen dust. All seven existing Godot menu entries retained; save actions remain disabled intentionally.
+- Godot 4.8 import and 33/33 headless smoke checks passed, including settings/guide/credits, back, keyboard focus and walk motion. Raster verification passed (12 base textures, 10 signs, 42 localization pairs).
+- Actual Compatibility-render menu captured in docs/previews/menu.jpg; visually reviewed at 640×360. Virtual graphics hardware only, no target PC performance or Windows executable validation.
+- Menu art needs approval, character/background consistency polish and commercial AI/rights review; clouds are painted into the backdrop (not independently animated). Phase 1 remains open.
