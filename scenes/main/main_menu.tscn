@@ -35,7 +35,7 @@ offset_bottom = 509.0
 
 [node name="Content" type="VBoxContainer" parent="Margin"]
 layout_mode = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 12
 
 [node name="Heading" type="Label" parent="Margin/Content"]
 layout_mode = 2
@@ -46,20 +46,6 @@ theme_override_constants/shadow_offset_y = 3
 theme_override_fonts/font = ExtResource("3")
 theme_override_font_sizes/font_size = 78
 text = "SILENT DUSK"
-
-[node name="Subtitle" type="Label" parent="Margin/Content"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.82, 0.71, 0.51, 1)
-theme_override_fonts/font = ExtResource("3")
-theme_override_font_sizes/font_size = 21
-
-[node name="Tagline" type="Label" parent="Margin/Content"]
-custom_minimum_size = Vector2(375, 44)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.73, 0.79, 0.78, 1)
-theme_override_fonts/font = ExtResource("4")
-theme_override_font_sizes/font_size = 15
-autowrap_mode = 3
 
 [node name="AccentRule" type="ColorRect" parent="Margin/Content"]
 custom_minimum_size = Vector2(0, 1)

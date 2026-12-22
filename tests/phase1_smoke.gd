@@ -34,6 +34,7 @@ func _run() -> void:
 	get_tree().root.add_child(menu)
 	await get_tree().process_frame
 	check(menu.get_node("Margin/Content/Options").get_child_count() == 7, "Main menu has seven entries")
+	check(not menu.has_node("Margin/Content/Subtitle") and not menu.has_node("Margin/Content/Tagline"), "Menu displays title without subtitle or tagline")
 	var atmosphere: Node2D = menu.get_node("Atmosphere")
 	var walker: AnimatedSprite2D = atmosphere.get("walker")
 	check(walker.is_playing() and walker.sprite_frames.get_frame_count(&"walk") == 8, "Menu uses animated Minh atlas")

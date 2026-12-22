@@ -38,3 +38,7 @@ Current gate: **Phase 0 migration + first Phase 1 Visual Prototype delivered for
 - Godot 4.8 import and 33/33 headless smoke checks passed, including settings/guide/credits, back, keyboard focus and walk motion. Raster verification passed (12 base textures, 10 signs, 42 localization pairs).
 - Actual Compatibility-render menu captured in docs/previews/menu.jpg; visually reviewed at 640×360. Virtual graphics hardware only, no target PC performance or Windows executable validation.
 - Menu art needs approval, character/background consistency polish and commercial AI/rights review; clouds are painted into the backdrop (not independently animated). Phase 1 remains open.
+
+### Main menu title cleanup (0.1.2)
+- Implemented / Tested: removed subtitle and tagline from the menu scene and script in both languages; retained the title, seven buttons, version label, animated background and existing behavior.
+- 34/34 smoke checks passed; refreshed real Godot Compatibility-render preview. No new Windows build.

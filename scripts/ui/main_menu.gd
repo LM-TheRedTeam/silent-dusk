@@ -2,8 +2,6 @@ extends Control
 
 @onready var content: VBoxContainer = $Margin/Content
 @onready var heading: Label = $Margin/Content/Heading
-@onready var subtitle: Label = $Margin/Content/Subtitle
-@onready var tagline: Label = $Margin/Content/Tagline
 @onready var options: VBoxContainer = $Margin/Content/Options
 @onready var version_label: Label = $Version
 
@@ -13,8 +11,6 @@ func _ready() -> void:
 
 func _refresh() -> void:
 	heading.text = "SILENT DUSK"
-	subtitle.text = tr("MENU_SUBTITLE")
-	tagline.text = tr("TAGLINE")
 	version_label.text = tr("PROTOTYPE")
 	_show_main()
 

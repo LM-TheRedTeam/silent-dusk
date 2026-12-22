@@ -1,5 +1,6 @@
 # Changelog
 ## 0.1.2 — 2026-12-22
+- Main-menu title-only presentation per user feedback; remove subtitle and tagline, retain all functions. 34/34 smoke checks.
 - Dedicated original sunset main menu texture and animated Minh walking toward the horizon; gentle backdrop drift and atmospheric dust.
 - Retained the existing Godot menu functions and localization, plus the previous HUD cleanup.
 - Expanded headless smoke suite to 33 checks, verified texture dimensions and rendered the new menu.
