@@ -233,6 +233,75 @@ func _run() -> void:
 	check(not session.weather.active, "Indoor weather restored")
 	check(session.evidence.records.size() == 5, "Evidence survives area transitions")
 	check(not session.change_area_now(&"unknown", &"start"), "Unknown area rejected")
+	# Verify real timed combat in the same corridor after all story checks.
+	check(InputMap.has_action("punch") and InputMap.has_action("push") and InputMap.has_action("dodge"), "Combat input actions registered")
+	session.change_area_now(&"corridor", &"start")
+	infected = session.walker
+	infected.position.x = 1040
+	infected.state = SDWalker.State.ATTACK
+	infected.state_time = 0.0
+	infected.facing = -1
+	session.player.position.x = 995
+	session.player.facing = 1
+	session.player.interacting = 0.0
+	session.player.hurt_timer = 0.0
+	session.combat.stamina = 100.0
+	session.combat.recovery = 0.0
+	check(session.start_combat(SDCombat.Action.PUNCH), "Punch starts and spends stamina")
+	check(session.combat.stamina == 76.0 and session.player.sprite.animation == &"punch", "Punch uses dedicated animation and stamina")
+	check(not session.start_combat(SDCombat.Action.PUNCH), "Attack spam blocked during committed action")
+	await _frames(5)
+	check(infected.health == 100, "No damage before punch contact frame")
+	await _frames(13)
+	check(infected.health == 75 and infected.state == SDWalker.State.STAGGER, "Punch lands and interrupts infected")
+	await _frames(43)
+	check(session.combat.action == SDCombat.Action.NONE, "Combat recovery releases player")
+	session.player.position.x = infected.position.x - 42
+	session.player.facing = 1
+	session.player.hurt_timer = 0.0
+	session.combat.recovery = 0.0
+	infected.state = SDWalker.State.ATTACK
+	infected.state_time = 0.0
+	var before_x: float = infected.position.x
+	check(session.start_combat(SDCombat.Action.PUSH), "Shove starts")
+	await _frames(23)
+	check(infected.health == 75 and infected.position.x > before_x + 15.0, "Shove creates space without health damage")
+	await _frames(39)
+	session.player.position.x = 940
+	session.player.facing = 1
+	session.player.hurt_timer = 0.0
+	session.combat.recovery = 0.0
+	var dodge_x: float = session.player.position.x
+	check(session.start_combat(SDCombat.Action.DODGE), "Backstep starts")
+	await _frames(16)
+	check(session.player.position.x < dodge_x - 35.0, "Backstep actually moves player away")
+	await _frames(42)
+	session.combat.stamina = 5.0
+	session.combat.recovery = 0.0
+	check(not session.start_combat(SDCombat.Action.PUNCH), "Exhaustion prevents attack")
+	await _frames(100)
+	check(session.combat.stamina > 5.0, "Stamina regenerates after delay")
+	# Final strike and corpse persistence; remaining health set for isolated lethal test.
+	infected.position.x = 1040
+	infected.health = 25
+	infected.state = SDWalker.State.ATTACK
+	infected.state_time = 0.0
+	infected.facing = -1
+	session.player.position.x = 995
+	session.player.facing = 1
+	session.player.hurt_timer = 0.0
+	session.combat.stamina = 100.0
+	session.combat.recovery = 0.0
+	check(session.start_combat(SDCombat.Action.PUNCH), "Final strike starts")
+	await _frames(22)
+	check(infected.state == SDWalker.State.DEAD and infected.health == 0 and infected.actor.animation == &"fall", "Lethal hit triggers fall")
+	await _frames(55)
+	var safe_health: int = session.health
+	await _frames(30)
+	check(session.health == safe_health and not infected.hear_noise(session.player.position, 300.0), "Dead infected cannot attack or hear")
+	session.change_area_now(&"reception", &"start")
+	session.change_area_now(&"corridor", &"start")
+	check(session.walker.state == SDWalker.State.DEAD and session.walker.actor.frame == 7, "Corpse remains dead on area re-entry")
 	session.ambience.stop()
 	await get_tree().create_timer(0.15).timeout
 	session.queue_free()

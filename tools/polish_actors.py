@@ -9,12 +9,22 @@ def line(d,p,c,w=1): d.line([(round(x),round(y)) for x,y in p],fill=c,width=w)
 # Share the original adult silhouette and proportions, not the environment-generator side effects.
 src=(Path(__file__).parent/'build_art.py').read_text()
 code=src[src.index('CELL=128; FRAMES='):src.index('sheet=Image.new',src.index('CELL=128; FRAMES='))]
-code=code.replace("'interact':4}", "'interact':4,'crouch_idle':4,'hurt':6}")
+code=code.replace("'interact':4}", "'interact':4,'crouch_idle':4,'hurt':6,'punch':6,'push':6,'dodge':6}")
 code=code.replace("crouch=state=='crouch'", "crouch=state in ('crouch','crouch_idle')")
 code=code.replace("hx=62+(4 if run else 0)", "hx=62+(4 if run else 0)-(round(8*math.sin(math.pi*i/n)) if state=='hurt' else 0)")
-code=code.replace("reach=state=='interact'", "reach=state in ('interact','hurt')")
+code=code.replace("reach=state=='interact'", "reach=state in ('interact','hurt','punch','push','dodge')")
 code=code.replace("(22 if reach else 0)", "(round(22*math.sin(math.pi*(i+1)/(n+1))) if reach else 0)")
 code=code.replace("(23 if reach else 0)", "(round(23*math.sin(math.pi*(i+1)/(n+1))) if reach else 0)")
+code=code.replace("    limb(d,shoulder,elbow,hand,", """    if state in ('punch','push','dodge'):
+        progress=[0,0.25,1,0.78,0.35,0][i]
+        if state=='dodge':
+            shoulder=(hx-4,hipy-43); elbow=(hx-10,hipy-24); hand=(hx+5,hipy-38)
+        else:
+            hand=(hx+7+progress*(36 if state=='punch' else 29),hipy-40+4*progress)
+            elbow=(hx-5+progress*21,hipy-30-progress*9)
+            if state=='push':
+                limb(d,(hx+9,hipy-42),(hx+13+progress*17,hipy-31),(hx+20+progress*23,hipy-38),'#4b6047','#344c3c','#778465',10,8)
+    limb(d,shoulder,elbow,hand,""")
 code=code.replace("    return im", """    # Clustered wear highlights: jacket stitching, pack seam, cuffs, scuffed leather.
     line(d,[(hx-19,hipy-40),(hx-20,hipy-29)],'#b2a17c')
     line(d,[(hx-12,hipy-46),(hx-8,hipy-44)],'#9aa482')
@@ -26,13 +36,14 @@ exec(code,globals())
 sheet=Image.new('RGBA',(1024,128*len(FRAMES)))
 for row,(state,n) in enumerate(FRAMES.items()):
     for i in range(n): sheet.alpha_composite(frame(state,i,n),(i*128,row*128))
-sheet.save(ROOT/'characters/minh_polished.png',optimize=True)
+sheet.save(ROOT/'characters/minh_combat.png',optimize=True)
 # Infected: slouched adult former maintenance worker, frayed uniform, staggered gait.
 def infected(state,i,n):
     im=Image.new('RGBA',(128,128)); d=ImageDraw.Draw(im); a=math.tau*i/n
     walking=state=='walk'; attack=state=='attack'
     reach=math.sin(math.pi*i/(n-1)) if attack else 0
     h=76+round(math.sin(a)* (2 if walking else 1)); x=60+round(6*reach)
+    if state=='hurt': x-=round(10*math.sin(math.pi*i/(n-1)))
     for side in (-1,1):
         phase=a+(math.pi if side==-1 else 0)
         dx=round(math.sin(phase)*14) if walking else side*4
@@ -63,10 +74,20 @@ def infected(state,i,n):
     line(d,[(xx-7,yy-4),(xx-2,yy-5),(xx+4,yy-4)],'#56605a')
     box(d,xx+3,yy+7,6,3,'#414943');box(d,xx+6,yy+8,2,1,'#c1bca4');box(d,xx+4,yy+16,5,2,'#514e46')
     return im
-sheet=Image.new('RGBA',(1024,384))
-for row,(state,n) in enumerate([('walk',8),('idle',4),('attack',6)]):
-    for i in range(n): sheet.alpha_composite(infected(state,i,n),(i*128,row*128))
-sheet.save(ROOT/'characters/walker_polished.png',optimize=True)
+sheet=Image.new('RGBA',(1024,640))
+for row,(state,n) in enumerate([('walk',8),('idle',4),('attack',6),('hurt',4),('fall',8)]):
+    for i in range(n):
+        pose=infected(state,i,n)
+        if state=='fall':
+            # Authored pose tilted back in stages then grounded; final frame persists.
+            angle=[0,13,26,43,60,77,90,90][i]
+            pose=pose.rotate(angle,resample=Image.Resampling.NEAREST,expand=True)
+            bounds=pose.getbbox();pose=pose.crop(bounds)
+            cell=Image.new('RGBA',(128,128))
+            cell.alpha_composite(pose,((128-pose.width)//2,122-pose.height))
+            pose=cell
+        sheet.alpha_composite(pose,(i*128,row*128))
+sheet.save(ROOT/'characters/walker_combat.png',optimize=True)
 # Foreground housekeeping handcart: real sight occluder; low enough to see over standing.
 im=Image.new('RGBA',(100,94));d=ImageDraw.Draw(im);r=random.Random(2032)
 for x in (13,75):

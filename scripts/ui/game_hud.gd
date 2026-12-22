@@ -19,6 +19,8 @@ var bag_text: Label
 var status: Label
 var goal: Label
 var health_label: Label
+var stamina_label: Label
+var stamina_bar: ProgressBar
 var defeat: PanelContainer
 var status_tween: Tween
 signal retry_requested
@@ -89,6 +91,22 @@ func _ready() -> void:
 	health_label = SDUI.label("", 16, Color("#e7a18c"))
 	health_label.position = Vector2(24, 480)
 	root.add_child(health_label)
+	stamina_label = SDUI.label(tr("STAMINA"), 13, Color("#d8c7a6"))
+	stamina_label.position = Vector2(815, 479)
+	root.add_child(stamina_label)
+	stamina_bar = ProgressBar.new()
+	stamina_bar.position = Vector2(815, 500)
+	stamina_bar.size = Vector2(120, 5)
+	stamina_bar.show_percentage = false
+	stamina_bar.max_value = 100
+	var track: StyleBoxFlat = StyleBoxFlat.new()
+	track.bg_color = Color("#263835")
+	var fill: StyleBoxFlat = StyleBoxFlat.new()
+	fill.bg_color = Color("#d5bf84")
+	stamina_bar.add_theme_stylebox_override("background", track)
+	stamina_bar.add_theme_stylebox_override("fill", fill)
+	root.add_child(stamina_bar)
+	update_stamina(100.0)
 	status = SDUI.label("", 17, Color("#e0c5a0"))
 	status.position = Vector2(170, 440)
 	status.size = Vector2(620, 35)
@@ -181,3 +199,8 @@ func update_health(value: int) -> void:
 func show_defeat() -> void:
 	defeat.show()
 	(defeat.get_child(0).get_child(1) as Button).grab_focus()
+
+func update_stamina(value: float) -> void:
+	stamina_bar.value = value
+	stamina_bar.visible = value < 99.5
+	stamina_label.visible = stamina_bar.visible

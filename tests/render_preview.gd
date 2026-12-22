@@ -46,6 +46,33 @@ func _capture() -> void:
 	await RenderingServer.frame_post_draw
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(folder.path_join("lodging_corridor.png"))
+	# Controlled rendering fixture: capture actual punch contact and fall animation.
+	scene.walker.position.x = 1040.0
+	scene.walker.facing = -1
+	scene.walker.state = SDWalker.State.ATTACK
+	scene.walker.state_time = 0.0
+	scene.player.position.x = 995.0
+	scene.player.facing = 1
+	scene.player.interacting = 0.0
+	scene.player.camera.reset_smoothing()
+	scene.start_combat(SDCombat.Action.PUNCH)
+	await get_tree().create_timer(0.25).timeout
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(folder.path_join("combat_contact.png"))
+	await get_tree().create_timer(0.75).timeout
+	scene.walker.health = 25
+	scene.walker.position.x = 1040.0
+	scene.walker.facing = -1
+	scene.walker.state = SDWalker.State.ATTACK
+	scene.walker.state_time = 0.0
+	scene.player.position.x = 995.0
+	scene.player.facing = 1
+	scene.player.hurt_timer = 0.0
+	scene.combat.recovery = 0.0
+	scene.start_combat(SDCombat.Action.PUNCH)
+	await get_tree().create_timer(1.0).timeout
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(folder.path_join("combat_fall.png"))
 	scene.change_area_now(&"room04", &"start")
 	scene.player.position = Vector2(600, 427)
 	scene.player.camera.reset_smoothing()
@@ -73,6 +100,8 @@ func _capture() -> void:
 	get_viewport().get_texture().get_image().save_png(folder.path_join("street_pharmacy.png"))
 	scene.ambience.stop()
 	scene.voice.stop()
+	scene.foley.stop()
+	scene.combat_audio.stop()
 	scene.queue_free()
 	await get_tree().process_frame
 	await get_tree().create_timer(0.15).timeout

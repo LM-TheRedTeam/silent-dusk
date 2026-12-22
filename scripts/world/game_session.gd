@@ -30,10 +30,15 @@ var walker: SDWalker
 var warned: bool = false
 var walker_memory: Dictionary = {}
 var foley: SDLodgingFoley = SDLodgingFoley.new()
+var combat: SDCombat = SDCombat.new()
+var combat_audio: AudioStreamPlayer2D = AudioStreamPlayer2D.new()
 
 func _ready() -> void:
 	add_child(voice)
 	add_child(foley)
+	player.add_child(combat_audio)
+	combat_audio.volume_db = -16.0
+	combat_audio.max_distance = 380.0
 	hud.resume_requested.connect(_toggle_pause)
 	hud.retry_requested.connect(func() -> void: get_tree().reload_current_scene())
 	hud.menu_requested.connect(func() -> void: get_tree().change_scene_to_file("res://scenes/main/main_menu.tscn"))
@@ -45,7 +50,7 @@ func change_area_now(id: StringName, spawn: StringName) -> bool:
 	if not AREAS.has(id):
 		return false
 	if is_instance_valid(walker):
-		walker_memory = {"x": walker.position.x, "state": walker.state, "facing": walker.facing, "last_known": walker.last_known}
+		walker_memory = {"x": walker.position.x, "state": walker.state, "facing": walker.facing, "last_known": walker.last_known, "health": walker.health}
 	if is_instance_valid(area):
 		area_host.remove_child(area)
 		area.queue_free()
@@ -59,7 +64,11 @@ func change_area_now(id: StringName, spawn: StringName) -> bool:
 			walker.position.x = float(walker_memory["x"])
 			walker.facing = int(walker_memory["facing"])
 			walker.last_known = float(walker_memory.get("last_known", walker.position.x))
-			walker.state = SDWalker.State.IDLE if int(walker_memory["state"]) == SDWalker.State.IDLE else SDWalker.State.SEARCH
+			walker.health = int(walker_memory.get("health", 100))
+			if walker.health <= 0:
+				walker.restore_corpse()
+			else:
+				walker.state = SDWalker.State.IDLE if int(walker_memory["state"]) == SDWalker.State.IDLE else SDWalker.State.SEARCH
 		walker.struck.connect(_on_hit)
 		walker.spotted.connect(func() -> void: hud.flash_status(tr("DANGER_ALERT")))
 	for node: Node in area.get_node("Interactions").get_children():
@@ -100,7 +109,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_finish_wake()
 			get_viewport().set_input_as_handled()
 		return
-	if event.is_action_pressed("inventory") and not transitioning and not paused:
+	if event.is_action_pressed("inventory") and not transitioning and not paused and combat.action == SDCombat.Action.NONE:
 		_toggle_bag()
 		get_viewport().set_input_as_handled()
 		return
@@ -113,7 +122,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_toggle_bag()
 			get_viewport().set_input_as_handled()
 		return
-	if event.is_action_pressed("journal") and not transitioning and not paused:
+	if event.is_action_pressed("journal") and not transitioning and not paused and combat.action == SDCombat.Action.NONE:
 		_toggle_journal()
 		get_viewport().set_input_as_handled()
 		return
@@ -131,7 +140,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if paused or transitioning:
 		return
-	if event.is_action_pressed("interact"):
+	if not hud.note_open and event.is_action_pressed("punch"):
+		start_combat(SDCombat.Action.PUNCH)
+		get_viewport().set_input_as_handled()
+	elif not hud.note_open and event.is_action_pressed("push"):
+		start_combat(SDCombat.Action.PUSH)
+		get_viewport().set_input_as_handled()
+	elif not hud.note_open and event.is_action_pressed("dodge"):
+		start_combat(SDCombat.Action.DODGE)
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("interact"):
 		interact_nearby()
 		get_viewport().set_input_as_handled()
 	elif not hud.note_open and event.is_action_pressed("flashlight"):
@@ -141,7 +159,22 @@ func _unhandled_input(event: InputEvent) -> void:
 		lighting.preview_next()
 		get_viewport().set_input_as_handled()
 
+func start_combat(action: SDCombat.Action) -> bool:
+	if paused or transitioning or waking or dead or hud.note_open or hud.journal.visible or hud.bag.visible:
+		return false
+	if not combat.begin(action, player):
+		if combat.stamina < 18.0:
+			hud.flash_status(tr("COMBAT_TIRED"))
+		return false
+	combat_audio.stream = preload("res://audio/foley/effort.wav") if action == SDCombat.Action.DODGE else preload("res://audio/foley/swing.wav")
+	combat_audio.play()
+	if is_instance_valid(walker):
+		walker.hear_noise(player.global_position, 120.0 if action == SDCombat.Action.DODGE else 155.0)
+	return true
+
 func interact_nearby() -> void:
+	if combat.action != SDCombat.Action.NONE:
+		return
 	if paused or transitioning or waking or dead or hud.journal.visible or hud.bag.visible:
 		return
 	if hud.note_open:
@@ -219,6 +252,15 @@ func _toggle_pause() -> void:
 	ambience.stream_paused = paused
 	voice.stream_paused = paused
 	foley.stream_paused = paused
+	combat_audio.stream_paused = paused
+	if is_instance_valid(walker):
+		walker.groan.stream_paused = paused
+		walker.impact_audio.stream_paused = paused
+		walker.step_audio.stream_paused = paused
+		if paused:
+			walker.actor.pause()
+		elif walker.state != SDWalker.State.DEAD:
+			walker.actor.play()
 	lighting.advancing = not paused
 	weather.set_process(not paused)
 	hud.show_pause(paused)
@@ -254,13 +296,22 @@ func _finish_wake() -> void:
 func _physics_process(delta: float) -> void:
 	if paused or transitioning or waking or dead or hud.note_open or hud.bag.visible or hud.journal.visible:
 		return
+	var hit_contact: bool = combat.tick(delta, player, walker)
+	hud.update_stamina(combat.stamina)
+	if hit_contact:
+		if is_instance_valid(walker) and walker.state == SDWalker.State.DEAD:
+			hud.flash_status(tr("INFECTED_DOWN"))
+		# A tiny, short camera impulse, separate from locomotion camera smoothing.
+		player.camera.offset.y = 2.5
+		var shake: Tween = create_tween()
+		shake.tween_property(player.camera, "offset:y", 0.0, 0.12)
 	var crouched: bool = Input.is_action_pressed("crouch")
 	var step: bool = foley.step(delta, absf(player.velocity.x), area.interior, crouched)
 	if not is_instance_valid(walker):
 		return
-	if not warned and absf(player.global_position.x-walker.global_position.x) < 390.0:
+	if not warned and walker.state != SDWalker.State.DEAD and absf(player.global_position.x-walker.global_position.x) < 390.0:
 		warned = true
-		hud.flash_status(tr("DANGER_HINT"))
+		hud.flash_status(tr("COMBAT_HINT"))
 	if step:
 		walker.hear_noise(player.global_position, 50.0 if crouched else (295.0 if absf(player.velocity.x) > 165.0 else 125.0))
 	walker.tick(delta, player, crouched)
@@ -294,6 +345,7 @@ func _use_bandage() -> void:
 func _on_hit() -> void:
 	if dead:
 		return
+	combat.cancel(player)
 	health = maxi(0, health - 25)
 	player.play_hurt()
 	hud.update_health(health)

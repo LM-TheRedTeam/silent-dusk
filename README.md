@@ -1,14 +1,14 @@
 # SILENT DUSK
 **Hoàng Hôn Tĩnh Lặng** — *Survival has a price. Humanity has another.*
 
-Original Vietnamese post-apocalyptic side-scrolling survival horror. Commercial indie project targeting Windows and Steam, presently **0.1.5 Visual & AI Prototype**, not a finished game. Lead project: LM — The Red Team.
+Original Vietnamese post-apocalyptic side-scrolling survival horror. Commercial indie project targeting Windows and Steam, presently **0.1.6 Visual & Combat Prototype**, not a finished game. Lead project: LM — The Red Team.
 
 ![Actual Godot street preview](docs/previews/street.jpg)
 
 ## Chạy trên PC
 1. Cài **Godot 4.8 stable** bản Standard (GDScript), từ https://godotengine.org/download/.
 2. Clone hoặc tải ZIP của repository, giải nén. Trong Godot Project Manager chọn Import → `project.godot` ngay tại thư mục gốc; mở project rồi F5.
-3. Chọn Trò chơi mới. Minh tỉnh dậy trong phòng 02 (E bỏ qua hoạt ảnh), đi qua hành lang, phòng 04 và quầy lễ tân để ra phố. C đi khom và ẩn sau xe đẩy thấp khi gặp người nhiễm. Chạy gây tiếng động; nếu bị phát hiện, lùi khỏi cú vồ và thoát qua cửa. I mở balo; Q dùng băng gạc nếu bị thương. Đọc điện thoại, phiếu sửa xe, biên nhận, thuốc, giấy giao hàng và báo/thông báo ngoài phố. J / Back mở Sổ ghi chép (chỉ lưu trong phiên). T dùng thử chu kỳ sáng/tối.
+3. Chọn Trò chơi mới. Minh tỉnh dậy trong phòng 02 (E bỏ qua hoạt ảnh), đi qua hành lang, phòng 04 và quầy lễ tân để ra phố. C đi khom và ẩn sau xe đẩy thấp khi gặp người nhiễm. Chạy gây tiếng động; nếu bị phát hiện, lùi khỏi cú vồ hoặc đẩy lùi người nhiễm để thoát qua cửa. Đấm gây sát thương nhưng tốn thể lực; tránh giao tranh vẫn ưu tiên. I mở balo; Q dùng băng gạc nếu bị thương. Đọc điện thoại, phiếu sửa xe, biên nhận, thuốc, giấy giao hàng và báo/thông báo ngoài phố. J / Back mở Sổ ghi chép (chỉ lưu trong phiên). T dùng thử chu kỳ sáng/tối.
 4. Menu **Tiếp tục / Tải trò chơi** chưa hoạt động vì chưa có gameplay save system.
 
 | Keyboard | Controller | Tác dụng |
@@ -22,6 +22,9 @@ Original Vietnamese post-apocalyptic side-scrolling survival horror. Commercial 
 | J | Back | Sổ ghi chép |
 | I | LB | Balo |
 | Q | R3 | Dùng băng gạc |
+| K / Chuột trái | RT | Đấm |
+| G | LT | Đẩy lùi |
+| Space | L3 | Lùi né |
 | Esc | Start | Tạm dừng |
 
 Mouse điều khiển menu. Mappings controller có trong code, chưa kiểm trên tay cầm thật.
@@ -52,6 +55,8 @@ Phải có cả .exe và .pck nếu preset không embed. Môi trường hiện t
 
 ## Current screenshots
 [Lodging corridor](docs/previews/lodging_corridor.jpg) · [Reception](docs/previews/lodging_reception.jpg) · [Room 04](docs/previews/lodging_room04.jpg) · [Wake sequence](docs/previews/lodging_wake.jpg)
+[Punch contact](docs/previews/combat_contact.jpg) · [Infected fall](docs/previews/combat_fall.jpg)
+
 [Repair evidence](docs/previews/prologue_repair.jpg) · [Field notes](docs/previews/prologue_journal.jpg)
 
 Voice preview: [Minh — deep nonverbal cue](audio/voice/cues/minh/cue_1.ogg). Original synthetic placeholder, not a real actor or English dialogue.
@@ -60,4 +65,4 @@ Voice preview: [Minh — deep nonverbal cue](audio/voice/cues/minh/cue_1.ogg). O
 ![Pharmacy district](docs/previews/street_pharmacy.jpg)
 ![Room render](docs/previews/room.jpg)
 
-Đồ họa chưa được chủ dự án duyệt, chưa đạt chuẩn thương mại cuối cùng. Có người nhiễm, né tránh và balo cơ bản; chưa có chiến đấu chủ động, xe tải, NPC hoặc lưu tiến độ gameplay; xem PROGRESS.md.
+Đồ họa chưa được chủ dự án duyệt, chưa đạt chuẩn thương mại cuối cùng. Có người nhiễm, né tránh và balo cơ bản; đã có cận chiến tay không cơ bản; chưa có vũ khí, xe tải, NPC hoặc lưu tiến độ gameplay; xem PROGRESS.md.

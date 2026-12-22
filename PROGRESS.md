@@ -1,4 +1,4 @@
-# PROGRESS — 0.1.5 / 22-12-2026
+# PROGRESS — 0.1.6 / 22-12-2026
 Current gate: **Phase 0 migration + first Phase 1 Visual Prototype delivered for review. Phase 1 not accepted yet.**
 | System | State | Evidence / limitation |
 |---|---|---|
@@ -64,3 +64,13 @@ Current gate: **Phase 0 migration + first Phase 1 Visual Prototype delivered for
 - Tested: 72/72 Godot 4.8 headless checks, including cover occlusion, noise attenuation, last-known memory and dodge/hit timing; 26 raster dimensions, 10 sign textures, 101 localization pairs.
 - Partially implemented: commercial art consistency (Room 04/reception/street and wake animation still older pipeline), final animation/audio design, navigation and varied infected. Phase 1 gate still open. No claimed complete 30-minute chapter, Steam integration, target PC performance, Windows executable or real controller test.
 - Actual 960×540 Godot Compatibility render captured for all 11 existing preview views; Room 02 and corridor visually checked. Virtual software GPU, not a performance benchmark. Render-only harness emitted two ObjectDB leak warnings at exit (still to diagnose); headless gameplay smoke completed 72/72 without reported script errors. No Windows export performed.
+
+
+## 0.1.6 — An Bình visual consistency & first combat
+- Implemented: unique original AI-assisted HD textures for Room 04 and reception matching Room 02/corridor. Four lodging spaces now share color/material direction. Pickup elevation adjusted to tabletop; original records, area links, story and all pickups retained.
+- Implemented: SDCombat typed module for timed punch, shove, backstep, recovery, stamina consumption and regeneration. Punch checks direction/range/ray at contact; shove creates space without damage; backstep physically moves the player and grants no invulnerability. Hit interrupts player actions. Ten adult Minh animation rows, five infected rows including stagger and fall. Defeated infected remains dead upon area transition (session only); no kill reward or respawn.
+- Implemented: localized, conditional stamina HUD; keyboard/mouse/controller mappings and guide. Distance-attenuated walker footstep/impact/groan, player swing and effort sounds; original synthetic cues, not final recording. Subtle window dust and light variation across four spaces. Short hit camera impulse.
+- Tested: 89/89 headless gameplay regression checks before final atmosphere/audio pass, including timing, recovery, stamina, interrupt, shove, physical backstep, fall and corpse persistence; 30 base rasters, 10 signs, 105 translation pairs after adding the final defeat status.
+- Partially implemented: no weapons, active block, multiple infected/group navigation, injury/needs simulation, vehicle, permanent save, later narrative scenes, full 20–30-minute prologue or commercial-ready animation/audio. Street and wake sequence still older art. Controller mappings present but not tested on physical hardware; Windows executable, measured target PC performance and Steam integration pending; Phase 1 art gate remains open.
+
+- Final QA: clean Godot 4.8 import, 89/89 gameplay headless checks, all 13 actual Compatibility 960×540 render previews captured. Earlier render run showed two ObjectDB exit warnings; final verbose render completed without those warnings, so no claim of a fully resolved intermittent issue. Virtual software GPU only. PCK export succeeded; no Windows executable build.

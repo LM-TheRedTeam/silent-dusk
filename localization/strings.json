@@ -36,8 +36,8 @@
     "en": "Quit"
   },
   "PROTOTYPE": {
-    "vi": "BẢN THỬ NGHIỆM • 0.1.5",
-    "en": "PROTOTYPE • 0.1.5"
+    "vi": "BẢN THỬ NGHIỆM • 0.1.6",
+    "en": "PROTOTYPE • 0.1.6"
   },
   "SAVE_UNAVAILABLE": {
     "vi": "Lưu tiến độ sẽ được triển khai ở Phase 2.",
@@ -76,8 +76,8 @@
     "en": "Off"
   },
   "GUIDE_BODY": {
-    "vi": "A / D hoặc ← / →  ·  Di chuyển\nShift  ·  Chạy\nC  ·  Đi khom\nE  ·  Tương tác / cửa\nF  ·  Đèn pin\nT  ·  Đổi ngày / đêm (thử nghiệm)\nEsc  ·  Tạm dừng\n\nTay cầm: cần trái / D-pad, RB chạy, B khom, A tương tác, X đèn pin, Y đổi thời gian, Start tạm dừng.\nJ / BACK  ·  Sổ ghi chép\nI / LB  ·  Balo\nQ  ·  Dùng băng gạc",
-    "en": "A / D or ← / →  ·  Move\nShift  ·  Sprint\nC  ·  Crouch\nE  ·  Interact / door\nF  ·  Flashlight\nT  ·  Preview day/night\nEsc  ·  Pause\n\nController: left stick / D-pad, RB sprint, B crouch, A interact, X flashlight, Y time preview, Start pause.\nJ / BACK  ·  Field notes\nI / LB  ·  Backpack\nQ  ·  Use bandage"
+    "vi": "A/D, ←/→ · Di chuyển  /  C · Khom\nShift · Chạy  /  Space · Lùi né\nE · Tương tác  /  F · Đèn pin\nK hoặc chuột trái · Đấm  /  G · Đẩy\nI · Balo  /  Q · Băng gạc  /  J · Sổ\nT · Thử ngày/đêm  /  Esc · Tạm dừng\n\nTay cầm: cần trái di chuyển, RB chạy, B khom, A tương tác, X đèn pin, RT đấm, LT đẩy, L3 né, LB balo, R3 băng gạc, Back sổ, Y thời gian, Start dừng.",
+    "en": "A/D, ←/→ · Move  /  C · Crouch\nShift · Sprint  /  Space · Backstep\nE · Interact  /  F · Flashlight\nK or left click · Punch  /  G · Shove\nI · Bag  /  Q · Bandage  /  J · Notes\nT · Preview time  /  Esc · Pause\n\nController: left stick move, RB sprint, B crouch, A interact, X torch, RT punch, LT shove, L3 dodge, LB bag, R3 bandage, Back notes, Y time, Start pause."
   },
   "CREDITS_BODY": {
     "vi": "Một dự án game độc lập của LM — The Red Team.\nBối cảnh, nhân vật và hình ảnh prototype được phát triển riêng cho Silent Dusk.",
@@ -402,5 +402,21 @@
   "BANDAGE_USED": {
     "vi": "Đã dùng băng gạc",
     "en": "Bandage used"
+  },
+  "COMBAT_HINT": {
+    "vi": "Đi khom và tránh giao tranh. K đấm · G đẩy · Space lùi né.",
+    "en": "Crouch and avoid conflict. K punch · G shove · Space backstep."
+  },
+  "STAMINA": {
+    "vi": "Thể lực",
+    "en": "Stamina"
+  },
+  "COMBAT_TIRED": {
+    "vi": "Minh cần lấy lại hơi.",
+    "en": "Minh needs to catch his breath."
+  },
+  "INFECTED_DOWN": {
+    "vi": "Người nhiễm đã gục.",
+    "en": "The infected is down."
   }
 }

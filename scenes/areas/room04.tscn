@@ -3,8 +3,10 @@
 [ext_resource type="Script" path="res://scripts/world/area.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world/interaction.gd" id="2"]
 [ext_resource type="Texture2D" path="res://assets/lighting/glow.png" id="3"]
-[ext_resource type="Texture2D" path="res://assets/environment/lodging_room04.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/environment/lodging_room04_hd.webp" id="4"]
 [ext_resource type="Texture2D" path="res://assets/environment/lodging_pickups.png" id="pickup"]
+
+[ext_resource type="Script" path="res://scripts/world/lodging_atmosphere.gd" id="atmo"]
 
 [sub_resource type="RectangleShape2D" id="Ground"]
 size = Vector2(960, 36)
@@ -65,7 +67,7 @@ pickup_id = &"Bandage04"
 item_id = &"BANDAGE"
 
 [node name="PickupArt" type="Sprite2D" parent="Interactions/Bandage04"]
-position = Vector2(0, -124)
+position = Vector2(0, -137)
 texture = ExtResource("pickup")
 region_enabled = true
 region_rect = Rect2(32, 0, 32, 32)
@@ -80,7 +82,7 @@ pickup_id = &"Batteries04"
 item_id = &"BATTERY"
 
 [node name="PickupArt" type="Sprite2D" parent="Interactions/Batteries04"]
-position = Vector2(0, -125)
+position = Vector2(0, -138)
 texture = ExtResource("pickup")
 region_enabled = true
 region_rect = Rect2(96, 0, 32, 32)
@@ -90,7 +92,12 @@ z_index = 2
 [node name="Light0" type="PointLight2D" parent="."]
 position = Vector2(465, 180)
 color = Color(0.93, 0.61, 0.42, 1)
-energy = 0.8
+energy = 0.28
 texture_scale = 2.2
 texture = ExtResource("3")
 
+
+[node name="Atmosphere" type="Node2D" parent="."]
+script = ExtResource("atmo")
+z_index = 2
+window_centers = PackedFloat32Array(465)

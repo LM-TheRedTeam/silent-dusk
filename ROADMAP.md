@@ -11,4 +11,4 @@ Phase gates — không triển khai tất cả một lượt.
 | 6 Alpha | toàn gameplay/cốt truyện, data | chơi xuyên suốt từ đầu tới kết thúc |
 | 7 Beta | bug/balance/optimization, localization/accessibility, Steamworks | release candidate & giấy phép |
 | 8 Release | commercial build, store/trailer, achievements/cloud, license, support | Steam release thật, không giả tích hợp |
-Mốc hiện tại: 0.1.5 (hai texture HD An Bình, animation polish, perception/attack/search AI). Phase 1 art approval vẫn mở; chưa coi Phase 2 hay Prologue hoàn tất.
+Mốc hiện tại: 0.1.6 (bốn không gian An Bình đồng bộ art, cận chiến tay không, thể lực, trạng thái người nhiễm bị thương/tử vong). Phase 1 art approval vẫn mở; chưa coi Phase 2 hay Prologue hoàn tất.

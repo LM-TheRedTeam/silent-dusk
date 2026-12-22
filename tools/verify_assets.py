@@ -6,6 +6,10 @@ root = Path(__file__).resolve().parents[1]
 layout = {
 "characters/minh_atlas.png": (1024,640),
 "characters/minh_polished.png": (1024,896),
+"characters/minh_combat.png": (1024,1280),
+"characters/walker_combat.png": (1024,640),
+"environment/lodging_room04_hd.webp": (960,540),
+"environment/lodging_reception_hd.webp": (1280,540),
 "characters/walker_polished.png": (1024,384),
 "environment/lodging_corridor_hd.webp": (1600,540),
 "environment/rental_room_hd.webp": (1280,540),

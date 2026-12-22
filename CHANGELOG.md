@@ -1,4 +1,10 @@
 # Changelog
+## 0.1.6 — 2026-12-22 — Visual consistency & first combat
+- New HD Room 04 and reception textures, familiar Vietnamese details and corrected pickup placement.
+- Timed unarmed punch, shove, backstep and stamina; infected stagger, knockback, death pose and session persistence.
+- Conditional stamina HUD, updated bilingual controls, spatial foley and dust/light variation in all lodging interiors.
+- Prior prologue content retained; no new story/locations.
+
 ## 0.1.5 — 2026-12-22 — Visual & AI Overhaul
 - Unique HD textures for Room 02/corridor; original furniture, clues and doors remain in place. Warm sunset, aged materials, window dust, contact shadows and a foreground cart.
 - Seven Minh animation states, speed-aware transition phase, crouch breathing and hurt pose; three infected animation rows including wind-up/attack.

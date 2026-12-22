@@ -6,7 +6,7 @@ const RUN_SPEED: float = 225.0
 const CROUCH_SPEED: float = 67.0
 const GRAVITY: float = 1250.0
 const FRAME_SIZE: Vector2i = Vector2i(128, 128)
-const ATLAS: Texture2D = preload("res://assets/characters/minh_polished.png")
+const ATLAS: Texture2D = preload("res://assets/characters/minh_combat.png")
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var camera: Camera2D = $Camera2D
@@ -17,6 +17,8 @@ var interacting: float = 0.0
 var flashlight_enabled: bool = false
 var look_ahead: float = 0.0
 var hurt_timer: float = 0.0
+var combat_pose: StringName = &""
+var dodge_timer: float = 0.0
 
 func _ready() -> void:
 	var frames: SpriteFrames = SpriteFrames.new()
@@ -28,6 +30,9 @@ func _ready() -> void:
 	_add_animation(frames, &"interact", 4, 4, 9.0, false)
 	_add_animation(frames, &"crouch_idle", 5, 4, 3.0, true)
 	_add_animation(frames, &"hurt", 6, 6, 13.0, false)
+	_add_animation(frames, &"punch", 7, 6, 10.0, false)
+	_add_animation(frames, &"push", 8, 6, 10.0, false)
+	_add_animation(frames, &"dodge", 9, 6, 12.0, false)
 	var shadow: Sprite2D = Sprite2D.new()
 	shadow.texture = preload("res://assets/lighting/contact_shadow.png")
 	shadow.position = Vector2(0, -1)
@@ -54,9 +59,12 @@ func _physics_process(delta: float) -> void:
 	var speed: float = CROUCH_SPEED if crouch else (RUN_SPEED if run else WALK_SPEED)
 	interacting = maxf(0.0, interacting - delta)
 	hurt_timer = maxf(0.0, hurt_timer - delta)
-	if interacting > 0.0 or hurt_timer > 0.0:
+	dodge_timer = maxf(0.0, dodge_timer - delta)
+	if interacting > 0.0 or hurt_timer > 0.0 or not combat_pose.is_empty():
 		direction = 0.0
 	velocity.x = move_toward(velocity.x, direction * speed, (850.0 if direction != 0.0 else 1250.0) * delta)
+	if combat_pose == &"dodge" and dodge_timer > 0.0 and input_enabled:
+		velocity.x = -float(facing) * 290.0
 	if not is_on_floor():
 		velocity.y += GRAVITY * delta
 	else:
@@ -68,6 +76,8 @@ func _physics_process(delta: float) -> void:
 	_refresh_torch()
 	if hurt_timer > 0.0:
 		_play(&"hurt")
+	elif not combat_pose.is_empty():
+		_play(combat_pose)
 	elif interacting > 0.0:
 		_play(&"interact")
 	elif absf(velocity.x) > 8.0:
@@ -89,8 +99,13 @@ func _play(name: StringName) -> void:
 		if preserve:
 			var target: float = phase * sprite.sprite_frames.get_frame_count(name)
 			sprite.set_frame_and_progress(int(target), fposmod(target, 1.0))
-	elif not sprite.is_playing() and name not in [&"hurt", &"interact"]:
+	elif not sprite.is_playing() and name not in [&"hurt", &"interact", &"punch", &"push", &"dodge"]:
 		sprite.play(name)
+
+func begin_combat_pose(pose: StringName) -> void:
+	combat_pose = pose
+	dodge_timer = 0.25 if pose == &"dodge" else 0.0
+	sprite.play(pose)
 
 func play_hurt() -> void:
 	hurt_timer = 0.36

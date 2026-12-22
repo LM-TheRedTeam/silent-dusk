@@ -3,7 +3,7 @@ extends Node2D
 ## Perception is local: sound samples and last visible position, never omniscient pursuit.
 signal struck
 signal spotted
-enum State {IDLE, INVESTIGATE, CHASE, SEARCH, PATROL, ATTACK}
+enum State {IDLE, INVESTIGATE, CHASE, SEARCH, PATROL, ATTACK, STAGGER, DEAD}
 var state: State = State.IDLE
 var facing: int = 1
 var suspicion: float = 0.0
@@ -16,6 +16,11 @@ var attack_hit: bool = false
 var actor: AnimatedSprite2D
 var groan: AudioStreamPlayer2D
 var patrol_target: float
+var health: int = 100
+var knockback: float = 0.0
+var impact_audio: AudioStreamPlayer2D
+var step_audio: AudioStreamPlayer2D
+var step_clock: float = 0.0
 const COVER_MASK: int = 4
 const WALK_SPEED: float = 35.0
 const CHASE_SPEED: float = 105.0
@@ -33,15 +38,15 @@ func _ready() -> void:
 	actor.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	var frames: SpriteFrames = SpriteFrames.new()
 	frames.remove_animation(&"default")
-	var atlas: Texture2D = preload("res://assets/characters/walker_polished.png")
-	for row: int in range(3):
-		var names: Array[StringName] = [&"walk", &"idle", &"attack"]
-		var counts: Array[int] = [8, 4, 6]
-		var rates: Array[float] = [6.0, 2.5, 10.0]
+	var atlas: Texture2D = preload("res://assets/characters/walker_combat.png")
+	for row: int in range(5):
+		var names: Array[StringName] = [&"walk", &"idle", &"attack", &"hurt", &"fall"]
+		var counts: Array[int] = [8, 4, 6, 4, 8]
+		var rates: Array[float] = [6.0, 2.5, 10.0, 12.0, 12.0]
 		var key: StringName = names[row]
 		frames.add_animation(key)
 		frames.set_animation_speed(key, rates[row])
-		frames.set_animation_loop(key, row != 2)
+		frames.set_animation_loop(key, row < 2)
 		for i: int in range(counts[row]):
 			var cell: AtlasTexture = AtlasTexture.new()
 			cell.atlas = atlas
@@ -56,12 +61,27 @@ func _ready() -> void:
 	groan.volume_db = -12.0
 	groan.max_distance = 490.0
 	add_child(groan)
+	impact_audio = AudioStreamPlayer2D.new()
+	impact_audio.stream = preload("res://audio/foley/impact.wav")
+	impact_audio.volume_db = -15.0
+	impact_audio.max_distance = 430.0
+	add_child(impact_audio)
+	groan.attenuation = 1.4
+	step_audio = AudioStreamPlayer2D.new()
+	step_audio.stream = preload("res://audio/foley/impact.wav")
+	step_audio.pitch_scale = 1.45
+	step_audio.volume_db = -28.0
+	step_audio.max_distance = 320.0
+	step_audio.attenuation = 1.6
+	add_child(step_audio)
 
 func _clear_path(start: Vector2, end: Vector2) -> bool:
 	var query: PhysicsRayQueryParameters2D = PhysicsRayQueryParameters2D.create(start, end, COVER_MASK)
 	return get_world_2d().direct_space_state.intersect_ray(query).is_empty()
 
 func can_see(player: MinhController, crouched: bool) -> bool:
+	if state == State.DEAD:
+		return false
 	var dx: float = player.global_position.x - global_position.x
 	var distance: float = absf(dx)
 	var max_range: float = 118.0 if crouched else 235.0
@@ -74,13 +94,15 @@ func can_see(player: MinhController, crouched: bool) -> bool:
 	return _clear_path(global_position + Vector2(0, -94), player.global_position + Vector2(0, -48 if crouched else -86))
 
 func hear_noise(source: Vector2, radius: float) -> bool:
+	if state == State.DEAD:
+		return false
 	var blocked: bool = not _clear_path(global_position + Vector2(0, -65), source + Vector2(0, -18))
 	var effective: float = radius * (0.56 if blocked else 1.0)
 	if global_position.distance_to(source) > effective:
 		return false
 	last_known = source.x
 	unheard = 0.0
-	if state != State.CHASE and state != State.ATTACK:
+	if state not in [State.CHASE, State.ATTACK, State.STAGGER]:
 		suspicion = maxf(suspicion, 0.36)
 		_enter(State.INVESTIGATE)
 	return true
@@ -99,6 +121,26 @@ func _enter(next: State) -> void:
 	elif next == State.SEARCH:
 		suspicion = 0.0
 
+func receive_impact(damage: int, direction: int, distance: float) -> void:
+	if state == State.DEAD:
+		return
+	health = maxi(0, health-damage)
+	knockback = float(direction)*distance
+	state_time = 0.0
+	state = State.DEAD if health <= 0 else State.STAGGER
+	actor.play(&"fall" if state == State.DEAD else &"hurt")
+	actor.speed_scale = 1.0
+	groan.stop()
+	impact_audio.play()
+
+func restore_corpse() -> void:
+	actor.flip_h = facing < 0
+	health = 0
+	state = State.DEAD
+	actor.play(&"fall")
+	actor.set_frame_and_progress(7, 1.0)
+	actor.pause()
+
 func _advance(target: float, speed: float, delta: float) -> bool:
 	target = clampf(target, 720.0, 1370.0)
 	var diff: float = target - global_position.x
@@ -110,6 +152,14 @@ func _advance(target: float, speed: float, delta: float) -> bool:
 
 func tick(delta: float, player: MinhController, crouched: bool) -> void:
 	state_time += delta
+	if state in [State.STAGGER, State.DEAD]:
+		var step: float = knockback * minf(1.0, delta*9.0)
+		position.x = clampf(position.x+step, 720.0, 1370.0)
+		knockback -= step
+		if state == State.STAGGER and state_time >= 0.53:
+			cooldown = maxf(cooldown, 0.25)
+			_enter(State.CHASE)
+		return
 	unheard += delta
 	cooldown = maxf(0.0, cooldown - delta)
 	var distance: float = absf(player.global_position.x - global_position.x)
@@ -167,6 +217,13 @@ func tick(delta: float, player: MinhController, crouched: bool) -> void:
 			if state_time >= 0.70:
 				cooldown = 0.65
 				_enter(State.CHASE if unheard < 1.25 else State.SEARCH)
+	if walking:
+		step_clock += delta
+		if step_clock >= (0.43 if state == State.CHASE else 0.67):
+			step_clock = 0.0
+			step_audio.play()
+	else:
+		step_clock = 0.0
 	actor.flip_h = facing < 0
 	if state != State.ATTACK:
 		var animation: StringName = &"walk" if walking else &"idle"

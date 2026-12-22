@@ -41,6 +41,17 @@ func _install_input() -> void:
 	_map_action("journal", [KEY_J], [JOY_BUTTON_BACK])
 	_map_action("inventory", [KEY_I], [JOY_BUTTON_LEFT_SHOULDER])
 	_map_action("bandage", [KEY_Q], [JOY_BUTTON_RIGHT_STICK])
+	_map_action("punch", [KEY_K], [])
+	_map_action("push", [KEY_G], [])
+	_map_action("dodge", [KEY_SPACE], [JOY_BUTTON_LEFT_STICK])
+	var mouse: InputEventMouseButton = InputEventMouseButton.new()
+	mouse.button_index = MOUSE_BUTTON_LEFT
+	InputMap.action_add_event("punch", mouse)
+	for entry: Array in [["punch", JOY_AXIS_TRIGGER_RIGHT], ["push", JOY_AXIS_TRIGGER_LEFT]]:
+		var trigger: InputEventJoypadMotion = InputEventJoypadMotion.new()
+		trigger.axis = entry[1]
+		trigger.axis_value = 1.0
+		InputMap.action_add_event(entry[0], trigger)
 
 func _map_action(action: StringName, keys: Array, buttons: Array, axis: float = 0.0) -> void:
 	if not InputMap.has_action(action):
