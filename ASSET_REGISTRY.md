@@ -16,3 +16,7 @@ Tất cả raster là hình ảnh nguyên bản do code art dự án tạo ra, k
 | scripts/world/ambient_audio.gd | PCM mono 16 kHz, 3 s | rain bed do algorithm tạo; prototype |
 | docs/previews/*.jpg | 640×360 | ảnh thực tế từ render Godot, không phải art asset |
 Font in-world sign: DejaVu Sans Condensed Bold (font trên hệ thống, dùng để rasterize chữ; không phân phối tệp font riêng). DejaVu là font thuộc nhóm giấy phép Bitstream Vera/DejaVu, phải lưu license nếu về sau phân phối font; kiểm tra gói font/mục giấy phép trước release. UI dùng font mặc định engine; Vietnamese render được trong QA. Xem license third-party của engine ở release. Không tích hợp bản ghi âm hoặc texture third-party khác. Nếu AI/phần mềm tạo hình tham gia pipeline, lưu nguồn và xét yêu cầu disclosure hiện hành của Steam trước phát hành.
+
+## 0.1.1 addition
+Ten separate original native-resolution textures in assets/environment/signs/: grocery (264×47), lodging (238×48), cafe (197×43), repair (247×47), motel (300×54), rice (274×47), pharmacy (231×49), electric (268×45), warehouse (391×46), evacuation (394×46). Source: tools/sign_art.py; generated raster materials/icons, no external photographs, no copied brand. Status: prototype, review pending. Raster typography uses installed Caveat, Playfair Display, Oswald and bundled fonts; original art outputs only from the former three.
+Bundled UI fonts: Barlow Condensed Bold and Space Grotesk Regular from installed font packages; SIL Open Font License 1.1 supplied alongside original TTFs under assets/fonts. Both cover Vietnamese text tested in preview.

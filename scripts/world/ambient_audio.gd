@@ -29,3 +29,7 @@ func _ready() -> void:
 
 func set_exterior(exterior: bool) -> void:
 	volume_db = -22.0 if exterior else -33.0
+
+func _exit_tree() -> void:
+	stop()
+	stream = null

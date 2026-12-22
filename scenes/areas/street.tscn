@@ -107,21 +107,21 @@ narrative_key = &"STREET_NOTE_TEXT"
 [node name="LocalLight0" type="PointLight2D" parent="."]
 position = Vector2(480, 190)
 color = Color(1, 0.66, 0.34, 1)
-energy = 0.7
+energy = 0.85
 texture_scale = 1.8
 texture = ExtResource("3")
 
 [node name="LocalLight1" type="PointLight2D" parent="."]
 position = Vector2(1100, 188)
 color = Color(0.75, 0.95, 0.88, 1)
-energy = 0.7
+energy = 0.85
 texture_scale = 1.65
 texture = ExtResource("3")
 
 [node name="LocalLight2" type="PointLight2D" parent="."]
 position = Vector2(2750, 183)
 color = Color(1, 0.4, 0.29, 1)
-energy = 0.7
+energy = 0.85
 texture_scale = 1.7
 texture = ExtResource("3")
 
@@ -144,3 +144,38 @@ occluder = SubResource("PoleOccluder")
 [node name="PoleShadow4" type="LightOccluder2D" parent="."]
 position = Vector2(2992, 428)
 occluder = SubResource("PoleOccluder")
+
+[node name="SignLightGrocery" type="PointLight2D" parent="."]
+position = Vector2(155, 260)
+color = Color(1, 0.60, 0.24, 1)
+energy = 0.77
+texture_scale = 2.0
+texture = ExtResource("3")
+
+[node name="SignLightLodging" type="PointLight2D" parent="."]
+position = Vector2(456, 267)
+color = Color(0.37, 0.59, 1, 1)
+energy = 0.46
+texture_scale = 1.7
+texture = ExtResource("3")
+
+[node name="SignLightCafe" type="PointLight2D" parent="."]
+position = Vector2(738, 285)
+color = Color(1, 0.58, 0.26, 1)
+energy = 0.62
+texture_scale = 1.7
+texture = ExtResource("3")
+
+[node name="SignLightMotel" type="PointLight2D" parent="."]
+position = Vector2(1365, 259)
+color = Color(1, 0.32, 0.53, 1)
+energy = 0.91
+texture_scale = 2.2
+texture = ExtResource("3")
+
+[node name="SignLightPharmacy" type="PointLight2D" parent="."]
+position = Vector2(2050, 260)
+color = Color(0.35, 0.95, 0.69, 1)
+energy = 0.72
+texture_scale = 1.9
+texture = ExtResource("3")

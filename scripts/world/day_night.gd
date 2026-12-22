@@ -14,11 +14,13 @@ func _process(delta: float) -> void:
 
 func _update_light() -> void:
 	var daylight: float = clampf((sin((phase - 0.21) * TAU) + 0.45) / 1.45, 0.0, 1.0)
-	var night: Color = Color(0.30, 0.39, 0.51)
-	var dusk: Color = Color(0.72, 0.77, 0.82)
-	var current: Color = night.lerp(dusk, daylight)
+	var night: Color = Color(0.43, 0.51, 0.76)
+	var dusk: Color = Color(1.0, 0.89, 0.80)
+	var current: Color = night.lerp(dusk, 0.20 + daylight * 0.80)
+	if phase >= 0.52 and phase <= 0.76:
+		current = current.lerp(Color(0.98, 0.78, 0.76), 0.43)
 	if interior:
-		current = current.lerp(Color(0.57, 0.60, 0.65), 0.50)
+		current = current.lerp(Color(0.85, 0.78, 0.75), 0.28)
 	color = Color(minf(current.r * brightness, 1.0), minf(current.g * brightness, 1.0), minf(current.b * brightness, 1.0))
 
 func preview_next() -> void:

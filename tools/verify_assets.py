@@ -19,6 +19,11 @@ for name, dimensions in layout.items():
     with Image.open(root/"assets"/name) as im:
         assert im.size == dimensions, (name, im.size, dimensions)
         im.verify()
+from sign_art import SPECS
+for key, x, y, w, h in SPECS:
+    with Image.open(root/"assets/environment/signs"/(key+".png")) as im:
+        assert im.size == (w,h)
+        im.verify()
 catalog=json.loads((root/"localization/strings.json").read_text())
 assert all(set(row)=={"vi","en"} and all(row.values()) for row in catalog.values())
-print(f"PASS: {len(layout)} raster dimensions and {len(catalog)} paired localization keys")
+print(f"PASS: {len(layout)} base raster dimensions + 10 separate sign textures and {len(catalog)} paired localization keys")

@@ -87,6 +87,8 @@ func _run() -> void:
 	check(session.current_area_id == &"rental_room" and session.player.position.x < 240.0, "Return to lodging from street")
 	check(not session.weather.active, "Indoor weather restored")
 	check(not session.change_area_now(&"unknown", &"start"), "Unknown area rejected")
+	session.ambience.stop()
+	await get_tree().create_timer(0.15).timeout
 	session.queue_free()
 	await get_tree().process_frame
 	print("PHASE 1 SMOKE: ", checks - failures, "/", checks, " passed")

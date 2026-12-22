@@ -1,7 +1,10 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/ui/menu_backdrop.png" id="2"]
+
+[ext_resource type="FontFile" path="res://assets/fonts/BarlowCondensed-Bold.ttf" id="3"]
+[ext_resource type="FontFile" path="res://assets/fonts/SpaceGrotesk-Regular.ttf" id="4"]
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -29,13 +32,13 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-color = Color(0.012, 0.024, 0.03, 0.35)
+color = Color(0.035, 0.04, 0.09, 0.08)
 
 [node name="Margin" type="MarginContainer" parent="."]
 layout_mode = 0
 offset_left = 40.0
-offset_top = 30.0
-offset_right = 440.0
+offset_top = 24.0
+offset_right = 420.0
 offset_bottom = 509.0
 
 [node name="Content" type="VBoxContainer" parent="Margin"]
@@ -44,25 +47,34 @@ theme_override_constants/separation = 4
 
 [node name="Heading" type="Label" parent="Margin/Content"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.91, 0.91, 0.86, 1)
-theme_override_font_sizes/font_size = 54
+theme_override_colors/font_color = Color(1.0, 0.91, 0.74, 1)
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 78
 text = "SILENT DUSK"
 
 [node name="Subtitle" type="Label" parent="Margin/Content"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.82, 0.71, 0.51, 1)
-theme_override_font_sizes/font_size = 15
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 21
 
 [node name="Tagline" type="Label" parent="Margin/Content"]
-custom_minimum_size = Vector2(375, 55)
+custom_minimum_size = Vector2(375, 44)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.73, 0.79, 0.78, 1)
-theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 15
 autowrap_mode = 3
+
+[node name="AccentRule" type="ColorRect" parent="Margin/Content"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(0.82, 0.53, 0.32, 0.8)
+mouse_filter = 2
 
 [node name="Options" type="VBoxContainer" parent="Margin/Content"]
 layout_mode = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 3
 
 [node name="Version" type="Label" parent="."]
 layout_mode = 0
@@ -70,5 +82,6 @@ offset_left = 40.0
 offset_top = 509.0
 offset_right = 560.0
 offset_bottom = 534.0
+theme_override_fonts/font = ExtResource("4")
 theme_override_font_sizes/font_size = 12
 theme_override_colors/font_color = Color(0.65, 0.72, 0.72, 1)

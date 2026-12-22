@@ -1,4 +1,4 @@
-# PROGRESS — 0.1.0 / 22-12-2026
+# PROGRESS — 0.1.1 / 22-12-2026
 Current gate: **Phase 0 migration + first Phase 1 Visual Prototype delivered for review. Phase 1 not accepted yet.**
 | System | State | Evidence / limitation |
 |---|---|---|
@@ -10,7 +10,7 @@ Current gate: **Phase 0 migration + first Phase 1 Visual Prototype delivered for
 | Day/night / flashlight / rain / local light | Implemented / Tested (logic + render) | dynamic light, rain; no full weather/fog, dynamic reflections |
 | Two-way area traversal / story interaction | Implemented / Tested | door fade, phone / notice; no persistent entity state |
 | Audio ambience | Partially Implemented | synthetic rain bed, sound-design approval pending |
-| Visual art | Prototype | 11 original PNGs; not final HD commercial asset set; artist/user review required |
+| Visual art | Prototype | 21 original PNGs (10 individual sign textures); not final HD commercial asset set; artist/user review required |
 | VI/EN / settings | Partially Implemented / Tested | keys paired, localized menu, settings file; other modules not built |
 | Input | Partially Implemented | keyboard and mapped controller tested in code, no physical controller |
 | Windows .exe | Blocked | export attempted; Windows 4.8 stable templates missing in environment; PCK exported |
@@ -27,3 +27,8 @@ Current gate: **Phase 0 migration + first Phase 1 Visual Prototype delivered for
 1. User review of art, framing, atmosphere, sprite proportions, movement/animation, street layout; iterate before gameplay scope expansion.
 2. Install 4.8 stable Windows export templates on PC; build and run .exe, test keyboard and hardware controller and profile frame pacing at 720p/1080p.
 3. Improve environment diversity/lighting/fog, animation grounding, sound and accessible settings as requested by review. Approve Phase 1; then begin Phase 2 through tests.
+
+## 0.1.1 — art feedback pass
+- Separate authored sign art, warmer sunset / richer colored lighting, improved menu fonts and focus presentation; all remain prototype art, not commercial final.
+- Godot import, 25/25 smoke checks and real Compatibility render; extended preview for motel and pharmacy blocks. Rendering uses virtual software GPU, not target PC performance.
+- Gameplay systems and Phase 1 gate unchanged; awaiting art feedback.

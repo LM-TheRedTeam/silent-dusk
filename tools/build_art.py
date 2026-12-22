@@ -6,6 +6,7 @@ Requires Pillow; output PNGs are committed and no Python is required to run Godo
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 import math, random, json
+from sign_art import paint_signs
 ROOT=Path(__file__).resolve().parents[1]
 ENV=ROOT/'assets/environment'; CHAR=ROOT/'assets/characters'; LIGHT=ROOT/'assets/lighting'; UI=ROOT/'assets/ui'
 for folder in (ENV,CHAR,LIGHT,UI): folder.mkdir(parents=True,exist_ok=True)
@@ -37,12 +38,16 @@ def gradient(w,h,a,b):
 def save(im,p): im.save(p,optimize=True)
 W=3520; H=540; G=428
 # Sky: subtle ordered dithering, horizon after the last light.
-sky=gradient(1600,H,(18,29,39),(103,99,79)); d=ImageDraw.Draw(sky)
+sky=gradient(1600,H,(26,42,79),(222,126,83)); d=ImageDraw.Draw(sky)
+# Layered sunset: angular warm cloud wisps catching the last light.
+for cx,cy,cw in [(32,47,320),(420,68,250),(822,37,330),(1150,90,370)]:
+    poly(d,[(cx,cy+15),(cx+cw*.17,cy+3),(cx+cw*.54,cy),(cx+cw*.91,cy+8),(cx+cw,cy+13),(cx+cw*.55,cy+18)],'#78556d')
+    poly(d,[(cx+10,cy+16),(cx+cw*.52,cy+19),(cx+cw*.94,cy+13),(cx+cw*.56,cy+23),(cx+35,cy+21)],'#c37466')
 for i in range(65):
     x=R.randrange(1600);y=R.randrange(20,265);w=R.randrange(20,150); h=R.randrange(1,5)
-    box(d,x,y,w,h,R.choice(['#303f43','#39464a','#48514f','#485551']))
+    box(d,x,y,w,h,R.choice(['#514968','#66516b','#8e5e72','#c37b71']))
 for y in range(220,308,3):
-    box(d,0,y,1600,1,'#68695d' if y%6 else '#64675c')
+    box(d,0,y,1600,1,'#b9786f' if y%6 else '#a96b70')
 save(sky,ENV/'sky.png')
 # Far background, roofs and trees behind urban road.
 far=Image.new('RGBA',(1800,H));d=ImageDraw.Draw(far)
@@ -75,7 +80,7 @@ save(near,ENV/'near.png')
 im=Image.new('RGBA',(W,H));d=ImageDraw.Draw(im)
 box(d,0,G,W,H-G,'#253034');box(d,0,G,W,5,'#65706d');box(d,0,G+5,W,12,'#3d4747')
 for y in range(G+17,H):
-    t=(y-G)/112;col=tuple(int(v*(1-t)+z*t) for v,z in zip((45,57,59),(24,31,36)))
+    t=(y-G)/112;col=tuple(int(v*(1-t)+z*t) for v,z in zip((48,59,85),(19,27,48)))
     box(d,0,y,W,1,col)
 texture(d,0,G+18,W,H-G-21,['#425153','#313c40','#65716c','#20292c'],3700)
 for x in range(0,W,95):
@@ -84,17 +89,17 @@ for x in range(0,W,185):
     box(d,x,G+76,64,2,'#939488');box(d,x+4,G+79,56,1,'#797b71')
 def wall(d,x,y,w,h,c):
     box(d,x,y,w,h,c);box(d,x,y,w,6,'#263b3c');box(d,x,y+h-17,w,17,'#3a4a49')
-    texture(d,x+3,y+8,w-6,h-27,['#65726a','#747c70','#535f59','#899083'],max(35,w*h//200))
+    texture(d,x+3,y+8,w-6,h-27,[c,'#8b8275','#797e7c','#bdab8f'],max(35,w*h//200))
     for j in range(w//50):
         xx=x+R.randrange(4,w-4);yy=y+R.randrange(15,h-25);line(d,[(xx,yy),(xx-3,yy+9),(xx+2,yy+16),(xx,yy+23)],'#445651')
 def window(d,x,y,w,h,light=False,bars=True):
-    box(d,x-3,y-3,w+6,h+7,'#303e3d');box(d,x,y,w,h,'#192930');box(d,x+2,y+2,w-4,h-4,'#9d8561' if light else '#42585d')
+    box(d,x-3,y-3,w+6,h+7,'#303e3d');box(d,x,y,w,h,'#192930');box(d,x+2,y+2,w-4,h-4,'#e1aa67' if light else '#334e6a')
     for i in range(3,w-3,16):
         box(d,x+i,y+1,2,h-2,'#263c3f')
     box(d,x,y+h//2,w,2,'#263c3f');box(d,x-5,y+h,w+10,4,'#a19b84')
     if bars:
         for i in range(5,w,8):box(d,x+i,y,1,h,'#738077')
-    if light:box(d,x+3,y+3,5,h-6,'#c6a575')
+    if light:box(d,x+3,y+3,5,h-6,'#ffce82')
 def shutter(d,x,y,w,h,open=False):
     box(d,x-4,y-4,w+8,h+4,'#293b3b');box(d,x,y,w,h,'#253b3d' if open else '#586965')
     if not open:
@@ -123,7 +128,7 @@ def balcony(d,x,y,w):
     for i in range(2,w,9):box(d,x+i,y-24,2,24,'#344b4b')
     box(d,x,y-2,w,3,'#344b4b')
 # Distinct shop houses and rental building; no world-space perspective cheating.
-for x,w,y,col in [(20,280,142,'#68786c'),(326,260,104,'#72786b'),(625,230,163,'#69736d'),(891,270,130,'#5f7372'),(1194,335,78,'#7d8275'),(1580,300,157,'#536c65'),(1920,260,131,'#78806e'),(2220,290,107,'#60706b'),(2555,420,152,'#6c7771'),(3020,430,126,'#657772')]:
+for x,w,y,col in [(20,280,142,'#b58b60'),(326,260,104,'#7a919c'),(625,230,163,'#977266'),(891,270,130,'#738c8c'),(1194,335,78,'#b79b83'),(1580,300,157,'#a08760'),(1920,260,131,'#83a38f'),(2220,290,107,'#7a86a0'),(2555,420,152,'#a69c82'),(3020,430,126,'#72969c')]:
     wall(d,x,y,w,G-y,col)
     # rain-stained parapets, roof edges and trim
     box(d,x-4,y-6,w+8,10,'#394e4c');box(d,x-4,y-6,w+8,2,'#9b9e85')
@@ -137,25 +142,19 @@ for x,w,y,col in [(20,280,142,'#68786c'),(326,260,104,'#72786b'),(625,230,163,'#
     box(d,x+9,G-150,w-18,3,'#a7a895')
     door(d,x+w-60,G-111,40,111)
     for ix in range(x+20,x+w-75,75):shutter(d,ix,G-103,63,103,open=(x==625 or x==1920))
-# Rental room entrance at x~495, exact transition marker within door footprint.
-sign(d,337,G-183,238,37,'NHÀ TRỌ AN BÌNH','#43565b','#ede7c8','PHÒNG TRỌ · THÁNG')
+# Rental room entrance and unique business-specific raster sign textures.
 door(d,463,G-123,52,123,'#52685e')
 window(d,356,G-100,75,70,False);door(d,526,G-104,42,104)
 box(d,459,G-128,64,5,'#d2b584')
-# Tạp hóa and old Vietnamese streetside businesses
-sign(d,30,G-179,262,38,'TẠP HÓA CÔ HẠNH','#75694e','#f0e1b6','NƯỚC GIẢI KHÁT • THỰC PHẨM')
 awning(d,31,G-132,256)
-sign(d,641,G-181,197,35,'CÀ PHÊ VÕNG','#465f62','#e2ddbf','CÀ PHÊ · TRÀ ĐÁ')
 awning(d,644,G-133,195)
-sign(d,902,G-180,247,36,'SỬA XE TÂM','#6e5148','#e9dbc1','HONDA • XE MÁY')
-sign(d,1212,G-184,300,39,'NHÀ NGHỈ LÊ MINH','#57494b','#e1a191','PHÒNG NGHỈ')
-# neon pixels (original fictional visual sign, motel gameplay deferred)
-box(d,1217,G-189,289,2,'#b77a70');box(d,1217,G-144,289,2,'#885551')
-sign(d,1592,G-179,274,36,'QUÁN CƠM BÌNH DÂN','#76664e','#e8dbb4','CƠM PHẦN · CANH CHUA')
-sign(d,1932,G-180,231,35,'HIỆU THUỐC AN TÂM','#486a62','#d6e0be')
-sign(d,2232,G-181,268,35,'ĐIỆN DÂN DỤNG','#425960','#e0d8bc')
-sign(d,2569,G-178,391,35,'KHO VẬT TƯ AN BÌNH','#5b6661','#d8d9be')
-sign(d,3037,G-180,394,36,'ĐƯỜNG VỀ KHU SƠ TÁN','#496261','#e3d6ab')
+paint_signs(im)
+d=ImageDraw.Draw(im)
+# Window boxes, weathered posters, wall-mounted lamps and a few local facade accents.
+for x,y,c in [(34,306,'#bf804b'),(330,304,'#6792b7'),(625,304,'#d6a96a'),(905,310,'#b45c4c'),(1214,310,'#cc7392'),(1940,307,'#72b9a2')]:
+    box(d,x,y,12,5,'#3d3a49');box(d,x+2,y+5,8,3,c)
+for x,y in [(273,340),(345,358),(848,337),(1178,322),(1560,355),(2191,332)]:
+    box(d,x,y,11,17,'#c8bba4');box(d,x+2,y+2,7,4,'#a64e4d');box(d,x+2,y+9,7,1,'#68646b');box(d,x+2,y+12,5,1,'#837971')
 # alley background, brick edges, drainage, doors.
 for xx in [299,590,860,1167,1538,1884,2182,2516,2982]:
     box(d,xx,272,20,G-272,'#283d3e');box(d,xx+5,310,10,G-310,'#1c3035');box(d,xx-2,G-3,25,3,'#81877a')
@@ -184,7 +183,7 @@ for xx in [1793,1849]:d.ellipse((xx-8,G-17,xx+8,G-1),fill='#253639',outline='#6f
 for x,y,w,h in [(105,G+29,158,8),(382,G+44,123,10),(768,G+64,155,8),(1230,G+30,218,12),(1600,G+48,186,7),(2122,G+32,122,9),(2780,G+58,214,7)]:
     poly(d,[(x,y),(x+w*.25,y-3),(x+w*.69,y),(x+w,y+2),(x+w*.8,y+h),(x+w*.12,y+h+2)],'#384e51')
     for j in range(8):
-        xx=x+R.randrange(w);yy=y+R.randrange(max(1,h));box(d,xx,yy,R.randrange(4,21),1,R.choice(['#78877e','#a28a72','#576f70']))
+        xx=x+R.randrange(w);yy=y+R.randrange(max(1,h));box(d,xx,yy,R.randrange(4,21),1,R.choice(['#719db0','#d59274','#c2b184','#638d9e']))
 # street poles, ceramic insulators, decorative cables are independent foreground layer
 for x in [306,873,1548,2207,2992]:
     box(d,x-5,113,10,G-111,'#536b66');box(d,x-4,113,2,G-111,'#87968b');box(d,x-6,G-25,12,27,'#3e5350')
@@ -353,5 +352,9 @@ for row,(state,n) in enumerate(FRAMES.items()):
 save(sheet,CHAR/'minh_atlas.png')
 save(frame('idle',0,4),CHAR/'minh_preview.png')
 # UI cover art uses the ACTUAL environment, not concept image; original screenshot-like composition
-cover=Image.new('RGBA',(960,540));cover.alpha_composite(sky.crop((0,0,960,540)));cover.alpha_composite(far.crop((0,0,960,540)));cover.alpha_composite(near.crop((0,0,960,540)));cover.alpha_composite(im.crop((0,0,960,540)));cover.alpha_composite(frame('idle',0,4),(562,306));dark=Image.new('RGBA',cover.size,(3,11,16,65));cover.alpha_composite(dark);save(cover,UI/'menu_backdrop.png')
+cover=Image.new('RGBA',(960,540));cover.alpha_composite(sky.crop((0,0,960,540)));cover.alpha_composite(far.crop((0,0,960,540)));cover.alpha_composite(near.crop((0,0,960,540)));cover.alpha_composite(im.crop((0,0,960,540)));cover.alpha_composite(frame('idle',0,4),(562,306));dark=Image.new('RGBA',cover.size);dd=ImageDraw.Draw(dark)
+for xx in range(960):
+    opacity=int(222*max(0,1-(xx/550))**0.73+10)
+    dd.line((xx,0,xx,540),fill=(12,16,32,opacity))
+cover.alpha_composite(dark);save(cover,UI/'menu_backdrop.png')
 print('Generated original assets:', sum(1 for _ in (ROOT/'assets').rglob('*.png')))

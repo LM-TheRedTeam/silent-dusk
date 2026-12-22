@@ -26,5 +26,17 @@ func _capture() -> void:
 	await get_tree().create_timer(0.5).timeout
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(folder.path_join("street.png"))
-	print("Rendered menu, lodging and street to ", folder)
+	scene.player.position = Vector2(1375, 427)
+	scene.player.camera.reset_smoothing()
+	await get_tree().create_timer(0.35).timeout
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(folder.path_join("street_motel.png"))
+	scene.player.position = Vector2(2120, 427)
+	scene.player.camera.reset_smoothing()
+	await get_tree().create_timer(0.35).timeout
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(folder.path_join("street_pharmacy.png"))
+	scene.ambience.stop()
+	await get_tree().create_timer(0.15).timeout
+	print("Rendered menu, room and three street sections to ", folder)
 	get_tree().quit()
