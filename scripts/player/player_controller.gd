@@ -19,6 +19,8 @@ var look_ahead: float = 0.0
 var hurt_timer: float = 0.0
 var combat_pose: StringName = &""
 var dodge_timer: float = 0.0
+var pipe_swing: bool = false
+var pipe_art: Node2D
 
 func _ready() -> void:
 	var frames: SpriteFrames = SpriteFrames.new()
@@ -40,6 +42,11 @@ func _ready() -> void:
 	add_child(shadow)
 	sprite.sprite_frames = frames
 	sprite.play(&"idle")
+	pipe_art = Node2D.new()
+	pipe_art.set_script(preload("res://scripts/world/pipe_art.gd"))
+	pipe_art.z_index = 1
+	add_child(pipe_art)
+	pipe_art.hide()
 	_refresh_torch()
 
 func _add_animation(frames: SpriteFrames, name: StringName, row: int, count: int, fps: float, loop: bool) -> void:
@@ -86,6 +93,12 @@ func _physics_process(delta: float) -> void:
 		_play(&"crouch_idle")
 	else:
 		_play(&"idle")
+	pipe_art.visible = pipe_swing and combat_pose == &"punch"
+	if pipe_art.visible:
+		var progress: float = clampf(float(sprite.frame)/5.0,0.0,1.0)
+		pipe_art.position = Vector2(float(facing)*(18.0+22.0*sin(PI*progress)),-80.0)
+		pipe_art.rotation = float(facing)*lerpf(-1.1,0.9,progress)
+		pipe_art.scale.x = float(facing)
 	sprite.speed_scale = clampf(absf(velocity.x) / speed, 0.45, 1.15) if sprite.animation in [&"walk", &"run", &"crouch"] else 1.0
 	look_ahead = lerpf(look_ahead, float(facing) * 65.0 if absf(velocity.x) > 12.0 else 0.0, minf(delta * 4.0, 1.0))
 	camera.offset.x = look_ahead

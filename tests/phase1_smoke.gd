@@ -22,6 +22,11 @@ func _run() -> void:
 	await get_tree().process_frame
 	var app: Node = get_tree().root.get_node("App")
 	check(app != null, "App autoload")
+	App.tutorial_path = "user://qa17_tutorials.cfg"
+	SDSaveManager.path = "user://qa17_save.cfg"
+	for path: String in [App.tutorial_path,SDSaveManager.path,SDSaveManager.path+".bak"]:
+		if FileAccess.file_exists(path): DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+	App.load_tutorials()
 	check(InputMap.has_action("interact") and InputMap.action_get_events("move_left").size() >= 4, "Keyboard and controller mappings")
 	check(TranslationServer.translate(&"AREA_ROOM") != &"AREA_ROOM", "Localization registered")
 	var initial_locale: String = TranslationServer.get_locale()
@@ -48,8 +53,11 @@ func _run() -> void:
 	(options.get_child(5) as Button).pressed.emit()
 	check(options.get_child_count() == 7, "Settings back returns to main menu")
 	(options.get_child(4) as Button).pressed.emit()
-	check(options.get_child_count() == 2, "Guide reachable")
-	(options.get_child(1) as Button).pressed.emit()
+	var guide: SDTutorialGuide
+	for child: Node in menu.get_children():
+		if child is SDTutorialGuide: guide = child
+	check(is_instance_valid(guide) and guide.visible, "Guide reachable")
+	guide.closed.emit()
 	(options.get_child(5) as Button).pressed.emit()
 	check(options.get_child_count() == 2, "Credits reachable")
 	(options.get_child(1) as Button).pressed.emit()
@@ -66,6 +74,15 @@ func _run() -> void:
 	check(session.player.is_on_floor(), "Character lands on collision floor")
 	check(session.player.sprite.sprite_frames.get_frame_count(&"walk") == 8 and session.player.sprite.sprite_frames.get_frame_count(&"run") == 8, "Animation frames initialized")
 	check(not session.weather.active, "Rain excluded from interior")
+	await _frames(3)
+	var med: SDInteraction = session.area.get_node("Interactions/Medicine")
+	var water: SDInteraction = session.area.get_node("Interactions/Water02")
+	check(med.indicator.visible and med.indicator.focused and water.indicator.visible and not water.indicator.focused, "World indicators focus the same nearest interaction")
+	check(App.tutorial_seen.has(&"MOVE") and session.hud.tutorial_active == &"MOVE", "Movement tutorial shown once")
+	check(not App.mark_tutorial_seen(&"MOVE"), "Duplicate tutorial suppressed")
+	App.load_tutorials()
+	check(App.tutorial_seen.has(&"MOVE"), "Tutorial history reloads from disk")
+
 	var start_x: float = session.player.position.x
 	Input.action_press("move_right")
 	await _frames(30)
@@ -88,6 +105,8 @@ func _run() -> void:
 	await _frames(2)
 	session.interact_nearby()
 	check(session.hud.note_open and not session.player.input_enabled, "Phone story interaction blocks movement")
+	await _frames(2)
+	check(not (session.area.get_node("Interactions/Phone") as SDInteraction).indicator.visible, "Interaction marker hidden while reading")
 	session.interact_nearby()
 	check(not session.hud.note_open and session.player.input_enabled, "Close narrative interaction")
 	check(session.evidence.records.has(&"PHONE_TEXT"), "Phone clue recorded")
@@ -302,6 +321,57 @@ func _run() -> void:
 	session.change_area_now(&"reception", &"start")
 	session.change_area_now(&"corridor", &"start")
 	check(session.walker.state == SDWalker.State.DEAD and session.walker.actor.frame == 7, "Corpse remains dead on area re-entry")
+	# Survival & save round trip using isolated QA files.
+	var inv: SDLodgingInventory = SDLodgingInventory.new()
+	check(inv.collect(&"p",&"PIPE") and inv.toggle_pipe() and inv.pipe_durability==100, "Pipe can be picked up and equipped")
+	for i: int in range(5): inv.wear_pipe()
+	check(inv.count(&"PIPE")==0 and not inv.pipe_equipped and inv.pipe_durability==0, "Pipe breaks after five confirmed durability uses")
+	for i: int in range(20): inv.collect(StringName("water_"+str(i)),&"WATER")
+	check(inv.weight()<=inv.CAPACITY and inv.count(&"WATER")==13, "Backpack enforces weight capacity")
+	var condition: SDSurvival = SDSurvival.new()
+	condition.hunger=20
+	condition.thirst=10
+	condition.fatigue=70
+	check(condition.regen_factor()<0.5,"Needs reduce stamina recovery")
+	condition.eat()
+	condition.drink()
+	condition.rest()
+	check(condition.hunger==52 and condition.thirst==50 and condition.fatigue==35,"Food, water and rest alter needs")
+	condition.bleeding=true
+	check(condition.tick(24.0,false)==3,"Bleeding has delayed damage")
+	session.change_area_now(&"room04",&"start")
+	session.player.position.x=865
+	await _frames(2)
+	session.interact_nearby()
+	check(session.inventory.count(&"PIPE")==1 and not (session.area.get_node("Interactions/Pipe04") as SDInteraction).is_visible_in_tree(),"Pipe collectible appears once in Room 04")
+	session._toggle_bag()
+	session.hud.equip_requested.emit()
+	check(session.inventory.pipe_equipped,"Bag equips pipe")
+	session.needs.thirst=30
+	session.hud.use_water_requested.emit()
+	check(session.needs.thirst>70 and session.inventory.count(&"WATER")==0,"Bag drink consumes collected water")
+	session._toggle_bag()
+	session._toggle_pause()
+	check(session._save_game(),"Safe manual save written")
+	var saved: Dictionary=SDSaveManager.read()
+	check(not saved.is_empty() and saved["area"]==&"room04" and saved["pipe_equipped"],"Save preserves area, inventory, equipment")
+	App.pending_save=saved
+	var restored: SDSession=(load("res://scenes/main/game_session.tscn") as PackedScene).instantiate()
+	add_child(restored)
+	await _frames(2)
+	check(not restored.waking and restored.current_area_id==&"room04" and restored.inventory.pipe_equipped and restored.inventory.count(&"WATER")==0,"Loaded session restores state without replaying wake")
+	check(not restored.area.get_node("Interactions/Pipe04").visible and restored.evidence.records.size()==session.evidence.records.size(),"Loaded pickups and journal persist")
+	restored.change_area_now(&"corridor",&"start")
+	check(restored.walker.state==SDWalker.State.DEAD,"Saved defeated infected stays dead after load")
+	restored.change_area_now(&"street",&"start")
+	check(restored.walker.runner and restored.walker.patrol_min==2500.0,"Street runner has separate patrol range")
+	restored.walker.receive_impact(100,1,0)
+	restored.change_area_now(&"corridor",&"start")
+	check(restored.walker.state==SDWalker.State.DEAD and not restored.walker.runner,"Corridor and street enemies have separate memories")
+	restored.change_area_now(&"street",&"start")
+	check(restored.walker.state==SDWalker.State.DEAD,"Runner corpse persists on return")
+	restored.queue_free()
+	await get_tree().process_frame
 	session.ambience.stop()
 	await get_tree().create_timer(0.15).timeout
 	session.queue_free()

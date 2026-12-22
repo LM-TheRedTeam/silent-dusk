@@ -110,3 +110,55 @@ for y in range(24):
         f=((x-39.5)/39.5)**2+((y-11.5)/11.5)**2
         if f<1: shadow.putpixel((x,y),(15,22,22,int(115*(1-f)**2)))
 shadow.save(ROOT/'lighting/contact_shadow.png')
+
+# Original faster infected: stronger stride, forward head and distinct workwear.
+def runner_pose(state,i,n):
+    im=Image.new('RGBA',(128,128)); d=ImageDraw.Draw(im); a=math.tau*i/n
+    walking=state=='walk'; attack=state=='attack'
+    reach=math.sin(math.pi*i/(n-1)) if attack else 0
+    h=78+round(math.sin(a)* (2 if walking else 1)); x=57+round(6*reach)
+    if state=='hurt': x-=round(10*math.sin(math.pi*i/(n-1)))
+    for side in (-1,1):
+        phase=a+(math.pi if side==-1 else 0)
+        dx=round(math.sin(phase)*23) if walking else side*4
+        lift=round(max(0,math.cos(phase))*10) if walking else 0
+        foot=(x+dx,118-lift); knee=(x+dx*.65+3,h+20)
+        limb(d,(x+side*3,h),knee,foot,'#485765' if side==1 else '#303943','#343e3e','#6a7880' if side==1 else '#53626b',12,9)
+        fx,fy=foot; poly(d,[(fx-6,fy-5),(fx+5,fy-4),(fx+11,fy+1),(fx+11,fy+4),(fx-7,fy+4)],'#282e30');line(d,[(fx-5,fy+3),(fx+9,fy+3)],'#696a58')
+    # Far sleeve, torso, layered creases, torn hem.
+    limb(d,(x+4,h-43),(x+17,h-23),(x+29+14*reach,h-19-10*reach),'#9c7755','#534139','#b29972',10,7)
+    poly(d,[(x-13,h-44),(x+5,h-50),(x+18,h-43),(x+17,h-20),(x+10,h+3),(x+1,h-1),(x-6,h+3),(x-15,h-2)],'#403127')
+    poly(d,[(x-11,h-41),(x+4,h-47),(x+14,h-40),(x+13,h-20),(x+8,h-1),(x-11,h-3)],'#936d49')
+    poly(d,[(x-10,h-40),(x-6,h-21),(x-11,h-7),(x-3,h-4),(x+2,h-25),(x-1,h-44)],'#b19462')
+    for yy in (-36,-25,-14): line(d,[(x-8,h+yy),(x+2,h+yy+4),(x+8,h+yy+1)],'#624a35',2)
+    box(d,x+3,h-31,8,7,'#997f57'); line(d,[(x+4,h-31),(x+11,h-31)],'#c3ab80')
+    poly(d,[(x+1,h-7),(x+8,h-4),(x+10,h+1),(x+6,h-1),(x+3,h+3)],'#302e2b')
+    # Near arm changes silhouette during windup and lunging.
+    k=round(22*reach); hand=(x+30+k,h-11-round(15*reach))
+    limb(d,(x+4,h-39),(x+13+round(k*.4),h-24),hand,'#a28661','#624d3a','#c4ac8a',11,7)
+    fx,fy=hand;poly(d,[(fx-4,fy-4),(fx+3,fy-5),(fx+9,fy-1),(fx+9,fy+2),(fx+5,fy+2),(fx+6,fy+5),(fx,fy+4),(fx-4,fy+1)],'#aea28b')
+    line(d,[(fx+2,fy),(fx+7,fy+1)],'#6e6e60')
+    # Adult head and neck: uneven cropped hair, hollow eye, shadowed lower jaw.
+    xx=x+20; yy=h-55+round(3*reach)
+    poly(d,[(xx-7,yy+13),(xx-6,yy+24),(xx+4,yy+26),(xx+7,yy+16)],'#686d61')
+    poly(d,[(xx-8,yy-5),(xx+5,yy-6),(xx+11,yy),(xx+11,yy+8),(xx+15,yy+12),(xx+10,yy+14),(xx+10,yy+20),(xx+3,yy+23),(xx-8,yy+15)],'#35413c')
+    poly(d,[(xx-6,yy-2),(xx+4,yy-3),(xx+9,yy+2),(xx+9,yy+8),(xx+12,yy+12),(xx+8,yy+14),(xx+8,yy+19),(xx+3,yy+21),(xx-6,yy+14)],'#aaa68f')
+    poly(d,[(xx-6,yy+2),(xx-1,yy+4),(xx+1,yy+13),(xx+6,yy+19),(xx+3,yy+21),(xx-6,yy+14)],'#747e70')
+    poly(d,[(xx-9,yy+2),(xx-10,yy-4),(xx-4,yy-8),(xx+5,yy-7),(xx+10,yy-1),(xx+7,yy+2),(xx+1,yy),(xx-3,yy+5)],'#293535')
+    line(d,[(xx-7,yy-4),(xx-2,yy-5),(xx+4,yy-4)],'#56605a')
+    box(d,xx+3,yy+7,6,3,'#414943');box(d,xx+6,yy+8,2,1,'#c1bca4');box(d,xx+4,yy+16,5,2,'#514e46')
+    return im
+sheet=Image.new('RGBA',(1024,640))
+for row,(state,n) in enumerate([('walk',8),('idle',4),('attack',6),('hurt',4),('fall',8)]):
+    for i in range(n):
+        pose=runner_pose(state,i,n)
+        if state=='fall':
+            # Authored pose tilted back in stages then grounded; final frame persists.
+            angle=[0,13,26,43,60,77,90,90][i]
+            pose=pose.rotate(angle,resample=Image.Resampling.NEAREST,expand=True)
+            bounds=pose.getbbox();pose=pose.crop(bounds)
+            cell=Image.new('RGBA',(128,128))
+            cell.alpha_composite(pose,((128-pose.width)//2,122-pose.height))
+            pose=cell
+        sheet.alpha_composite(pose,(i*128,row*128))
+sheet.save(ROOT/'characters/runner_combat.png',optimize=True)

@@ -36,8 +36,8 @@
     "en": "Quit"
   },
   "PROTOTYPE": {
-    "vi": "BẢN THỬ NGHIỆM • 0.1.6",
-    "en": "PROTOTYPE • 0.1.6"
+    "vi": "BẢN THỬ NGHIỆM • 0.1.7",
+    "en": "PROTOTYPE • 0.1.7"
   },
   "SAVE_UNAVAILABLE": {
     "vi": "Lưu tiến độ sẽ được triển khai ở Phase 2.",
@@ -418,5 +418,185 @@
   "INFECTED_DOWN": {
     "vi": "Người nhiễm đã gục.",
     "en": "The infected is down."
+  },
+  "TUT_MOVE_TITLE": {
+    "vi": "Di chuyển",
+    "en": "Movement"
+  },
+  "TUT_MOVE_BODY": {
+    "vi": "Di chuyển trái phải. Chạy khi cần, đi khom để giảm tiếng động.",
+    "en": "Move left or right. Sprint when needed; crouch to reduce noise."
+  },
+  "TUT_INTERACT_TITLE": {
+    "vi": "Khám phá",
+    "en": "Exploration"
+  },
+  "TUT_INTERACT_BODY": {
+    "vi": "Biểu tượng sáng đánh dấu vật có thể tương tác. Đến gần và nhấn phím.",
+    "en": "Highlighted icons mark usable objects. Approach and interact."
+  },
+  "TUT_BAG_TITLE": {
+    "vi": "Balo sinh tồn",
+    "en": "Backpack"
+  },
+  "TUT_BAG_BODY": {
+    "vi": "Vật phẩm được cất theo trọng lượng. Mở balo để sử dụng hoặc trang bị.",
+    "en": "Supplies have weight. Open the bag to use or equip them."
+  },
+  "TUT_STEALTH_TITLE": {
+    "vi": "Giữ im lặng",
+    "en": "Stay quiet"
+  },
+  "TUT_STEALTH_BODY": {
+    "vi": "Đi khom và nấp sau vật cản. Người nhiễm nghe được tiếng chạy.",
+    "en": "Crouch behind cover. Infected react to sprinting sounds."
+  },
+  "TUT_COMBAT_TITLE": {
+    "vi": "Tự vệ",
+    "en": "Defend yourself"
+  },
+  "TUT_COMBAT_BODY": {
+    "vi": "Đấm, đẩy lùi hoặc lùi né. Mỗi động tác tiêu hao thể lực; không nên đánh liên tục.",
+    "en": "Punch, shove or backstep. Each action costs stamina; avoid repeated attacks."
+  },
+  "TUT_HEAL_TITLE": {
+    "vi": "Vết thương",
+    "en": "Injury"
+  },
+  "TUT_HEAL_BODY": {
+    "vi": "Dùng băng gạc để hồi phục và cầm máu. Chảy máu kéo dài làm giảm sức khỏe.",
+    "en": "Bandages restore condition and stop bleeding. Ongoing bleeding reduces health."
+  },
+  "TUT_LIGHT_TITLE": {
+    "vi": "Đèn pin",
+    "en": "Flashlight"
+  },
+  "TUT_LIGHT_BODY": {
+    "vi": "Bật hoặc tắt đèn pin. Ánh sáng có thể khiến người nhiễm chú ý.",
+    "en": "Toggle your flashlight. The beam may attract infected attention."
+  },
+  "TUT_NEEDS_TITLE": {
+    "vi": "Giữ sức",
+    "en": "Survival needs"
+  },
+  "TUT_NEEDS_BODY": {
+    "vi": "Ăn uống trong balo. Đói, khát và mệt mỏi làm chậm hồi thể lực.",
+    "en": "Eat and drink from the bag. Low needs slow stamina recovery."
+  },
+  "TUT_WEAPON_TITLE": {
+    "vi": "Vũ khí tạm thời",
+    "en": "Improvised weapon"
+  },
+  "TUT_WEAPON_BODY": {
+    "vi": "Trang bị ống sắt trong balo. Đòn trúng làm mòn vũ khí; giữ sức để thoát thân.",
+    "en": "Equip the pipe in your bag. Confirmed hits wear it down; conserve stamina."
+  },
+  "TUT_SAVE_TITLE": {
+    "vi": "Lưu hành trình",
+    "en": "Save your journey"
+  },
+  "TUT_SAVE_BODY": {
+    "vi": "Tạm dừng và lưu tại nơi an toàn. Tiếp tục từ menu chính.",
+    "en": "Pause and save in a safe place. Continue from the main menu."
+  },
+  "TUTORIAL_SEEN": {
+    "vi": "Đã học",
+    "en": "Seen"
+  },
+  "SAVE_GAME": {
+    "vi": "Lưu trò chơi",
+    "en": "Save game"
+  },
+  "SAVE_OK": {
+    "vi": "Đã lưu hành trình.",
+    "en": "Journey saved."
+  },
+  "SAVE_FAILED": {
+    "vi": "Không thể lưu.",
+    "en": "Save failed."
+  },
+  "SAVE_UNSAFE": {
+    "vi": "Chưa thể lưu tại đây.",
+    "en": "Cannot save here yet."
+  },
+  "EAT": {
+    "vi": "Ăn",
+    "en": "Eat"
+  },
+  "DRINK": {
+    "vi": "Uống",
+    "en": "Drink"
+  },
+  "EQUIP_PIPE": {
+    "vi": "Trang bị / tháo",
+    "en": "Equip / remove"
+  },
+  "REST": {
+    "vi": "Nghỉ tạm",
+    "en": "Rest briefly"
+  },
+  "WEIGHT_FMT": {
+    "vi": "Tải trọng: %.1f / %.1f kg",
+    "en": "Load: %.1f / %.1f kg"
+  },
+  "PIPE_STATE": {
+    "vi": "Ống sắt: %d%% · %s",
+    "en": "Pipe: %d%% · %s"
+  },
+  "EQUIPPED": {
+    "vi": "Đã trang bị",
+    "en": "Equipped"
+  },
+  "UNEQUIPPED": {
+    "vi": "Chưa trang bị",
+    "en": "Unequipped"
+  },
+  "NEEDS_FMT": {
+    "vi": "No %d%%  ·  Nước %d%%  ·  Mệt %d%%",
+    "en": "Food %d%%  ·  Water %d%%  ·  Fatigue %d%%"
+  },
+  "BLEEDING": {
+    "vi": "Chảy máu",
+    "en": "Bleeding"
+  },
+  "HUNGRY": {
+    "vi": "Đói",
+    "en": "Hungry"
+  },
+  "THIRSTY": {
+    "vi": "Khát",
+    "en": "Thirsty"
+  },
+  "FATIGUED": {
+    "vi": "Mệt",
+    "en": "Fatigued"
+  },
+  "BAG_FULL": {
+    "vi": "Balo đã quá tải.",
+    "en": "Backpack is full."
+  },
+  "ITEM_USED": {
+    "vi": "Đã dùng %s",
+    "en": "Used %s"
+  },
+  "ITEM_MISSING": {
+    "vi": "Không còn vật phẩm này.",
+    "en": "Item unavailable."
+  },
+  "REST_UNAVAILABLE": {
+    "vi": "Chỉ nghỉ tạm ở phòng an toàn khi mệt, không chảy máu.",
+    "en": "Rest in a safe room when tired and not bleeding."
+  },
+  "PIPE": {
+    "vi": "Ống sắt cũ",
+    "en": "Old steel pipe"
+  },
+  "TAKE_PIPE": {
+    "vi": "Nhặt ống sắt",
+    "en": "Pick up steel pipe"
+  },
+  "PIPE_BROKEN": {
+    "vi": "Ống sắt đã hỏng.",
+    "en": "Pipe broke."
   }
 }

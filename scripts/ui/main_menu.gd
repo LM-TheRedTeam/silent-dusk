@@ -31,16 +31,17 @@ func _add_button(key: StringName, callback: Callable, disabled: bool = false) ->
 
 func _show_main() -> void:
 	_clear_options()
-	_add_button(&"MENU_CONTINUE", Callable(), true)
+	_add_button(&"MENU_CONTINUE", _continue, SDSaveManager.read().is_empty())
 	var start: Button = _add_button(&"MENU_NEW", _start)
-	_add_button(&"MENU_LOAD", Callable(), true)
+	_add_button(&"MENU_LOAD", _continue, SDSaveManager.read().is_empty())
 	_add_button(&"MENU_SETTINGS", _show_settings)
-	_add_button(&"MENU_GUIDE", func() -> void: _show_text(&"GUIDE_BODY"))
+	_add_button(&"MENU_GUIDE", _show_guide)
 	_add_button(&"MENU_CREDITS", func() -> void: _show_text(&"CREDITS_BODY"))
 	_add_button(&"MENU_QUIT", func() -> void: get_tree().quit())
 	start.grab_focus()
 
 func _start() -> void:
+	App.pending_save.clear()
 	get_tree().change_scene_to_file("res://scenes/main/game_session.tscn")
 
 func _show_text(key: StringName) -> void:
@@ -83,3 +84,22 @@ func _add_slider(key: StringName, minimum: float, maximum: float, value: float, 
 	slider.value_changed.connect(callback)
 	row.add_child(slider)
 	options.add_child(row)
+
+
+func _continue() -> void:
+	var data: Dictionary = SDSaveManager.read()
+	if not data.is_empty():
+		App.pending_save = data
+		get_tree().change_scene_to_file("res://scenes/main/game_session.tscn")
+
+func _show_guide() -> void:
+	$Margin.hide()
+	var guide: SDTutorialGuide = SDTutorialGuide.new()
+	guide.position = Vector2(145,54)
+	guide.size = Vector2(670,430)
+	add_child(guide)
+	guide.closed.connect(func() -> void:
+		guide.queue_free()
+		$Margin.show()
+		_show_main()
+	)

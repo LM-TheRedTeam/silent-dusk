@@ -29,3 +29,8 @@ SDWakeSequence is a separate six-frame atlas; SDSession locks controls and shows
 
 ### 0.1.6 combat
 SDCombat (RefCounted) maintains state, time, stamina, recovery and one contact per action. On the contact frame, direction, maximum reach and cover raycast are evaluated; shove applies displacement/stagger without damage. Backstep is a short physical movement opposite the player's facing; no immunity. Actor state blocks locomotion during commitment; hit cancels combat. SDWalker owns local health, knockback, STAGGER/DEAD states and distinct animations. Session memory restores health/corpse on revisits; no disk persistence yet. Spatial impact/step sound nodes and combat sound player have attenuation and pause behavior. HUD shows stamina only when depleted; no floating HP bars. Existing area transition and evidence logic retained.
+
+### 0.1.7 survival & UX
+- SDInteraction owns a world-space SDInteractionIndicator; SDLocation selects nearby candidates and SDSession suppresses during modal/combat. SDTutorialCatalog uses translation keys, App persists seen IDs in tutorials.cfg independent of slot; SDHUD queues and SDTutorialGuide reuses catalog.
+- SDSurvival owns needs; SDLodgingInventory owns weights, items and pipe durability. SDCombat owns timed contact and stamina; SDSession coordinates damage/consumables.
+- SDSaveManager uses user://survival_slot.cfg schema 1, validated ConfigFile, staged rename and previous-file backup. Safe manual save only, no autosave or multi-slot yet. Separate enemy memory by area; no Steam integration.

@@ -8,6 +8,8 @@
 
 [ext_resource type="Script" path="res://scripts/world/lodging_atmosphere.gd" id="atmo"]
 
+[ext_resource type="Script" path="res://scripts/world/pipe_art.gd" id="pipe"]
+
 [sub_resource type="RectangleShape2D" id="Ground"]
 size = Vector2(960, 36)
 
@@ -58,6 +60,7 @@ script = ExtResource("2")
 prompt_key = &"BACK_CORRIDOR"
 target_area = &"corridor"
 target_spawn = &"from_04"
+indicator_offset = Vector2(0, -139)
 
 [node name="Bandage04" type="Marker2D" parent="Interactions"]
 position = Vector2(671, 427)
@@ -88,6 +91,18 @@ region_enabled = true
 region_rect = Rect2(96, 0, 32, 32)
 texture_filter = 1
 z_index = 2
+
+[node name="Pipe04" type="Marker2D" parent="Interactions"]
+position = Vector2(865,427)
+script = ExtResource("2")
+prompt_key = &"TAKE_PIPE"
+pickup_id = &"Pipe04"
+item_id = &"PIPE"
+
+[node name="PickupArt" type="Node2D" parent="Interactions/Pipe04"]
+position = Vector2(0,-12)
+z_index = 2
+script = ExtResource("pipe")
 
 [node name="Light0" type="PointLight2D" parent="."]
 position = Vector2(465, 180)

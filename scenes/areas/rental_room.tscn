@@ -70,12 +70,15 @@ script = ExtResource("2")
 prompt_key = &"BACK_CORRIDOR"
 target_area = &"corridor"
 target_spawn = &"start"
+indicator_offset = Vector2(0, -141)
+
 [node name="Phone" type="Marker2D" parent="Interactions"]
 position = Vector2(948, 427)
 script = ExtResource("2")
 prompt_key = &"PHONE"
 narrative_key = &"PHONE_TEXT"
 record_evidence = true
+indicator_offset = Vector2(0, -111)
 
 [node name="Medicine" type="Marker2D" parent="Interactions"]
 position = Vector2(400, 427)
@@ -84,6 +87,7 @@ prompt_key = &"MEDICINE"
 narrative_key = &"MEDICINE_TEXT"
 record_evidence = true
 thought_key = &"MINH_MEDICINE"
+indicator_offset = Vector2(-22, -101)
 
 [node name="Water02" type="Marker2D" parent="Interactions"]
 position = Vector2(552, 427)
@@ -107,6 +111,7 @@ prompt_key = &"REPAIR"
 narrative_key = &"REPAIR_TEXT"
 record_evidence = true
 thought_key = &"MINH_REPAIR"
+indicator_offset = Vector2(0, -63)
 
 [node name="Delivery" type="Marker2D" parent="Interactions"]
 position = Vector2(1051, 427)
@@ -114,6 +119,7 @@ script = ExtResource("2")
 prompt_key = &"DELIVERY"
 narrative_key = &"DELIVERY_TEXT"
 record_evidence = true
+indicator_offset = Vector2(0, -110)
 
 [node name="LocalLight0" type="PointLight2D" parent="."]
 position = Vector2(520, 170)

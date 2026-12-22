@@ -29,8 +29,10 @@ var waking: bool = false
 var walker: SDWalker
 var warned: bool = false
 var walker_memory: Dictionary = {}
+var street_walker_memory: Dictionary = {}
 var foley: SDLodgingFoley = SDLodgingFoley.new()
 var combat: SDCombat = SDCombat.new()
+var needs: SDSurvival = SDSurvival.new()
 var combat_audio: AudioStreamPlayer2D = AudioStreamPlayer2D.new()
 
 func _ready() -> void:
@@ -40,17 +42,26 @@ func _ready() -> void:
 	combat_audio.volume_db = -16.0
 	combat_audio.max_distance = 380.0
 	hud.resume_requested.connect(_toggle_pause)
+	hud.save_requested.connect(_save_game)
+	hud.use_food_requested.connect(func() -> void: _use_supply(&"FOOD"))
+	hud.use_water_requested.connect(func() -> void: _use_supply(&"WATER"))
+	hud.equip_requested.connect(_equip_pipe)
+	hud.rest_requested.connect(_rest)
 	hud.retry_requested.connect(func() -> void: get_tree().reload_current_scene())
 	hud.menu_requested.connect(func() -> void: get_tree().change_scene_to_file("res://scenes/main/main_menu.tscn"))
 	App.settings_changed.connect(_apply_atmosphere)
-	change_area_now(&"rental_room", &"start")
-	_begin_wake()
+	if not App.pending_save.is_empty():
+		var saved: Dictionary = App.pending_save.duplicate(true)
+		App.pending_save.clear()
+		_restore_game(saved)
+	else:
+		change_area_now(&"rental_room", &"start")
+		_begin_wake()
 
 func change_area_now(id: StringName, spawn: StringName) -> bool:
 	if not AREAS.has(id):
 		return false
-	if is_instance_valid(walker):
-		walker_memory = {"x": walker.position.x, "state": walker.state, "facing": walker.facing, "last_known": walker.last_known, "health": walker.health}
+	_remember_walker()
 	if is_instance_valid(area):
 		area_host.remove_child(area)
 		area.queue_free()
@@ -60,15 +71,16 @@ func change_area_now(id: StringName, spawn: StringName) -> bool:
 	current_area_id = id
 	walker = area.get_node_or_null("Walker") as SDWalker
 	if walker != null:
-		if not walker_memory.is_empty():
-			walker.position.x = float(walker_memory["x"])
-			walker.facing = int(walker_memory["facing"])
-			walker.last_known = float(walker_memory.get("last_known", walker.position.x))
-			walker.health = int(walker_memory.get("health", 100))
+		var memory: Dictionary = street_walker_memory if id == &"street" else walker_memory
+		if not memory.is_empty():
+			walker.position.x = float(memory["x"])
+			walker.facing = int(memory["facing"])
+			walker.last_known = float(memory.get("last_known", walker.position.x))
+			walker.health = int(memory.get("health", 100))
 			if walker.health <= 0:
 				walker.restore_corpse()
 			else:
-				walker.state = SDWalker.State.IDLE if int(walker_memory["state"]) == SDWalker.State.IDLE else SDWalker.State.SEARCH
+				walker.state = SDWalker.State.IDLE if int(memory["state"]) == SDWalker.State.IDLE else SDWalker.State.SEARCH
 		walker.struck.connect(_on_hit)
 		walker.spotted.connect(func() -> void: hud.flash_status(tr("DANGER_ALERT")))
 	for node: Node in area.get_node("Interactions").get_children():
@@ -91,18 +103,28 @@ func _apply_atmosphere() -> void:
 	if is_instance_valid(area):
 		ambience.set_exterior(not area.interior)
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if not is_instance_valid(area):
 		return
 	hud.period.text = tr("STORY_DATE") + "  /  " + tr(lighting.period_key())
-	if paused or transitioning or waking or dead or hud.note_open or hud.journal.visible or hud.bag.visible:
+	var blocked: bool = paused or transitioning or waking or dead or hud.note_open or hud.journal.visible or hud.bag.visible
+	hud.tick_tutorial(delta,blocked)
+	if blocked or combat.action != SDCombat.Action.NONE:
+		area.update_indicators(player, null, false)
 		hud.prompt.text = ""
 		return
 	var interaction: SDInteraction = area.nearest_interaction(player)
+	area.update_indicators(player, interaction, true)
+	if interaction != null: hud.queue_tutorial(&"INTERACT")
 	hud.prompt.text = tr("PROMPT") % tr(interaction.prompt_key) if interaction != null else ""
 
 func _unhandled_input(event: InputEvent) -> void:
 	if dead:
+		return
+	if is_instance_valid(hud.guide):
+		if event.is_action_pressed("pause_game"):
+			hud.close_guide()
+			get_viewport().set_input_as_handled()
 		return
 	if waking:
 		if event.is_action_pressed("interact"):
@@ -154,6 +176,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif not hud.note_open and event.is_action_pressed("flashlight"):
 		player.toggle_flashlight()
+		hud.queue_tutorial(&"LIGHT")
 		get_viewport().set_input_as_handled()
 	elif not hud.note_open and event.is_action_pressed("preview_time"):
 		lighting.preview_next()
@@ -162,12 +185,15 @@ func _unhandled_input(event: InputEvent) -> void:
 func start_combat(action: SDCombat.Action) -> bool:
 	if paused or transitioning or waking or dead or hud.note_open or hud.journal.visible or hud.bag.visible:
 		return false
+	if action == SDCombat.Action.PUNCH and inventory.pipe_equipped and inventory.pipe_durability > 0:
+		action = SDCombat.Action.STRIKE
 	if not combat.begin(action, player):
 		if combat.stamina < 18.0:
 			hud.flash_status(tr("COMBAT_TIRED"))
 		return false
 	combat_audio.stream = preload("res://audio/foley/effort.wav") if action == SDCombat.Action.DODGE else preload("res://audio/foley/swing.wav")
 	combat_audio.play()
+	player.pipe_swing = action == SDCombat.Action.STRIKE
 	if is_instance_valid(walker):
 		walker.hear_noise(player.global_position, 120.0 if action == SDCombat.Action.DODGE else 155.0)
 	return true
@@ -188,6 +214,11 @@ func interact_nearby() -> void:
 		if inventory.collect(point.pickup_id, point.item_id):
 			point.hide()
 			hud.flash_status(tr("ITEM_TAKEN") % tr(point.item_id))
+			hud.queue_tutorial(&"BAG")
+			if point.item_id in [&"WATER",&"FOOD"]: hud.queue_tutorial(&"NEEDS")
+			if point.item_id == &"PIPE": hud.queue_tutorial(&"WEAPON")
+		elif not inventory.collected.has(point.pickup_id):
+			hud.flash_status(tr("BAG_FULL"))
 		return
 	if point.is_door():
 		_travel(point.target_area, point.target_spawn)
@@ -238,6 +269,7 @@ func _travel(destination: StringName, spawn: StringName) -> void:
 	await across.finished
 	transitioning = false
 	player.input_enabled = true
+	if destination == &"street": hud.queue_tutorial(&"SAVE")
 
 func _toggle_pause() -> void:
 	if transitioning or waking or dead:
@@ -291,12 +323,30 @@ func _finish_wake() -> void:
 	player.input_enabled = true
 	hud.status.text = ""
 	hud.set_intro()
+	hud.queue_tutorial(&"MOVE")
 	voice.play_line(&"INTRO")
 
 func _physics_process(delta: float) -> void:
 	if paused or transitioning or waking or dead or hud.note_open or hud.bag.visible or hud.journal.visible:
 		return
+	var damage: int = needs.tick(delta,absf(player.velocity.x)>165.0)
+	if damage > 0:
+		health = maxi(0,health-damage)
+		hud.update_health(health)
+		if health == 0:
+			dead = true
+			player.input_enabled = false
+			player.set_physics_process(false)
+			hud.show_defeat()
+			return
+	hud.update_needs(needs)
+	combat.regen_scale = needs.regen_factor()
+	var was_strike: bool = combat.action == SDCombat.Action.STRIKE
 	var hit_contact: bool = combat.tick(delta, player, walker)
+	player.pipe_swing = combat.action == SDCombat.Action.STRIKE
+	if hit_contact and was_strike:
+		inventory.wear_pipe()
+		if inventory.pipe_durability == 0: hud.flash_status(tr("PIPE_BROKEN"))
 	hud.update_stamina(combat.stamina)
 	if hit_contact:
 		if is_instance_valid(walker) and walker.state == SDWalker.State.DEAD:
@@ -311,7 +361,8 @@ func _physics_process(delta: float) -> void:
 		return
 	if not warned and walker.state != SDWalker.State.DEAD and absf(player.global_position.x-walker.global_position.x) < 390.0:
 		warned = true
-		hud.flash_status(tr("COMBAT_HINT"))
+		hud.queue_tutorial(&"STEALTH")
+		hud.queue_tutorial(&"COMBAT")
 	if step:
 		walker.hear_noise(player.global_position, 50.0 if crouched else (295.0 if absf(player.velocity.x) > 165.0 else 125.0))
 	walker.tick(delta, player, crouched)
@@ -326,27 +377,31 @@ func _toggle_bag() -> void:
 		hud.prompt.show()
 		player.input_enabled = true
 	else:
-		hud.show_bag(inventory)
+		hud.show_bag(inventory,needs)
 		hud.prompt.hide()
 		player.input_enabled = false
 
 func _use_bandage() -> void:
-	if health >= 100:
+	if health >= 100 and not needs.bleeding:
 		hud.flash_status(tr("NO_HEAL"))
 	elif inventory.consume(&"BANDAGE"):
 		health = mini(100, health + 25)
+		needs.bleeding = false
+		needs.damage_clock = 0.0
 		hud.update_health(health)
 		hud.flash_status(tr("HEALED"))
 	else:
 		hud.flash_status(tr("NO_BANDAGE"))
 	if hud.bag.visible:
-		hud.show_bag(inventory)
+		hud.show_bag(inventory,needs)
 
 func _on_hit() -> void:
 	if dead:
 		return
 	combat.cancel(player)
 	health = maxi(0, health - 25)
+	needs.bleeding = true
+	hud.queue_tutorial(&"HEAL")
 	player.play_hurt()
 	hud.update_health(health)
 	player.sprite.modulate = Color(1.0, 0.43, 0.43)
@@ -357,3 +412,68 @@ func _on_hit() -> void:
 		player.input_enabled = false
 		player.set_physics_process(false)
 		hud.show_defeat()
+
+func _use_supply(item: StringName) -> void:
+	if not hud.bag.visible or dead or item not in [&"WATER",&"FOOD"]:
+		return
+	if inventory.consume(item):
+		if item == &"WATER": needs.drink()
+		else: needs.eat()
+		hud.flash_status(tr("ITEM_USED") % tr(item))
+	else:
+		hud.flash_status(tr("ITEM_MISSING"))
+	hud.show_bag(inventory,needs)
+
+func _equip_pipe() -> void:
+	if hud.bag.visible and inventory.toggle_pipe():
+		hud.show_bag(inventory,needs)
+
+func _rest() -> void:
+	if not hud.bag.visible or current_area_id not in [&"rental_room",&"room04"] or needs.bleeding or needs.fatigue < 10.0:
+		hud.flash_status(tr("REST_UNAVAILABLE"))
+		return
+	needs.rest()
+	lighting.phase = fposmod(lighting.phase+0.06,1.0)
+	hud.show_bag(inventory,needs)
+
+func _save_game() -> bool:
+	if not paused or dead or waking or transitioning or combat.action != SDCombat.Action.NONE or (is_instance_valid(walker) and walker.state != SDWalker.State.DEAD and absf(walker.position.x-player.position.x)<260.0):
+		hud.flash_status(tr("SAVE_UNSAFE"))
+		return false
+	_remember_walker()
+	var data: Dictionary = {"area":current_area_id,"position":player.position,"facing":player.facing,"health":health,"stamina":combat.stamina,"needs":needs.snapshot(),"inventory":inventory.items.duplicate(true),"collected":inventory.collected.duplicate(true),"evidence":evidence.records.duplicate(true),"walker":walker_memory.duplicate(true),"street_walker":street_walker_memory.duplicate(true),"pipe_durability":inventory.pipe_durability,"pipe_equipped":inventory.pipe_equipped,"torch":player.flashlight_enabled,"phase":lighting.phase}
+	var ok: bool = SDSaveManager.write(data)
+	hud.flash_status(tr("SAVE_OK") if ok else tr("SAVE_FAILED"))
+	return ok
+
+func _restore_game(data: Dictionary) -> void:
+	inventory.items = data["inventory"].duplicate(true)
+	inventory.collected = data["collected"].duplicate(true)
+	inventory.pipe_durability = clampi(int(data.get("pipe_durability",0)),0,100)
+	inventory.pipe_equipped = bool(data.get("pipe_equipped",false)) and inventory.count(&"PIPE")>0 and inventory.pipe_durability>0
+	needs.restore(data["needs"])
+	evidence.records = data["evidence"].duplicate(true)
+	walker_memory = data["walker"].duplicate(true)
+	street_walker_memory = data.get("street_walker", {}).duplicate(true)
+	health = int(data["health"])
+	combat.stamina = clampf(float(data.get("stamina",100.0)),0,100)
+	change_area_now(StringName(data["area"]),&"start")
+	var pos: Vector2 = data["position"]
+	player.position = Vector2(clampf(pos.x,36.0,float(area.world_width)-36.0),427.0)
+	player.facing = 1 if int(data.get("facing",1))>=0 else -1
+	player.flashlight_enabled = bool(data.get("torch",false))
+	player._refresh_torch()
+	player.camera.reset_smoothing()
+	lighting.phase = fposmod(float(data.get("phase",0.64)),1.0)
+	hud.update_health(health)
+	hud.update_stamina(combat.stamina)
+	hud.update_needs(needs)
+
+func _remember_walker() -> void:
+	if not is_instance_valid(walker):
+		return
+	var memory: Dictionary = {"x":walker.position.x,"state":walker.state,"facing":walker.facing,"last_known":walker.last_known,"health":walker.health}
+	if current_area_id == &"street":
+		street_walker_memory = memory
+	else:
+		walker_memory = memory

@@ -1,4 +1,4 @@
-# PROGRESS — 0.1.6 / 22-12-2026
+# PROGRESS — 0.1.7 / 22-12-2026
 Current gate: **Phase 0 migration + first Phase 1 Visual Prototype delivered for review. Phase 1 not accepted yet.**
 | System | State | Evidence / limitation |
 |---|---|---|
@@ -14,7 +14,8 @@ Current gate: **Phase 0 migration + first Phase 1 Visual Prototype delivered for
 | VI/EN / settings | Partially Implemented / Tested | keys paired, localized menu, settings file; other modules not built |
 | Input | Partially Implemented | keyboard and mapped controller tested in code, no physical controller |
 | Windows .exe | Blocked | export attempted; Windows 4.8 stable templates missing in environment; PCK exported |
-| Steamworks/Steam Deck, save/progression, combat, zombie, NPC, survival, truck, quest, achievements | Not Started | Phase 2+; do not claim integration |
+| Combat, zombie, survival, save | Partially Implemented / Tested | 0.1.7 single-slot saves, local AI and survival; see latest section |
+| Steamworks/Steam Deck, NPC, truck, full quest, achievements | Not Started | Phase 2+; do not claim integration |
 | Performance | Not Started (target-hardware profiler) | compatibility render via Mesa llvmpipe successful, vsync not supported in virtual driver; no 60 FPS claim |
 
 ## QA
@@ -74,3 +75,11 @@ Current gate: **Phase 0 migration + first Phase 1 Visual Prototype delivered for
 - Partially implemented: no weapons, active block, multiple infected/group navigation, injury/needs simulation, vehicle, permanent save, later narrative scenes, full 20–30-minute prologue or commercial-ready animation/audio. Street and wake sequence still older art. Controller mappings present but not tested on physical hardware; Windows executable, measured target PC performance and Steam integration pending; Phase 1 art gate remains open.
 
 - Final QA: clean Godot 4.8 import, 89/89 gameplay headless checks, all 13 actual Compatibility 960×540 render previews captured. Earlier render run showed two ObjectDB exit warnings; final verbose render completed without those warnings, so no claim of a fully resolved intermittent issue. Virtual software GPU only. PCK export succeeded; no Windows executable build.
+
+## 0.1.7 — Survival & UX
+- Implemented / Tested: 10 bilingual context tutorials, persistent seen IDs per installation; Guide from main and pause menu. Chapter title fades, thoughts subtitled at bottom. Nearby marker and selection tested.
+- Implemented / Tested: weighted inventory (8 kg), pipe uses/durability, hunger/thirst/fatigue/bleeding, consumables, limited room rest.
+- Implemented / Tested: versioned manual save, backup previous file, restore area/player/inventory/evidence/defeated infected; single slot only (backup recovery UI and autosave pending).
+- Implemented / Tested: street Runner with separate atlas, local perception and patrol, faster chase/strike and independent persistent state. No group AI, expanded world or new story.
+- QA: Godot 4.8 headless import and phase1_smoke **111/111 passed**. Actual Compatibility render captures. Windows/physical controller and target hardware performance still unverified.
+- Art: no full street replacement, pipe overlay and runner atlas remain prototype. Phase 1 approval not assumed, Prologue not yet 30-minute complete.

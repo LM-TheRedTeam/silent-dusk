@@ -14,6 +14,7 @@ func _ready() -> void:
 	_install_translations()
 	_install_input()
 	_load_settings()
+	load_tutorials()
 	_apply_settings()
 
 func _install_translations() -> void:
@@ -124,3 +125,25 @@ func set_fullscreen(value: bool) -> void:
 	fullscreen = value
 	_apply_settings()
 	save_settings()
+
+var tutorial_seen: Dictionary = {}
+var tutorial_path: String = "user://tutorials.cfg"
+var pending_save: Dictionary = {}
+
+func load_tutorials() -> void:
+	tutorial_seen.clear()
+	var cfg: ConfigFile = ConfigFile.new()
+	if cfg.load(tutorial_path) == OK:
+		for id: StringName in SDTutorialCatalog.IDS:
+			if bool(cfg.get_value("seen",String(id),false)):
+				tutorial_seen[id] = true
+
+func mark_tutorial_seen(id: StringName) -> bool:
+	if id not in SDTutorialCatalog.IDS or tutorial_seen.has(id):
+		return false
+	tutorial_seen[id] = true
+	var cfg: ConfigFile = ConfigFile.new()
+	for key: StringName in tutorial_seen:
+		cfg.set_value("seen",String(key),true)
+	cfg.save(tutorial_path)
+	return true

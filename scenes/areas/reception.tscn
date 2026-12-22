@@ -60,6 +60,7 @@ script = ExtResource("2")
 prompt_key = &"BACK_CORRIDOR"
 target_area = &"corridor"
 target_spawn = &"from_reception"
+indicator_offset = Vector2(0, -139)
 
 [node name="ReceiptDesk" type="Marker2D" parent="Interactions"]
 position = Vector2(490, 427)
@@ -68,6 +69,7 @@ prompt_key = &"RECEIPT"
 narrative_key = &"RECEIPT_TEXT"
 record_evidence = true
 thought_key = &"MINH_RECEIPT"
+indicator_offset = Vector2(0, -181)
 
 [node name="CrackersDesk" type="Marker2D" parent="Interactions"]
 position = Vector2(590, 427)
@@ -91,6 +93,7 @@ prompt_key = &"CHECK_MEAL"
 narrative_key = &"MEAL_TEXT"
 record_evidence = true
 thought_key = &"MINH_MEAL"
+indicator_offset = Vector2(0, -116)
 
 [node name="Street" type="Marker2D" parent="Interactions"]
 position = Vector2(1133, 427)
@@ -98,6 +101,7 @@ script = ExtResource("2")
 prompt_key = &"DOOR_OUT"
 target_area = &"street"
 target_spawn = &"return_door"
+indicator_offset = Vector2(0, -139)
 
 [node name="Light0" type="PointLight2D" parent="."]
 position = Vector2(858, 185)

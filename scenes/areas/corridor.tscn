@@ -72,6 +72,7 @@ script = ExtResource("2")
 prompt_key = &"ENTER_ROOM02"
 target_area = &"rental_room"
 target_spawn = &"from_street"
+indicator_offset = Vector2(0, -139)
 
 [node name="Room04" type="Marker2D" parent="Interactions"]
 position = Vector2(598, 427)
@@ -79,6 +80,7 @@ script = ExtResource("2")
 prompt_key = &"ENTER_ROOM04"
 target_area = &"room04"
 target_spawn = &"start"
+indicator_offset = Vector2(0, -139)
 
 [node name="Reception" type="Marker2D" parent="Interactions"]
 position = Vector2(1423, 427)
@@ -86,6 +88,7 @@ script = ExtResource("2")
 prompt_key = &"ENTER_RECEPTION"
 target_area = &"reception"
 target_spawn = &"start"
+indicator_offset = Vector2(0, -139)
 
 [node name="Light0" type="PointLight2D" parent="."]
 position = Vector2(402, 200)

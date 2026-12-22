@@ -22,3 +22,9 @@ func nearest_interaction(player: MinhController) -> SDInteraction:
 				closest = point
 				distance = d
 	return closest
+
+func update_indicators(player: MinhController, selected: SDInteraction, enabled: bool) -> void:
+	for child: Node in $Interactions.get_children():
+		var point: SDInteraction = child as SDInteraction
+		if point != null:
+			point.update_indicator(player.global_position.x, point == selected, enabled)

@@ -1,4 +1,12 @@
 # Changelog
+## 0.1.7 — 2026-12-22 — Survival & interaction UX
+- Context-sensitive world-space icons for doors, pickups and clues; highlights only the nearest actionable point.
+- Brief cinematic chapter title and bottom thought subtitles; ten one-time tutorial cards with persistent history, bilingual Guide from menu/pause.
+- 8 kg inventory, food/water/rest and bleeding, 100% durability steel pipe, timed melee.
+- Manual safe-area single-slot save/load, prior save backup, persistent evidence/pickups and independent corridor/street infected state.
+- Street runner: original workwear atlas, faster pursuit and attack; no new story or locations.
+- Existing street textures retained; full commercial sprite/animation polish still pending. QA 111/111 smoke checks.
+
 ## 0.1.6 — 2026-12-22 — Visual consistency & first combat
 - New HD Room 04 and reception textures, familiar Vietnamese details and corrected pickup placement.
 - Timed unarmed punch, shove, backstep and stamina; infected stagger, knockback, death pose and session persistence.

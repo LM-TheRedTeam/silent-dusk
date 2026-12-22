@@ -22,6 +22,9 @@ var impact_audio: AudioStreamPlayer2D
 var step_audio: AudioStreamPlayer2D
 var step_clock: float = 0.0
 const COVER_MASK: int = 4
+@export var runner: bool = false
+@export var patrol_min: float = 720.0
+@export var patrol_max: float = 1370.0
 const WALK_SPEED: float = 35.0
 const CHASE_SPEED: float = 105.0
 
@@ -38,7 +41,7 @@ func _ready() -> void:
 	actor.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	var frames: SpriteFrames = SpriteFrames.new()
 	frames.remove_animation(&"default")
-	var atlas: Texture2D = preload("res://assets/characters/walker_combat.png")
+	var atlas: Texture2D = preload("res://assets/characters/runner_combat.png") if runner else preload("res://assets/characters/walker_combat.png")
 	for row: int in range(5):
 		var names: Array[StringName] = [&"walk", &"idle", &"attack", &"hurt", &"fall"]
 		var counts: Array[int] = [8, 4, 6, 4, 8]
@@ -142,7 +145,7 @@ func restore_corpse() -> void:
 	actor.pause()
 
 func _advance(target: float, speed: float, delta: float) -> bool:
-	target = clampf(target, 720.0, 1370.0)
+	target = clampf(target, patrol_min, patrol_max)
 	var diff: float = target - global_position.x
 	if absf(diff) < 4.0:
 		return false
@@ -154,7 +157,7 @@ func tick(delta: float, player: MinhController, crouched: bool) -> void:
 	state_time += delta
 	if state in [State.STAGGER, State.DEAD]:
 		var step: float = knockback * minf(1.0, delta*9.0)
-		position.x = clampf(position.x+step, 720.0, 1370.0)
+		position.x = clampf(position.x+step, patrol_min, patrol_max)
 		knockback -= step
 		if state == State.STAGGER and state_time >= 0.53:
 			cooldown = maxf(cooldown, 0.25)
@@ -198,7 +201,7 @@ func tick(delta: float, player: MinhController, crouched: bool) -> void:
 			elif unheard > 3.0:
 				_enter(State.SEARCH)
 			elif absf(last_known-global_position.x) > 26.0:
-				walking = _advance(last_known, CHASE_SPEED, delta)
+				walking = _advance(last_known, 155.0 if runner else CHASE_SPEED, delta)
 		State.SEARCH:
 			if state_time < 1.8:
 				walking = _advance(last_known + (46.0 if state_time < 0.9 else -42.0), 38.0, delta)
@@ -210,12 +213,12 @@ func tick(delta: float, player: MinhController, crouched: bool) -> void:
 					_enter(State.IDLE)
 		State.ATTACK:
 			# Commit to the telegraph: a dodge during wind-up really avoids damage.
-			if state_time >= 0.30 and not attack_hit:
+			if state_time >= (0.24 if runner else 0.30) and not attack_hit:
 				attack_hit = true
 				if distance <= 48.0 and signf(player.global_position.x-global_position.x) == float(facing) and visible:
 					struck.emit()
-			if state_time >= 0.70:
-				cooldown = 0.65
+			if state_time >= (0.60 if runner else 0.70):
+				cooldown = 0.55 if runner else 0.65
 				_enter(State.CHASE if unheard < 1.25 else State.SEARCH)
 	if walking:
 		step_clock += delta
@@ -229,6 +232,6 @@ func tick(delta: float, player: MinhController, crouched: bool) -> void:
 		var animation: StringName = &"walk" if walking else &"idle"
 		if actor.animation != animation:
 			actor.play(animation)
-		actor.speed_scale = 1.6 if state == State.CHASE else 0.85
+		actor.speed_scale = (2.0 if runner else 1.6) if state == State.CHASE else 0.85
 	else:
 		actor.speed_scale = 1.0

@@ -9,6 +9,22 @@ var note_body: Label
 var pause_panel: PanelContainer
 var fade: ColorRect
 var intro: Label
+var chapter_title: Label
+var tutorial_panel: PanelContainer
+var tutorial_title: Label
+var tutorial_body: Label
+var tutorial_keys: HBoxContainer
+var tutorial_queue: Array[StringName] = []
+var tutorial_active: StringName = &""
+var tutorial_remaining: float = 0.0
+var guide: SDTutorialGuide
+var needs_label: Label
+var bag_needs: Label
+signal save_requested
+signal use_food_requested
+signal use_water_requested
+signal equip_requested
+signal rest_requested
 signal resume_requested
 signal menu_requested
 var note_open: bool = false
@@ -39,10 +55,18 @@ func _ready() -> void:
 	root.add_child(period)
 	period.hide()
 	intro = SDUI.label("", 17)
-	intro.position = Vector2(24, 20)
-	intro.custom_minimum_size = Vector2(470, 0)
+	intro.position = Vector2(180, 402)
+	intro.size = Vector2(600, 46)
+	intro.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	intro.custom_minimum_size = Vector2(600, 0)
 	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	root.add_child(intro)
+	chapter_title = SDUI.label("",36,Color("#f1d8ac"))
+	chapter_title.position = Vector2(180, 74)
+	chapter_title.size = Vector2(600, 60)
+	chapter_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	root.add_child(chapter_title)
+	chapter_title.hide()
 	prompt = SDUI.label("", 18)
 	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	prompt.position = Vector2(160, 482)
@@ -65,13 +89,19 @@ func _ready() -> void:
 	var journal_style: StyleBoxFlat = note.get_theme_stylebox("panel").duplicate() as StyleBoxFlat
 	journal.add_theme_stylebox_override("panel", journal_style)
 	root.add_child(journal)
-	pause_panel = _panel(Vector2(325, 162), Vector2(310, 210))
+	pause_panel = _panel(Vector2(325, 104), Vector2(310, 320))
 	var pause_box: VBoxContainer = VBoxContainer.new()
 	pause_panel.add_child(pause_box)
 	pause_box.add_child(SDUI.label(tr("PAUSED"), 28))
 	var resume: Button = SDUI.button(&"RESUME")
 	resume.pressed.connect(func() -> void: resume_requested.emit())
 	pause_box.add_child(resume)
+	var save_button: Button = SDUI.button(&"SAVE_GAME")
+	save_button.pressed.connect(func() -> void: save_requested.emit())
+	pause_box.add_child(save_button)
+	var guide_button: Button = SDUI.button(&"MENU_GUIDE")
+	guide_button.pressed.connect(show_guide)
+	pause_box.add_child(guide_button)
 	var menu: Button = SDUI.button(&"RETURN_MENU")
 	menu.pressed.connect(func() -> void: menu_requested.emit())
 	pause_box.add_child(menu)
@@ -91,6 +121,9 @@ func _ready() -> void:
 	health_label = SDUI.label("", 16, Color("#e7a18c"))
 	health_label.position = Vector2(24, 480)
 	root.add_child(health_label)
+	needs_label = SDUI.label("",13,Color("#e0c5a0"))
+	needs_label.position = Vector2(24,500)
+	root.add_child(needs_label)
 	stamina_label = SDUI.label(tr("STAMINA"), 13, Color("#d8c7a6"))
 	stamina_label.position = Vector2(815, 479)
 	root.add_child(stamina_label)
@@ -112,15 +145,30 @@ func _ready() -> void:
 	status.size = Vector2(620, 35)
 	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	root.add_child(status)
-	bag = _panel(Vector2(260, 100), Vector2(440, 300))
+	bag = _panel(Vector2(245, 45), Vector2(470, 435))
 	var bag_box: VBoxContainer = VBoxContainer.new()
 	bag.add_child(bag_box)
 	bag_box.add_child(SDUI.label(tr("BAG"), 28, Color("#e5cba0")))
 	bag_text = SDUI.label("", 19)
-	bag_text.custom_minimum_size = Vector2(370, 120)
+	bag_text.custom_minimum_size = Vector2(400, 70)
 	bag_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	bag_box.add_child(bag_text)
-	bag_box.add_child(SDUI.label(tr("BAG_HINT"), 14))
+	bag_needs = SDUI.label("",15,Color("#d8c7a6"))
+	bag_box.add_child(bag_needs)
+	var use_row: HBoxContainer = HBoxContainer.new()
+	bag_box.add_child(use_row)
+	for item: Array in [[&"EAT",use_food_requested],[&"DRINK",use_water_requested]]:
+		var button: Button = SDUI.button(item[0],Vector2(190,35))
+		button.pressed.connect(func() -> void: item[1].emit())
+		use_row.add_child(button)
+	var equip_row: HBoxContainer = HBoxContainer.new()
+	bag_box.add_child(equip_row)
+	var equip: Button = SDUI.button(&"EQUIP_PIPE",Vector2(190,35))
+	equip.pressed.connect(func() -> void: equip_requested.emit())
+	equip_row.add_child(equip)
+	var rest: Button = SDUI.button(&"REST",Vector2(190,35))
+	rest.pressed.connect(func() -> void: rest_requested.emit())
+	equip_row.add_child(rest)
 	bag_box.add_child(SDUI.label(tr("USE_BANDAGE"), 15))
 	bag_box.add_child(SDUI.label(tr("BAG_CLOSE"), 15))
 	root.add_child(bag)
@@ -134,6 +182,31 @@ func _ready() -> void:
 	death_box.add_child(retry)
 	root.add_child(defeat)
 	defeat.hide()
+	tutorial_panel = _panel(Vector2(24,270),Vector2(330,100))
+	var tutorial_style: StyleBoxFlat = tutorial_panel.get_theme_stylebox("panel").duplicate()
+	tutorial_style.bg_color = Color(0.04,0.07,0.075,0.92)
+	tutorial_style.border_color = Color("#d8ae6b")
+	tutorial_style.border_width_left = 3
+	tutorial_style.border_width_top = 0
+	tutorial_style.content_margin_left = 12
+	tutorial_style.content_margin_right = 12
+	tutorial_style.content_margin_top = 9
+	tutorial_style.content_margin_bottom = 9
+	tutorial_panel.add_theme_stylebox_override("panel",tutorial_style)
+	var tutorial_box: VBoxContainer = VBoxContainer.new()
+	tutorial_box.add_theme_constant_override("separation",4)
+	tutorial_panel.add_child(tutorial_box)
+	tutorial_title = SDUI.label("",19,Color("#efce98"))
+	tutorial_box.add_child(tutorial_title)
+	tutorial_keys = HBoxContainer.new()
+	tutorial_box.add_child(tutorial_keys)
+	tutorial_body = SDUI.label("",14)
+	tutorial_body.custom_minimum_size = Vector2(300,0)
+	tutorial_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	tutorial_box.add_child(tutorial_body)
+	tutorial_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(tutorial_panel)
+	tutorial_panel.hide()
 
 func _panel(at: Vector2, dimensions: Vector2) -> PanelContainer:
 	var p: PanelContainer = PanelContainer.new()
@@ -171,17 +244,29 @@ func show_pause(value: bool) -> void:
 		first.grab_focus()
 
 func set_intro() -> void:
-	intro.text = tr("CHAPTER") + "\n" + tr("INTRO")
+	chapter_title.text = tr("CHAPTER")
+	chapter_title.modulate.a = 1.0
+	chapter_title.show()
+	intro.text = tr("INTRO")
+	intro.modulate.a = 1.0
+	var chapter_tween: Tween = create_tween()
+	chapter_tween.tween_interval(2.4)
+	chapter_tween.tween_property(chapter_title,"modulate:a",0.0,0.7)
 	var tween: Tween = create_tween()
-	tween.tween_interval(7.0)
-	tween.tween_property(intro, "modulate:a", 0.0, 1.4)
+	tween.tween_interval(5.0)
+	tween.tween_property(intro,"modulate:a",0.0,0.7)
 
-func show_bag(inventory: SDLodgingInventory) -> void:
+func show_bag(inventory: SDLodgingInventory, needs: SDSurvival = null) -> void:
 	var lines: PackedStringArray = []
 	for item: StringName in SDLodgingInventory.ITEMS:
 		if inventory.count(item) > 0:
 			lines.append("%s  ×%d" % [tr(item), inventory.count(item)])
 	bag_text.text = "\n".join(lines) if not lines.is_empty() else tr("BAG_EMPTY")
+	bag_text.text += "\n" + tr("WEIGHT_FMT") % [inventory.weight(),inventory.CAPACITY]
+	if inventory.count(&"PIPE") > 0:
+		bag_text.text += "\n" + tr("PIPE_STATE") % [inventory.pipe_durability,tr("EQUIPPED") if inventory.pipe_equipped else tr("UNEQUIPPED")]
+	if needs != null:
+		bag_needs.text = tr("NEEDS_FMT") % [int(needs.hunger),int(needs.thirst),int(needs.fatigue)] + ("  ·  "+tr("BLEEDING") if needs.bleeding else "")
 	bag.show()
 
 func flash_status(value: String) -> void:
@@ -204,3 +289,65 @@ func update_stamina(value: float) -> void:
 	stamina_bar.value = value
 	stamina_bar.visible = value < 99.5
 	stamina_label.visible = stamina_bar.visible
+
+func queue_tutorial(id: StringName) -> void:
+	if id in SDTutorialCatalog.IDS and not App.tutorial_seen.has(id) and id not in tutorial_queue:
+		tutorial_queue.append(id)
+
+func tick_tutorial(delta: float, blocked: bool) -> void:
+	if blocked:
+		tutorial_panel.hide()
+		return
+	if not tutorial_active.is_empty():
+		tutorial_remaining -= delta
+		tutorial_panel.visible = tutorial_remaining > 0.0
+		if tutorial_remaining <= 0.0:
+			tutorial_active = &""
+	if tutorial_active.is_empty():
+		while not tutorial_queue.is_empty():
+			var id: StringName = tutorial_queue.pop_front()
+			if App.mark_tutorial_seen(id):
+				tutorial_active = id
+				tutorial_remaining = 5.5
+				tutorial_title.text = SDTutorialCatalog.title(id)
+				tutorial_body.text = SDTutorialCatalog.body(id)
+				for child: Node in tutorial_keys.get_children():
+					tutorial_keys.remove_child(child)
+					child.queue_free()
+				for key: String in SDTutorialCatalog.KEYS[id]:
+					var cap: Label = SDUI.label(key,12,Color("#f1dfb8"))
+					var style: StyleBoxFlat = StyleBoxFlat.new()
+					style.bg_color = Color("#263b38")
+					style.border_color = Color("#788c79")
+					style.border_width_bottom = 1
+					style.content_margin_left = 5
+					style.content_margin_right = 5
+					cap.add_theme_stylebox_override("normal",style)
+					tutorial_keys.add_child(cap)
+				tutorial_panel.show()
+				break
+
+func show_guide() -> void:
+	if is_instance_valid(guide):
+		return
+	guide = SDTutorialGuide.new()
+	guide.position = Vector2(145,54)
+	guide.size = Vector2(670,430)
+	get_child(0).add_child(guide)
+	pause_panel.hide()
+	guide.closed.connect(close_guide)
+
+func close_guide() -> void:
+	if is_instance_valid(guide):
+		guide.queue_free()
+		guide = null
+	pause_panel.show()
+	(pause_panel.get_child(0).get_child(1) as Button).grab_focus()
+
+func update_needs(needs: SDSurvival) -> void:
+	var warnings: PackedStringArray = []
+	if needs.hunger < 35: warnings.append(tr("HUNGRY"))
+	if needs.thirst < 35: warnings.append(tr("THIRSTY"))
+	if needs.fatigue > 65: warnings.append(tr("FATIGUED"))
+	if needs.bleeding: warnings.append(tr("BLEEDING"))
+	needs_label.text = "  ·  ".join(warnings)

@@ -1,15 +1,15 @@
 # SILENT DUSK
 **Hoàng Hôn Tĩnh Lặng** — *Survival has a price. Humanity has another.*
 
-Original Vietnamese post-apocalyptic side-scrolling survival horror. Commercial indie project targeting Windows and Steam, presently **0.1.6 Visual & Combat Prototype**, not a finished game. Lead project: LM — The Red Team.
+Original Vietnamese post-apocalyptic side-scrolling survival horror. Commercial indie project targeting Windows and Steam, presently **0.1.7 Survival & UX Prototype**, not a finished game. Lead project: LM — The Red Team.
 
 ![Actual Godot street preview](docs/previews/street.jpg)
 
 ## Chạy trên PC
 1. Cài **Godot 4.8 stable** bản Standard (GDScript), từ https://godotengine.org/download/.
 2. Clone hoặc tải ZIP của repository, giải nén. Trong Godot Project Manager chọn Import → `project.godot` ngay tại thư mục gốc; mở project rồi F5.
-3. Chọn Trò chơi mới. Minh tỉnh dậy trong phòng 02 (E bỏ qua hoạt ảnh), đi qua hành lang, phòng 04 và quầy lễ tân để ra phố. C đi khom và ẩn sau xe đẩy thấp khi gặp người nhiễm. Chạy gây tiếng động; nếu bị phát hiện, lùi khỏi cú vồ hoặc đẩy lùi người nhiễm để thoát qua cửa. Đấm gây sát thương nhưng tốn thể lực; tránh giao tranh vẫn ưu tiên. I mở balo; Q dùng băng gạc nếu bị thương. Đọc điện thoại, phiếu sửa xe, biên nhận, thuốc, giấy giao hàng và báo/thông báo ngoài phố. J / Back mở Sổ ghi chép (chỉ lưu trong phiên). T dùng thử chu kỳ sáng/tối.
-4. Menu **Tiếp tục / Tải trò chơi** chưa hoạt động vì chưa có gameplay save system.
+3. Chọn Trò chơi mới. Minh tỉnh dậy trong phòng 02 (E bỏ qua hoạt ảnh), đi qua hành lang, phòng 04 và quầy lễ tân để ra phố. C đi khom và ẩn sau xe đẩy thấp khi gặp người nhiễm. Chạy gây tiếng động; nếu bị phát hiện, lùi khỏi cú vồ hoặc đẩy lùi người nhiễm để thoát qua cửa. Đấm gây sát thương nhưng tốn thể lực; tránh giao tranh vẫn ưu tiên. I mở balo; Q dùng băng gạc nếu bị thương. Đọc điện thoại, phiếu sửa xe, biên nhận, thuốc, giấy giao hàng và báo/thông báo ngoài phố. J / Back mở Sổ ghi chép. Phòng 04 có ống sắt; trang bị trong balo và dùng K để đánh. Đồ ăn/nước, vết thương, thể lực và trọng lượng có hậu quả. T dùng thử chu kỳ sáng/tối.
+4. Nhấn Esc → Lưu trò chơi khi an toàn; Tiếp tục / Tải trò chơi dùng cùng một ô lưu trên máy. Hướng dẫn xuất hiện lần đầu và có thể xem lại ở Main Menu hoặc menu tạm dừng.
 
 | Keyboard | Controller | Tác dụng |
 |---|---|---|
@@ -22,7 +22,7 @@ Original Vietnamese post-apocalyptic side-scrolling survival horror. Commercial 
 | J | Back | Sổ ghi chép |
 | I | LB | Balo |
 | Q | R3 | Dùng băng gạc |
-| K / Chuột trái | RT | Đấm |
+| K / Chuột trái | RT | Đấm hoặc dùng ống sắt |
 | G | LT | Đẩy lùi |
 | Space | L3 | Lùi né |
 | Esc | Start | Tạm dừng |
