@@ -13,4 +13,4 @@
 
 - Mỗi NPC và zombie được đặt vào thế giới phải có art identity riêng (khuôn mặt, tóc, trang phục, dáng người, pose); tái dùng module code được, không dùng chung sprite rồi chỉ đổi màu. Kiểm tra chiều cao người với cửa/nội thất, chân và collider; gửi concept duyệt trước khi thay nhận diện chính.
 
-- Kiểm tra tỷ lệ riêng theo khu vực. Ngoài phố An Bình 0.75, trong nhà 1.0; chỉ đổi theo art/layout đã duyệt. Căn pivot chân, collider, vận tốc, reach và AI theo cùng world scale; không thu phóng CharacterBody/Camera2D root hoặc đổi atlas. Bắt buộc kiểm thử ra/vào và load save. Phân biệt ảnh CPU layout proof với screenshot gameplay thực.
+- Quy chuẩn toàn game: 1 world pixel = 1 pixel atlas cho mọi nhân vật; Minh 160px trong nhà và ngoài trời. Không dùng hệ số khác theo khu vực, kể cả camera zoom dùng để giả sửa tỷ lệ. Điều chỉnh kiến trúc và khung nhìn nếu lệch. Pivot chân, collider, vận tốc, combat/AI và tương tác dùng một đơn vị. Bắt buộc kiểm thử ra/vào và load save. Phân biệt ảnh CPU layout proof với screenshot gameplay thực.

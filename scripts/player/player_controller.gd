@@ -149,11 +149,13 @@ func configure_actor_scale(value: float) -> void:
 func logical_speed() -> float:
 	return absf(velocity.x) / actor_scale
 
-func configure_camera(width: int) -> void:
+func configure_camera(width: int, top: int = 0) -> void:
 	camera.limit_left = 0
 	camera.limit_right = width
-	camera.limit_top = 0
-	camera.limit_bottom = 540
+	camera.limit_top = top
+	camera.limit_bottom = top + 540
+	camera.position.y = -158.0 + top
+	camera.zoom = Vector2.ONE
 	camera.offset = Vector2.ZERO
 	look_ahead = 0.0
 	camera.reset_smoothing()

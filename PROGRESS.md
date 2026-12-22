@@ -1,4 +1,4 @@
-# PROGRESS — 0.1.9 / 22-12-2026
+# PROGRESS — 0.1.10 / 22-12-2026
 Current gate: **Phase 0 migration + first Phase 1 Visual Prototype delivered for review. Phase 1 not accepted yet.**
 | System | State | Evidence / limitation |
 |---|---|---|
@@ -98,3 +98,11 @@ Current gate: **Phase 0 migration + first Phase 1 Visual Prototype delivered for
 - Render QA blocked: virtual display could not connect (X11/Wayland unavailable); do not label CPU proofs as live gameplay. Visual lighting/animation, Windows EXE, measured PC performance and controller hardware still need manual QA. Old street art still less detailed; HD repaint is a separate future art task.
 
 - Final QA: 138/138 smoke checks passed (17 new scale/transition/interaction/combat/save checks), no script errors or warnings in final headless run. PCK export succeeded (8.2 MiB); no Windows EXE.
+
+## 0.1.10 — canonical world scale (supersedes 0.1.9 per-area actor scale)
+- Implemented: exactly 1 world unit per atlas pixel in all gameplay areas; native 160px Minh and existing individual NPC/zombie sizes. Camera zoom stays 1:1; exterior vertical framing -64px; lower road band is narrower in view, tall roofs may crop.
+- Implemented: street scene architecture, foreground/evidence/parallax 4/3 uniformly about ground y427; enlarged boundaries and floor, anchors, NPC/runner patrol and lights. Existing textures retained, no HD repaint.
+- Implemented: idempotent old street position and enemy memory migration, same schema with layout marker 2. Interior coordinates unchanged; old builds not expected to read new-layout saves correctly.
+- CPU layout proof from actual runtime scene and atlases, no live lighting/animation/weather/HUD. Graphical QA remains pending, not a commercial art pass.
+
+- Final QA: 143/143 headless checks passed, no final run warnings or errors. PCK export succeeded (8.2 MiB). Live render explicitly attempted and blocked by unavailable X11/Wayland; Windows EXE not tested.

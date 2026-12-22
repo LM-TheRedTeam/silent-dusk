@@ -231,9 +231,9 @@ func _run() -> void:
 	session.interact_nearby()
 	await get_tree().create_timer(0.85).timeout
 	check(session.current_area_id == &"street" and not session.transitioning, "Reception exits onto street")
-	check(session.player.camera.limit_right == 3520, "Street camera bounds")
+	check(session.player.camera.limit_right == 4693, "Street camera bounds")
 	check(session.weather.active == bool(app.get("rain_enabled")), "Outdoor rain honors setting")
-	session.player.position = Vector2(101, 427)
+	session.player.position = session.area.get_node("Interactions/EarlyPaper").position
 	await _frames(2)
 	session.interact_nearby()
 	check(session.evidence.records.has(&"NEWS_EARLY_TEXT"), "Outdoor newspaper records epidemic clue")
@@ -243,7 +243,7 @@ func _run() -> void:
 	var phase: float = session.lighting.phase
 	session.lighting.preview_next()
 	check(absf(session.lighting.phase - phase) > 0.1, "Day/night preview changes phase")
-	session.player.position = Vector2(489, 427)
+	session.player.position = session.area.get_node("Interactions/Lodging").position
 	session.player.velocity = Vector2.ZERO
 	await _frames(2)
 	session.interact_nearby()
@@ -363,10 +363,12 @@ func _run() -> void:
 	await _frames(2)
 	check(not restored.waking and restored.current_area_id==&"room04" and restored.inventory.pipe_equipped and restored.inventory.count(&"WATER")==0,"Loaded session restores state without replaying wake")
 	check(not restored.area.get_node("Interactions/Pipe04").visible and restored.evidence.records.size()==session.evidence.records.size(),"Loaded pickups and journal persist")
+	# Only the restored session should own collision geometry and input during subsequent checks.
+	session.get_parent().remove_child(session)
 	restored.change_area_now(&"corridor",&"start")
 	check(restored.walker.state==SDWalker.State.DEAD,"Saved defeated infected stays dead after load")
 	restored.change_area_now(&"street",&"start")
-	check(restored.walker.runner and restored.walker.patrol_min==2500.0,"Street runner has separate patrol range")
+	check(restored.walker.runner and is_equal_approx(restored.walker.patrol_min,2500.0*4.0/3.0),"Street runner has separate patrol range")
 	restored.walker.receive_impact(100,1,0)
 	restored.change_area_now(&"corridor",&"start")
 	check(restored.walker.state==SDWalker.State.DEAD and not restored.walker.runner,"Corridor and street enemies have separate memories")
@@ -378,7 +380,7 @@ func _run() -> void:
 	check((lan.actor.sprite_frames.get_frame_texture(&"idle",0) as AtlasTexture).atlas != (bay.actor.sprite_frames.get_frame_texture(&"idle",0) as AtlasTexture).atlas,"Survivors have independent texture assets")
 	check((restored.walker.actor.sprite_frames.get_frame_texture(&"idle",0) as AtlasTexture).atlas==SDActorFrames.RUNNER,"Runner uses dedicated HD atlas")
 	check(restored.area.get_node("Architecture").texture.resource_path.ends_with("street_calibrated.webp"),"Street uses integrated HD facade texture")
-	restored.player.position.x = 950
+	restored.player.position.x = lan.position.x
 	restored.player.velocity = Vector2.ZERO
 	await _frames(2)
 	var evidence_before: int = restored.evidence.records.size()
@@ -387,25 +389,29 @@ func _run() -> void:
 	check(restored.voice.playing and restored.evidence.records.size()==evidence_before,"Dialogue has voice cue without fake journal entry")
 	restored.interact_nearby()
 	check(not lan.talking and not restored.hud.note_open and restored.player.input_enabled,"Closing dialogue restores NPC idle and movement")
-	restored.player.position.x = 1680
+	restored.player.position.x = bay.position.x
 	await _frames(2)
 	restored.interact_nearby()
 	check(bay.talking and restored.hud.note_title.text==tr("NPC_BAY"),"Bay has independent dialogue")
 	restored.interact_nearby()
-	# Exterior scale is an area property, never accumulated on re-entry.
-	check(is_equal_approx(restored.area.actor_scale,0.75) and restored.player.sprite.scale==Vector2(0.75,0.75),"Exterior player is 120px instead of 160px")
-	check(restored.walker.actor.scale==Vector2(0.75,0.75) and lan.actor.scale==bay.actor.scale and lan.actor.scale==restored.player.sprite.scale,"Exterior infected and survivors share world units, not textures")
+	# Canonical native world units and 1:1 camera in every area.
+	check(SDLocation.ACTOR_SCALE==1.0 and restored.player.sprite.scale==Vector2.ONE,"Street player retains native 160px pose")
+	check(restored.walker.actor.scale==Vector2.ONE and lan.actor.scale==Vector2.ONE and bay.actor.scale==Vector2.ONE,"Every exterior character uses native atlas size")
 	var body: CollisionShape2D=restored.player.get_node("CollisionShape2D")
-	check((body.shape as RectangleShape2D).size.is_equal_approx(Vector2(31.5,116.25)) and is_equal_approx(body.position.y,-58.125),"Exterior collider scales around feet")
-	check(is_equal_approx(restored.player.sprite.position.y,SDActorFrames.OFFSET*0.75) and is_equal_approx(restored.walker.actor.position.y,SDActorFrames.OFFSET*0.75),"Exterior sprite foot baseline remains fixed")
-	check(is_equal_approx(restored.player.torch.position.y,-82.5) and is_equal_approx(restored.player.torch.texture_scale,0.75),"Exterior torch follows scaled torso")
-	check(is_equal_approx(lan.indicator.position.y,lan.indicator_offset.y*0.75) and lan.indicator.scale==Vector2.ONE,"NPC icon follows head without shrinking icon")
-	restored.player.position.x=1009.0
-	check(restored.area.nearest_interaction(restored.player)==null,"Exterior interaction does not trigger beyond scaled reach")
-	restored.player.position.x=1000.0
+	check((body.shape as RectangleShape2D).size==Vector2(42.0,155.0) and is_equal_approx(body.position.y,-77.5),"Exterior collider matches indoor dimensions")
+	check(is_equal_approx(restored.player.sprite.position.y,SDActorFrames.OFFSET) and is_equal_approx(restored.walker.actor.position.y,SDActorFrames.OFFSET),"Exterior sprite foot baseline remains fixed")
+	check(is_equal_approx(restored.player.torch.position.y,-110.0) and is_equal_approx(restored.player.torch.texture_scale,1.0),"Exterior torch retains indoor dimensions")
+	check(is_equal_approx(lan.indicator.position.y,lan.indicator_offset.y) and lan.indicator.scale==Vector2.ONE,"NPC icon follows head without shrinking icon")
+	check(restored.player.camera.zoom==Vector2.ONE and restored.player.camera.limit_top==-64,"Street camera reframes without zooming characters")
+	var architecture: Sprite2D=restored.area.get_node("Architecture")
+	check(architecture.scale.is_equal_approx(Vector2.ONE*4.0/3.0) and is_equal_approx(architecture.position.y+427.0*architecture.scale.y,427.0),"Facade enlarged uniformly around ground baseline")
+	check(is_equal_approx(lan.position.x,950.0*4.0/3.0) and is_equal_approx(restored.area.get_node("Interactions/Lodging").position.x,489.0*4.0/3.0),"NPC and door anchors follow enlarged architecture")
+	restored.player.position.x=lan.position.x+80.0
+	check(restored.area.nearest_interaction(restored.player)==null,"Exterior interaction uses same indoor maximum reach")
+	restored.player.position.x=lan.position.x+70.0
 	check(restored.area.nearest_interaction(restored.player)==lan,"Exterior interaction remains reachable")
-	restored.player.position.x=2640.0
-	restored.walker.position.x=2720.0
+	restored.player.position.x=3520.0
+	restored.walker.position.x=3610.0
 	restored.walker.state=SDWalker.State.IDLE
 	restored.walker.health=100
 	restored.player.facing=1
@@ -413,31 +419,36 @@ func _run() -> void:
 	restored.player.hurt_timer=0.0
 	var exterior_combat: SDCombat=SDCombat.new()
 	check(exterior_combat.begin(SDCombat.Action.PUNCH,restored.player),"Exterior punch can start")
-	check(not exterior_combat.tick(0.23,restored.player,restored.walker) and restored.walker.health==100,"Exterior punch cannot hit at former indoor distance")
+	check(not exterior_combat.tick(0.23,restored.player,restored.walker) and restored.walker.health==100,"Exterior punch cannot hit beyond indoor reach")
 	exterior_combat.cancel(restored.player)
 	exterior_combat.recovery=0.0
-	restored.walker.position.x=2698.0
-	check(exterior_combat.begin(SDCombat.Action.PUNCH,restored.player) and exterior_combat.tick(0.23,restored.player,restored.walker) and restored.walker.health==75,"Exterior punch connects within scaled reach")
+	restored.walker.position.x=3600.0
+	check(exterior_combat.begin(SDCombat.Action.PUNCH,restored.player) and exterior_combat.tick(0.23,restored.player,restored.walker) and restored.walker.health==75,"Exterior punch connects at same reach as indoors")
 	exterior_combat.cancel(restored.player)
 	restored.change_area_now(&"reception",&"from_street")
-	check(restored.player.sprite.scale==Vector2.ONE and (body.shape as RectangleShape2D).size==Vector2(42,155),"Returning indoors restores full adult scale and collider")
+	check(restored.player.sprite.scale==Vector2.ONE and (body.shape as RectangleShape2D).size==Vector2(42,155) and restored.player.camera.limit_top==0 and restored.player.camera.zoom==Vector2.ONE,"Returning indoors preserves actor and resets camera framing")
 	restored.change_area_now(&"street",&"start")
-	check(restored.player.sprite.scale==Vector2(0.75,0.75) and is_equal_approx(restored.player.sprite.position.y,-78.0),"Repeated area changes do not compound actor scale")
-	restored.player.position.x=530.0
+	check(restored.player.sprite.scale==Vector2.ONE and is_equal_approx(restored.player.sprite.position.y,-104.0),"Repeated area changes preserve native actor scale")
+	restored.player.position.x=restored.area.spawn_point(&"start").x
 	Input.action_press("move_right")
 	await _frames(45)
-	check(restored.player.velocity.x>91.0 and restored.player.velocity.x<96.0 and restored.player.sprite.animation==&"walk","Outdoor walk speed and gait use exterior units")
+	check(is_equal_approx(restored.player.velocity.x,126.0) and restored.player.sprite.animation==&"walk","Outdoor walk speed matches indoor movement")
 	Input.action_press("sprint")
 	await _frames(45)
-	check(restored.player.velocity.x>165.0 and restored.player.logical_speed()>220.0 and restored.player.sprite.animation==&"run","Outdoor sprint preserves logical survival intensity")
+	check(absf(restored.player.velocity.x-225.0)<1.0 and restored.player.sprite.animation==&"run","Outdoor sprint matches indoor movement")
 	Input.action_release("sprint")
 	Input.action_release("move_right")
 	var street_save: Dictionary=SDSaveManager.read()
+	street_save.erase("street_layout")
 	street_save["area"]=&"street"
 	street_save["position"]=Vector2(530.0,427.0)
+	street_save["street_walker"]={"x":2780.0,"last_known":2850.0,"state":SDWalker.State.DEAD,"facing":1,"health":0}
 	restored._restore_game(street_save)
-	check(restored.current_area_id==&"street" and restored.player.sprite.scale==Vector2(0.75,0.75) and restored.player.position.is_equal_approx(Vector2(530.0,427.0)),"Legacy save restores street scale from area rather than saved transform")
-	check(is_equal_approx((restored.area.get_node("Interactions/Lan") as SDInteraction).interaction_scale,0.75),"Outdoor marker discovery uses scaled world distance")
+	check(restored.current_area_id==&"street" and restored.player.sprite.scale==Vector2.ONE and restored.player.position.is_equal_approx(Vector2(530.0*4.0/3.0,427.0)),"Legacy save migrates position to enlarged street and keeps native sprite")
+	check(restored.walker.health==0 and is_equal_approx(restored.walker.position.x,2780.0*4.0/3.0) and is_equal_approx(restored.walker.last_known,2850.0*4.0/3.0),"Legacy runner memory migrates without resurrecting corpse")
+	var migrated: Dictionary=SDSaveManager.migrate_street_layout(street_save)
+	check(SDSaveManager.migrate_street_layout(migrated)==migrated,"Street save migration is idempotent")
+	check(is_equal_approx((restored.area.get_node("Interactions/Lan") as SDInteraction).interaction_scale,1.0),"Outdoor marker discovery uses full native distance")
 	restored.queue_free()
 	await get_tree().process_frame
 	session.ambience.stop()

@@ -16,20 +16,20 @@
 [ext_resource type="Script" path="res://scripts/world/survivor.gd" id="survivor"]
 
 [sub_resource type="RectangleShape2D" id="Ground"]
-size = Vector2(3520, 36)
+size = Vector2(4693.333333, 48)
 
 [sub_resource type="RectangleShape2D" id="Wall"]
-size = Vector2(30, 540)
+size = Vector2(40, 720)
 
 [sub_resource type="OccluderPolygon2D" id="PoleOccluder"]
-polygon = PackedVector2Array(-4, -326, 4, -326, 4, 0, -4, 0)
+polygon = PackedVector2Array(-5.333333, -434.666667, 5.333333, -434.666667, 5.333333, 0, -5.333333, 0)
 
 [node name="Street" type="Node2D"]
 script = ExtResource("1")
 area_id = &"street"
-world_width = 3520
+world_width = 4693
 interior = false
-actor_scale = 0.75
+camera_top = -64
 location_key = &"AREA_STREET"
 
 [node name="Sky" type="Parallax2D" parent="."]
@@ -37,6 +37,8 @@ scroll_scale = Vector2(0.08, 0)
 z_index = -30
 
 [node name="Art" type="Sprite2D" parent="Sky"]
+position = Vector2(0, -142.333333)
+scale = Vector2(1.333333, 1.333333)
 texture = ExtResource("4")
 centered = false
 texture_filter = 1
@@ -46,6 +48,8 @@ scroll_scale = Vector2(0.2, 0)
 z_index = -20
 
 [node name="Art" type="Sprite2D" parent="Far"]
+position = Vector2(0, -142.333333)
+scale = Vector2(1.333333, 1.333333)
 texture = ExtResource("5")
 centered = false
 texture_filter = 1
@@ -55,23 +59,31 @@ scroll_scale = Vector2(0.54, 0)
 z_index = -10
 
 [node name="Art" type="Sprite2D" parent="Near"]
+position = Vector2(0, -142.333333)
+scale = Vector2(1.333333, 1.333333)
 texture = ExtResource("6")
 centered = false
 texture_filter = 1
 
 [node name="Architecture" type="Sprite2D" parent="."]
+position = Vector2(0, -142.333333)
+scale = Vector2(1.333333, 1.333333)
 texture = ExtResource("7")
 centered = false
 texture_filter = 1
 z_index = 0
 
 [node name="Foreground" type="Sprite2D" parent="."]
+position = Vector2(0, -142.333333)
+scale = Vector2(1.333333, 1.333333)
 texture = ExtResource("8")
 centered = false
 texture_filter = 1
 z_index = 15
 
 [node name="EvidenceArt" type="Sprite2D" parent="."]
+position = Vector2(0, -142.333333)
+scale = Vector2(1.333333, 1.333333)
 texture = ExtResource("evidence")
 centered = false
 texture_filter = 1
@@ -81,157 +93,157 @@ z_index = 1
 collision_layer = 1
 collision_mask = 2
 [node name="Collision" type="CollisionShape2D" parent="Ground"]
-position = Vector2(1760.0, 446)
+position = Vector2(2346.666667, 452)
 shape = SubResource("Ground")
 
 [node name="LeftBoundary" type="StaticBody2D" parent="."]
 collision_layer = 1
 collision_mask = 2
 [node name="Collision" type="CollisionShape2D" parent="LeftBoundary"]
-position = Vector2(0, 270)
+position = Vector2(0, 217.666667)
 shape = SubResource("Wall")
 
 [node name="RightBoundary" type="StaticBody2D" parent="."]
 collision_layer = 1
 collision_mask = 2
 [node name="Collision" type="CollisionShape2D" parent="RightBoundary"]
-position = Vector2(3520, 270)
+position = Vector2(4693.333333, 217.666667)
 shape = SubResource("Wall")
 
 [node name="Spawns" type="Node2D" parent="."]
 [node name="start" type="Marker2D" parent="Spawns"]
-position = Vector2(530, 427)
+position = Vector2(706.666667, 427)
 [node name="return_door" type="Marker2D" parent="Spawns"]
-position = Vector2(570, 427)
+position = Vector2(760, 427)
 
 [node name="Interactions" type="Node2D" parent="."]
 [node name="Lodging" type="Marker2D" parent="Interactions"]
-position = Vector2(489, 427)
+position = Vector2(652, 427)
 script = ExtResource("2")
 prompt_key = &"DOOR_IN"
 target_area = &"reception"
 target_spawn = &"from_street"
-indicator_offset = Vector2(0, -153)
+indicator_offset = Vector2(0, -204)
 
 [node name="Notice" type="Marker2D" parent="Interactions"]
-position = Vector2(1180, 427)
+position = Vector2(1573.333333, 427)
 script = ExtResource("2")
 prompt_key = &"STREET_NOTE"
 narrative_key = &"STREET_NOTE_TEXT"
 record_evidence = true
-indicator_offset = Vector2(0, -90)
+indicator_offset = Vector2(0, -120)
 
 [node name="EarlyPaper" type="Marker2D" parent="Interactions"]
-position = Vector2(101, 427)
+position = Vector2(134.666667, 427)
 script = ExtResource("2")
 prompt_key = &"NEWS_EARLY"
 narrative_key = &"NEWS_EARLY_TEXT"
 record_evidence = true
-indicator_offset = Vector2(0, -33)
+indicator_offset = Vector2(0, -44)
 
 [node name="LatePaper" type="Marker2D" parent="Interactions"]
-position = Vector2(742, 427)
+position = Vector2(989.333333, 427)
 script = ExtResource("2")
 prompt_key = &"NEWS_LATE"
 narrative_key = &"NEWS_LATE_TEXT"
 record_evidence = true
-indicator_offset = Vector2(0, -33)
+indicator_offset = Vector2(0, -44)
 
 [node name="PharmacyNotice" type="Marker2D" parent="Interactions"]
-position = Vector2(2052, 427)
+position = Vector2(2736, 427)
 script = ExtResource("2")
 prompt_key = &"PHARMACY_NOTE"
 narrative_key = &"PHARMACY_NOTE_TEXT"
 record_evidence = true
-indicator_offset = Vector2(0, -88)
+indicator_offset = Vector2(0, -117.333333)
 
 [node name="LocalLight0" type="PointLight2D" parent="."]
-position = Vector2(480, 218)
+position = Vector2(640, 148.333333)
 color = Color(1, 0.66, 0.34, 1)
 energy = 0.85
-texture_scale = 1.8
+texture_scale = 2.4
 texture = ExtResource("3")
 
 [node name="LocalLight1" type="PointLight2D" parent="."]
-position = Vector2(1100, 217)
+position = Vector2(1466.666667, 147)
 color = Color(0.75, 0.95, 0.88, 1)
 energy = 0.85
-texture_scale = 1.65
-texture = ExtResource("3")
-
-[node name="LocalLight2" type="PointLight2D" parent="."]
-position = Vector2(2750, 162)
-color = Color(1, 0.4, 0.29, 1)
-energy = 0.85
-texture_scale = 1.7
-texture = ExtResource("3")
-
-[node name="PoleShadow0" type="LightOccluder2D" parent="."]
-position = Vector2(306, 428)
-occluder = SubResource("PoleOccluder")
-
-[node name="PoleShadow1" type="LightOccluder2D" parent="."]
-position = Vector2(873, 428)
-occluder = SubResource("PoleOccluder")
-
-[node name="PoleShadow2" type="LightOccluder2D" parent="."]
-position = Vector2(1548, 428)
-occluder = SubResource("PoleOccluder")
-
-[node name="PoleShadow3" type="LightOccluder2D" parent="."]
-position = Vector2(2207, 428)
-occluder = SubResource("PoleOccluder")
-
-[node name="PoleShadow4" type="LightOccluder2D" parent="."]
-position = Vector2(2992, 428)
-occluder = SubResource("PoleOccluder")
-
-[node name="SignLightGrocery" type="PointLight2D" parent="."]
-position = Vector2(155, 207)
-color = Color(1, 0.60, 0.24, 1)
-energy = 0.77
-texture_scale = 2.0
-texture = ExtResource("3")
-
-[node name="SignLightLodging" type="PointLight2D" parent="."]
-position = Vector2(456, 207)
-color = Color(0.37, 0.59, 1, 1)
-energy = 0.46
-texture_scale = 1.7
-texture = ExtResource("3")
-
-[node name="SignLightCafe" type="PointLight2D" parent="."]
-position = Vector2(738, 207)
-color = Color(1, 0.58, 0.26, 1)
-energy = 0.62
-texture_scale = 1.7
-texture = ExtResource("3")
-
-[node name="SignLightMotel" type="PointLight2D" parent="."]
-position = Vector2(1365, 223)
-color = Color(1, 0.32, 0.53, 1)
-energy = 0.91
 texture_scale = 2.2
 texture = ExtResource("3")
 
+[node name="LocalLight2" type="PointLight2D" parent="."]
+position = Vector2(3666.666667, 73.666667)
+color = Color(1, 0.4, 0.29, 1)
+energy = 0.85
+texture_scale = 2.266667
+texture = ExtResource("3")
+
+[node name="PoleShadow0" type="LightOccluder2D" parent="."]
+position = Vector2(408, 428.333333)
+occluder = SubResource("PoleOccluder")
+
+[node name="PoleShadow1" type="LightOccluder2D" parent="."]
+position = Vector2(1164, 428.333333)
+occluder = SubResource("PoleOccluder")
+
+[node name="PoleShadow2" type="LightOccluder2D" parent="."]
+position = Vector2(2064, 428.333333)
+occluder = SubResource("PoleOccluder")
+
+[node name="PoleShadow3" type="LightOccluder2D" parent="."]
+position = Vector2(2942.666667, 428.333333)
+occluder = SubResource("PoleOccluder")
+
+[node name="PoleShadow4" type="LightOccluder2D" parent="."]
+position = Vector2(3989.333333, 428.333333)
+occluder = SubResource("PoleOccluder")
+
+[node name="SignLightGrocery" type="PointLight2D" parent="."]
+position = Vector2(206.666667, 133.666667)
+color = Color(1, 0.60, 0.24, 1)
+energy = 0.77
+texture_scale = 2.666667
+texture = ExtResource("3")
+
+[node name="SignLightLodging" type="PointLight2D" parent="."]
+position = Vector2(608, 133.666667)
+color = Color(0.37, 0.59, 1, 1)
+energy = 0.46
+texture_scale = 2.266667
+texture = ExtResource("3")
+
+[node name="SignLightCafe" type="PointLight2D" parent="."]
+position = Vector2(984, 133.666667)
+color = Color(1, 0.58, 0.26, 1)
+energy = 0.62
+texture_scale = 2.266667
+texture = ExtResource("3")
+
+[node name="SignLightMotel" type="PointLight2D" parent="."]
+position = Vector2(1820, 155)
+color = Color(1, 0.32, 0.53, 1)
+energy = 0.91
+texture_scale = 2.933333
+texture = ExtResource("3")
+
 [node name="SignLightPharmacy" type="PointLight2D" parent="."]
-position = Vector2(2050, 224)
+position = Vector2(2733.333333, 156.333333)
 color = Color(0.35, 0.95, 0.69, 1)
 energy = 0.72
-texture_scale = 1.9
+texture_scale = 2.533333
 texture = ExtResource("3")
 
 [node name="Walker" type="Node2D" parent="."]
-position = Vector2(2780, 427)
+position = Vector2(3706.666667, 427)
 z_index = 4
 script = ExtResource("runner")
 runner = true
-patrol_min = 2500.0
-patrol_max = 3340.0
+patrol_min = 3333.333333
+patrol_max = 4453.333333
 
 
 [node name="Lan" type="Marker2D" parent="Interactions"]
-position = Vector2(950, 427)
+position = Vector2(1266.666667, 427)
 script = ExtResource("survivor")
 identity = &"lan"
 voice_profile = &"female_young"
@@ -241,7 +253,7 @@ narrative_key = &"LAN_LINE"
 indicator_offset = Vector2(0, -162)
 
 [node name="Bay" type="Marker2D" parent="Interactions"]
-position = Vector2(1680, 427)
+position = Vector2(2240, 427)
 script = ExtResource("survivor")
 identity = &"bay"
 voice_profile = &"male_older"

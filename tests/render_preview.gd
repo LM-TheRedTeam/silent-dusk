@@ -4,7 +4,7 @@ func _ready() -> void:
 	call_deferred("_capture")
 
 func _capture() -> void:
-	App.tutorial_path = "user://preview19_tutorials.cfg"
+	App.tutorial_path = "user://preview110_tutorials.cfg"
 	App.tutorial_seen.clear()
 	var menu: Control = (load("res://scenes/main/main_menu.tscn") as PackedScene).instantiate()
 	add_child(menu)
@@ -117,36 +117,36 @@ func _capture() -> void:
 	await get_tree().create_timer(0.5).timeout
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(folder.path_join("street.png"))
-	scene.player.position.x = 870
+	scene.player.position.x = 870.0 * SDSaveManager.STREET_EXPANSION
 	scene.player.camera.reset_smoothing()
 	await get_tree().create_timer(0.3).timeout
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(folder.path_join("survivor_lan.png"))
-	scene.player.position.x = 915
+	scene.player.position.x = 915.0 * SDSaveManager.STREET_EXPANSION
 	await get_tree().physics_frame
 	scene.interact_nearby()
 	await RenderingServer.frame_post_draw
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(folder.path_join("survivor_dialogue.png"))
 	scene.interact_nearby()
-	scene.player.position.x = 1610
+	scene.player.position.x = 1610.0 * SDSaveManager.STREET_EXPANSION
 	scene.player.camera.reset_smoothing()
 	await get_tree().create_timer(0.3).timeout
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(folder.path_join("survivor_bay.png"))
-	scene.player.position.x = 2640
-	scene.walker.position.x = 2850
+	scene.player.position.x = 2640.0 * SDSaveManager.STREET_EXPANSION
+	scene.walker.position.x = 2850.0 * SDSaveManager.STREET_EXPANSION
 	scene.walker.facing = -1
 	scene.player.camera.reset_smoothing()
 	await RenderingServer.frame_post_draw
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(folder.path_join("runner_hd.png"))
-	scene.player.position = Vector2(1375, 427)
+	scene.player.position = Vector2(1375.0 * SDSaveManager.STREET_EXPANSION, 427)
 	scene.player.camera.reset_smoothing()
 	await get_tree().create_timer(0.35).timeout
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(folder.path_join("street_motel.png"))
-	scene.player.position = Vector2(2120, 427)
+	scene.player.position = Vector2(2120.0 * SDSaveManager.STREET_EXPANSION, 427)
 	scene.player.camera.reset_smoothing()
 	await get_tree().create_timer(0.35).timeout
 	await RenderingServer.frame_post_draw

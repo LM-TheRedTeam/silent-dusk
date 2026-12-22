@@ -1,9 +1,11 @@
 # SILENT DUSK
 **Hoàng Hôn Tĩnh Lặng** — *Survival has a price. Humanity has another.*
 
-Original Vietnamese post-apocalyptic side-scrolling survival horror. Commercial indie project targeting Windows and Steam, presently **0.1.9 Street Scale & Movement Prototype**, not a finished game. Lead project: LM — The Red Team.
+Original Vietnamese post-apocalyptic side-scrolling survival horror. Commercial indie project targeting Windows and Steam, presently **0.1.10 Unified World Scale Prototype**, not a finished game. Lead project: LM — The Red Team.
 
-![0.1.9 CPU layout proof — An Bình](docs/previews/scale_019_street_after.jpg)
+![0.1.10 CPU layout proof — An Bình](docs/previews/native_0110_street.jpg)
+
+**0.1.10:** [Tỷ lệ phố An Bình](docs/previews/native_0110_street.jpg) · [Tỷ lệ Runner tại kho vật tư](docs/previews/native_0110_runner.jpg). Đây là ảnh kiểm tra bố cục CPU từ scene/asset thật, không phải screenshot gameplay.
 
 **0.1.9 — ảnh kiểm tra tỷ lệ từ asset thực tế, không phải screenshot gameplay:** [Đoạn nhà trọ trước](docs/previews/scale_019_street_before.jpg) / [sau](docs/previews/scale_019_street_after.jpg) · [Kho vật tư trước](docs/previews/scale_019_runner_before.jpg) / [sau](docs/previews/scale_019_runner_after.jpg).
 
@@ -80,3 +82,10 @@ Minh, Walker, Runner, Lan và chú Bảy có atlas riêng. Hai người sống s
 - Chạy lại toàn bộ QA, hướng dẫn render khi có màn hình: `godot --path . res://tests/render_preview.tscn`. Tái tạo asset hiệu chỉnh: `godot --headless --path . --script tools/calibrate_street.gd`.
 
 QA 0.1.9: **138/138** headless checks, PCK export successful; no new graphical screenshot or Windows EXE.
+
+## 0.1.10 — Unified world scale
+- Minh có chiều cao native 160px ở mọi nơi; NPC và infected giữ chiều cao atlas riêng. Camera zoom 1:1 trong mọi khu vực, ngoài phố đổi vị trí dọc để thấy mặt tiền lớn hơn, không thu nhỏ nhân vật.
+- Dải kiến trúc phố 0.1.9 được phóng đồng đều 4/3 quanh chân y427; bản đồ rộng ~4693px, các cửa, vật phẩm, NPC, patrol và ánh sáng cùng chuyển vị trí. Tự migrate tọa độ save cũ đúng một lần, bao gồm ký ức Runner. Không đổi nội dung cốt truyện.
+- Công cụ ảnh kiểm tra: `godot --headless --path . --script tools/proof_world_scale.gd` (SD_PREVIEW_DIR tùy chọn). Hình ảnh chưa có ánh sáng động, thời tiết hay HUD; cần Godot graphical render để duyệt.
+
+QA 0.1.10: **143/143** headless checks passed; PCK export successful. Live render blocked by unavailable X11/Wayland.

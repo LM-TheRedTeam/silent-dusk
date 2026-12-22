@@ -1,4 +1,10 @@
 # Changelog
+## 0.1.10 — 2026-12-22 — Unified world scale
+- Native 160px Minh everywhere, NPC and infected maintain their individual sizes; removed per-area scale override.
+- Enlarge street uniformly 4/3 and all related anchors/collision/lighting; camera 1:1 with adjusted framing.
+- Migrate legacy street positions and Runner memory once; preserve indoor saves and original assets.
+- CPU layout proofs only, no new runtime screenshot.
+
 ## 0.1.9 — 2026-12-22 — Street scale & movement
 - Corrected exterior actors to 75% world scale, with full indoor scale restored on return; retained art identity and foot pivot.
 - Calibrated facade/door heights across the entire existing street strip, including evidence anchors; no map or save coordinates changed.

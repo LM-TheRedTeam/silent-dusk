@@ -40,3 +40,6 @@ ActorFrames centralizes atlas slicing and clip definitions, not art identity. Ea
 
 ## 0.1.9 — authored area unit
 SDLocation.actor_scale configures the player, infected and survivor art on each instantiation. Explicit sprite offset / scale, collider dimensions, shadow, torch, weapon, horizontal movement/acceleration, interaction radius and AI distances preserve the physical relationship; normalized logical speed feeds needs/foley/stamina thresholds. Camera remains unscaled. Save schema unchanged, since scale derives from area ID on load. tools/calibrate_street.gd remaps the existing street and evidence artwork offline, retaining fixed width and sidewalk coordinates; no runtime shader or dependency.
+
+## 0.1.10 — common world unit
+SDLocation.ACTOR_SCALE = 1.0 replaces exported scale. Camera zoom is reset to Vector2.ONE per area, top from SDLocation.camera_top. Street width 4693 world px; every street landmark x uses old x*4/3, y remains 427 at foot level, other art/light positions expand about that ground. Static floor/boundary shapes and patrol intervals were resized, actor roots unscaled. Save layout marker 2 migrates old player street x and street infected x/last_known once, even when player saves indoors; indoor positions untouched. Read and restore are idempotent; write records layout 2; historical saves are not rewritten on read.

@@ -11,4 +11,4 @@ Phase gates — không triển khai tất cả một lượt.
 | 6 Alpha | toàn gameplay/cốt truyện, data | chơi xuyên suốt từ đầu tới kết thúc |
 | 7 Beta | bug/balance/optimization, localization/accessibility, Steamworks | release candidate & giấy phép |
 | 8 Release | commercial build, store/trailer, achievements/cloud, license, support | Steam release thật, không giả tích hợp |
-Mốc hiện tại: 0.1.9 (hiệu chỉnh tỷ lệ ngoại cảnh, toàn bộ dải mặt tiền, bước chân, collider, AI và tương tác; giữ tiến độ và năm atlas của 0.1.8). Phase 1 art approval vẫn mở; chưa coi Phase 2 hay Prologue hoàn tất.
+Mốc hiện tại: 0.1.10 (thống nhất 1:1 mọi nhân vật và camera, mở rộng kiến trúc phố, migrate save; giữ năm atlas và các cơ chế cũ). Phase 1 art approval vẫn mở; chưa coi Phase 2 hay Prologue hoàn tất.

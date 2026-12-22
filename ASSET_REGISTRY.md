@@ -84,3 +84,6 @@ Source generated for Silent Dusk in this session, based on approved original con
 - `assets/environment/street_calibrated.webp` (3520×540, lossless WebP), derived from existing original/AI-assisted `street_hd.webp` via Godot tool `tools/calibrate_street.gd`; no new external assets, earlier source licensing/review status unchanged.
 - `assets/environment/evidence_street_calibrated.webp` (3520×540, lossless WebP), derived from own evidence art, same calibration.
 - CPU proof JPEGs `docs/previews/scale_019_*.jpg` use existing art and atlas at actual layout positions, without runtime effects. Do not present as gameplay screenshots. Old screenshots retained for comparison.
+
+## 0.1.10
+Không thêm texture mới: scene sử dụng lại street_calibrated.webp và evidence_street_calibrated.webp ở transform 4/3. Ảnh CPU `docs/previews/native_0110_*.jpg` được sinh từ scene/atlas thật bằng `tools/proof_world_scale.gd`, không phải live gameplay.

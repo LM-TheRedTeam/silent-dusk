@@ -70,10 +70,10 @@ func change_area_now(id: StringName, spawn: StringName) -> bool:
 	area = packed.instantiate() as SDLocation
 	area_host.add_child(area)
 	current_area_id = id
-	player.configure_actor_scale(area.actor_scale)
+	player.configure_actor_scale(SDLocation.ACTOR_SCALE)
 	walker = area.get_node_or_null("Walker") as SDWalker
 	if walker != null:
-		walker.configure_actor_scale(area.actor_scale)
+		walker.configure_actor_scale(SDLocation.ACTOR_SCALE)
 		var memory: Dictionary = street_walker_memory if id == &"street" else walker_memory
 		if not memory.is_empty():
 			walker.position.x = float(memory["x"])
@@ -89,16 +89,16 @@ func change_area_now(id: StringName, spawn: StringName) -> bool:
 	for node: Node in area.get_node("Interactions").get_children():
 		var point: SDInteraction = node as SDInteraction
 		if point != null:
-			point.interaction_scale = area.actor_scale
+			point.interaction_scale = SDLocation.ACTOR_SCALE
 		if point is SDSurvivor:
-			(point as SDSurvivor).configure_actor_scale(area.actor_scale)
+			(point as SDSurvivor).configure_actor_scale(SDLocation.ACTOR_SCALE)
 		if point != null and not point.pickup_id.is_empty() and inventory.collected.has(point.pickup_id):
 			point.hide()
 	hud.status.text = ""
 	hud.goal.text = tr("GOAL_TRUCK") if id == &"street" else tr("GOAL_SEARCH")
 	player.global_position = area.spawn_point(spawn)
 	player.velocity = Vector2.ZERO
-	player.configure_camera(area.world_width)
+	player.configure_camera(area.world_width, area.camera_top)
 	lighting.interior = area.interior
 	_apply_atmosphere()
 	hud.location.text = tr(area.location_key)
@@ -379,7 +379,7 @@ func _physics_process(delta: float) -> void:
 	var step: bool = foley.step(delta, player.logical_speed(), area.interior, crouched)
 	if not is_instance_valid(walker):
 		return
-	if not warned and walker.state != SDWalker.State.DEAD and absf(player.global_position.x-walker.global_position.x) < 390.0 * area.actor_scale:
+	if not warned and walker.state != SDWalker.State.DEAD and absf(player.global_position.x-walker.global_position.x) < 390.0 * SDLocation.ACTOR_SCALE:
 		warned = true
 		hud.queue_tutorial(&"STEALTH")
 		hud.queue_tutorial(&"COMBAT")
@@ -457,7 +457,7 @@ func _rest() -> void:
 	hud.show_bag(inventory,needs)
 
 func _save_game() -> bool:
-	if not paused or dead or waking or transitioning or combat.action != SDCombat.Action.NONE or (is_instance_valid(walker) and walker.state != SDWalker.State.DEAD and absf(walker.position.x-player.position.x)<260.0 * area.actor_scale):
+	if not paused or dead or waking or transitioning or combat.action != SDCombat.Action.NONE or (is_instance_valid(walker) and walker.state != SDWalker.State.DEAD and absf(walker.position.x-player.position.x)<260.0 * SDLocation.ACTOR_SCALE):
 		hud.flash_status(tr("SAVE_UNSAFE"))
 		return false
 	_remember_walker()
@@ -467,6 +467,9 @@ func _save_game() -> bool:
 	return ok
 
 func _restore_game(data: Dictionary) -> void:
+	data = SDSaveManager.migrate_street_layout(data)
+	# Do not overwrite loaded enemy memory with the session being replaced.
+	walker = null
 	inventory.items = data["inventory"].duplicate(true)
 	inventory.collected = data["collected"].duplicate(true)
 	inventory.pipe_durability = clampi(int(data.get("pipe_durability",0)),0,100)

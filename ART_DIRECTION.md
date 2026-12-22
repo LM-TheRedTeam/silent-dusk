@@ -39,3 +39,6 @@ Room 04 and reception have independent HD textures with matching aged plaster, f
 
 ## 0.1.9 — exterior composition
 Outdoor actors are 0.75 of native atlas size (Minh 120px; Runner ~118px; Lan ~109px; Bảy ~110px) and stand at the same y427 baseline. Interiors still use 160px Minh. All existing street architecture is recalibrated: roof band y≤80 and pavement y≥427 unchanged, ground-floor openings normalized through the first and old facade strips using a continuous x blend. Target actor/door proportion approximately 0.75–0.85; avoid huge characters relative to storefronts. This is a spatial correction, not a full HD repaint. CPU layout proofs in docs/previews/scale_019_* show before/after without real-time lighting, HUD or weather.
+
+## 0.1.10 — canonical scale (supersedes 0.1.9)
+The 160px native Minh sprite and other identity heights (Walker 151px, Runner 157px, Lan 145px, Bảy 146px) are identical indoors/outdoors. Never scale an actor based on area. Enlarge street architecture/props 4/3 uniformly on both axes around ground y427; use 1:1 camera, movable framing only (-64 px top outdoors, 0 indoors). The camera trades some sky/road/roof coverage for the same apparent actor height. No new art identity or repaint. CPU proof from scene coordinates shows geometry, not gameplay screenshots.

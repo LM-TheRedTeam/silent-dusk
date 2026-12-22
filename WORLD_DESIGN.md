@@ -24,3 +24,6 @@ Hai tương tác tùy chọn ngoài phố: Lan và chú Bảy, mỗi người c�
 
 ## 0.1.9
 Phố An Bình dùng actor_scale 0.75. Chân mặt đường, vị trí cửa, dấu vết, NPC, patrol và các tọa độ x không thay đổi. Mặt tiền và giấy tờ được hiệu chỉnh theo chiều cao, không mở thêm địa điểm. Đoạn phố cũ vẫn cần repaint HD.
+
+## 0.1.10
+Quy chuẩn 1:1 thay thế quy tắc 0.1.9. Phố rộng ~4693px; các landmark x cũ nhân 4/3, mặt đất y427 không thay đổi. Cửa, NPC, giấy tờ, ánh sáng và patrol theo kiến trúc. Save cũ migrate tọa độ phố. Không đổi lộ trình hoặc thêm khu vực.
