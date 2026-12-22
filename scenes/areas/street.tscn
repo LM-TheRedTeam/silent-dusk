@@ -3,10 +3,10 @@
 [ext_resource type="Script" path="res://scripts/world/area.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world/interaction.gd" id="2"]
 [ext_resource type="Texture2D" path="res://assets/lighting/glow.png" id="3"]
-[ext_resource type="Texture2D" path="res://assets/environment/sky_visual_v20.webp" id="4"]
+[ext_resource type="Texture2D" path="res://assets/environment/sky_visual_v21.webp" id="4"]
 [ext_resource type="Texture2D" path="res://assets/environment/far.png" id="5"]
 [ext_resource type="Texture2D" path="res://assets/environment/near_visual_v20.webp" id="6"]
-[ext_resource type="Texture2D" path="res://assets/environment/street_visual_v20.webp" id="7"]
+[ext_resource type="Texture2D" path="res://assets/environment/street_visual_v21.webp" id="7"]
 [ext_resource type="Texture2D" path="res://assets/environment/foreground.png" id="8"]
 
 [ext_resource type="Texture2D" path="res://assets/environment/evidence_street_calibrated.webp" id="evidence"]

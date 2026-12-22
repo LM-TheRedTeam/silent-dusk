@@ -31,3 +31,12 @@ func _ready() -> void:
 func update_indicator(player_x: float, selected: bool, enabled: bool) -> void:
 	if indicator != null:
 		indicator.present(enabled and visible and absf(global_position.x-player_x) <= 175.0 * interaction_scale, selected and enabled and visible)
+
+
+func action_pose() -> StringName:
+	if is_door():
+		return &"door"
+	if not pickup_id.is_empty():
+		var art: Node2D = get_node_or_null("PickupArt") as Node2D
+		return &"pickup_low" if art == null or art.position.y > -65.0 else &"pickup_high"
+	return &"interact"

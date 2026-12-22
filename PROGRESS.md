@@ -1,4 +1,4 @@
-# PROGRESS — 0.2.0 / 22-12-2026
+# PROGRESS — 0.2.1 / 22-12-2026
 Current gate: **Phase 0 migration + first Phase 1 Visual Prototype delivered for review. Phase 1 not accepted yet.**
 | System | State | Evidence / limitation |
 |---|---|---|
@@ -115,3 +115,14 @@ Current gate: **Phase 0 migration + first Phase 1 Visual Prototype delivered for
 - CPU proof captures of five locations from actual runtime scene and assets. Not gameplay renders; lighting, weather, animation and target PC performance require graphical QA. Commercial art and license/AI disclosure review pending.
 
 - Final QA: 150/150 headless checks passed. PCK export successful (14.4 MiB); no Windows EXE. Graphical render attempted, unable to open display.
+
+## 0.2.1 — Motion & Noir
+- Implemented: early-collapse street correction, unique Minh Tâm shopfront, no permanent evacuation direction. Bilingual closure notice and Bảy dialogue now communicate uncertainty, no guaranteed route or spoilers; old art kept archival.
+- Implemented: original motion atlas (16 generated poses, selected 6 distinct walk / 4 run / 4 reach and low pickup poses); retain idle/combat/crouch art and native actor scale. Distance phase with grounded stride transitions, braking, contact footstep audio, distinct door/inspect/high/low pickup tracks. Not a fully hand-animated commercial cycle.
+- Implemented: pending world interaction, contact at 0.28 s and 0.48 s pose, repeat guards, cancellation on damage/area change/out-of-range, existing inventory/evidence/door transaction at contact. No physical hinged doors, hand IK or persistent prop physics.
+- Implemented (runtime scene wiring, graphical QA pending): noir color grade via screen-space shader below HUD, new ambient palette; fixed side view and existing parallax remain.
+- Tested: 159/159 smoke checks; include new motion atlas, pose tracks, distance progression, grade node placement, delayed pickup/inspection/door, repeat and cancellation; old save/scale/combat tests preserved.
+- Not Started: full animation sets for NPC/zombie, all interiors repaint, 2.5D lighting/material art polish, Windows hardware visual QA, commercial release.
+- Implemented: original cold storm-cloud sky texture (native 2172×720), old dusk preserved; current art remains fixed blue-hour across time preview.
+
+- Final QA after sky swap: 159/159 headless checks passed; PCK export successful (19.8 MiB). Live graphical preview attempted, X11/Wayland unavailable; Windows EXE not built. CPU grade proofs do not verify actual render.

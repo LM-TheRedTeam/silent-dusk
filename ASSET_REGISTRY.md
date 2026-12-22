@@ -96,3 +96,12 @@ Không thêm texture mới: scene sử dụng lại street_calibrated.webp và e
 | environment/near_visual_v20.webp | 2600×720 | Original distant Vietnamese rooftops and vegetation: exec-44c25c4b-b70d-4cdc-95e1-b393e07b629d.png. |
 | scripts/world/street_atmosphere.gd | procedural draw | Original world-space rain ripple render, no third-party images. |
 Source generations created in this session from project-owned references; original source sheets remain separate from runtime Git tree. No copied commercial game assets. Prototype, art quality and rights/Steam AI disclosure review pending. Proof JPGs visual_020_*.jpg are CPU geometry composites, not gameplay screenshots.
+
+## 0.2.1 — original assets
+| Runtime asset | Source/status |
+|---|---|
+| characters/minh_motion_v21.webp | 896×896 transparent atlas; original AI-assisted 16 poses (exec-3fdb5c5e-84db-4b42-ab5b-adc0fb9775d4.png); scale/anchor packed with tools/pack_motion_v21.py; prototype art review pending. Existing identity retained. |
+| environment/street_visual_v21.webp | 4693×720; same previous scene plate, right facade from original edited source exec-ce0aadaf-82b3-4439-938e-1a42093f7a2b.png; no copied commercial artwork. |
+| shaders/noir_grade.gdshader | original code, no external assets; visual compatibility QA pending. |
+All generated source plates retained separately in the working asset pool; runtime packaged assets versioned here. Rights/AI disclosure and final art review before commercial release. Old art retained for history only.
+- environment/sky_visual_v21.webp (2172×720): original edited blue-hour cloud plate exec-e1e5ba7e-728d-40c4-8829-09b393447712.png, tuned to the current noir direction. Separate sky parallax texture; not third-party art.

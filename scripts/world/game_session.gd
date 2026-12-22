@@ -28,6 +28,9 @@ var wake: SDWakeSequence
 var waking: bool = false
 var walker: SDWalker
 var active_survivor: SDSurvivor
+var pending_interaction: SDInteraction
+var interaction_elapsed: float = 0.0
+const INTERACTION_CONTACT: float = 0.28
 var warned: bool = false
 var walker_memory: Dictionary = {}
 var street_walker_memory: Dictionary = {}
@@ -62,6 +65,7 @@ func _ready() -> void:
 func change_area_now(id: StringName, spawn: StringName) -> bool:
 	if not AREAS.has(id):
 		return false
+	_cancel_interaction()
 	_remember_walker()
 	if is_instance_valid(area):
 		area_host.remove_child(area)
@@ -120,7 +124,7 @@ func _process(delta: float) -> void:
 	hud.period.text = tr("STORY_DATE") + "  /  " + tr(lighting.period_key())
 	var blocked: bool = paused or transitioning or waking or dead or hud.note_open or hud.journal.visible or hud.bag.visible
 	hud.tick_tutorial(delta,blocked)
-	if blocked or combat.action != SDCombat.Action.NONE:
+	if blocked or player.interacting > 0.0 or is_instance_valid(pending_interaction) or combat.action != SDCombat.Action.NONE:
 		area.update_indicators(player, null, false)
 		hud.prompt.text = ""
 		return
@@ -142,7 +146,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_finish_wake()
 			get_viewport().set_input_as_handled()
 		return
-	if event.is_action_pressed("inventory") and not transitioning and not paused and combat.action == SDCombat.Action.NONE:
+	if event.is_action_pressed("inventory") and not is_instance_valid(pending_interaction) and not transitioning and not paused and combat.action == SDCombat.Action.NONE:
 		_toggle_bag()
 		get_viewport().set_input_as_handled()
 		return
@@ -155,7 +159,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_toggle_bag()
 			get_viewport().set_input_as_handled()
 		return
-	if event.is_action_pressed("journal") and not transitioning and not paused and combat.action == SDCombat.Action.NONE:
+	if event.is_action_pressed("journal") and not is_instance_valid(pending_interaction) and not transitioning and not paused and combat.action == SDCombat.Action.NONE:
 		_toggle_journal()
 		get_viewport().set_input_as_handled()
 		return
@@ -217,6 +221,8 @@ func interact_nearby() -> void:
 	if hud.note_open:
 		_close_note()
 		return
+	if is_instance_valid(pending_interaction) or player.interacting > 0.0 or player.hurt_timer > 0.0:
+		return
 	var point: SDInteraction = area.nearest_interaction(player)
 	if point == null:
 		return
@@ -228,7 +234,30 @@ func interact_nearby() -> void:
 		hud.show_note(point.narrative_key,active_survivor.speaker_key)
 		voice.play_profile(active_survivor.voice_profile,1)
 		return
-	player.play_interaction()
+	pending_interaction = point
+	interaction_elapsed = 0.0
+	player.play_interaction(point.action_pose(), point.global_position.x)
+
+func _cancel_interaction() -> void:
+	pending_interaction = null
+	interaction_elapsed = 0.0
+	player.cancel_interaction()
+
+func _tick_interaction(delta: float) -> void:
+	if not is_instance_valid(pending_interaction):
+		return
+	if not pending_interaction.visible or player.hurt_timer > 0.0 or absf(player.global_position.x-pending_interaction.global_position.x)>76.0:
+		_cancel_interaction()
+		return
+	interaction_elapsed += delta
+	if interaction_elapsed < INTERACTION_CONTACT:
+		return
+	var point: SDInteraction = pending_interaction
+	pending_interaction = null
+	interaction_elapsed = 0.0
+	_commit_interaction(point)
+
+func _commit_interaction(point: SDInteraction) -> void:
 	if not point.pickup_id.is_empty():
 		if inventory.collect(point.pickup_id, point.item_id):
 			point.hide()
@@ -251,6 +280,7 @@ func interact_nearby() -> void:
 			voice.play_line(point.thought_key)
 
 func _close_note() -> void:
+	_cancel_interaction()
 	if is_instance_valid(active_survivor):
 		active_survivor.end_talk()
 	active_survivor = null
@@ -354,11 +384,15 @@ func _finish_wake() -> void:
 func _physics_process(delta: float) -> void:
 	if paused or transitioning or waking or dead or hud.note_open or hud.bag.visible or hud.journal.visible:
 		return
+	_tick_interaction(delta)
+	if transitioning or hud.note_open:
+		return
 	var damage: int = needs.tick(delta,player.logical_speed()>165.0)
 	if damage > 0:
 		health = maxi(0,health-damage)
 		hud.update_health(health)
 		if health == 0:
+			_cancel_interaction()
 			dead = true
 			player.input_enabled = false
 			player.set_physics_process(false)
@@ -383,7 +417,9 @@ func _physics_process(delta: float) -> void:
 		var shake: Tween = create_tween()
 		shake.tween_property(player.camera, "offset:y", 0.0, 0.12)
 	var crouched: bool = Input.is_action_pressed("crouch")
-	var step: bool = foley.step(delta, player.logical_speed(), area.interior, crouched)
+	var step: bool = player.take_footfall()
+	if step:
+		foley.contact_step(player.logical_speed(),area.interior,crouched)
 	if not is_instance_valid(walker):
 		return
 	if not warned and walker.state != SDWalker.State.DEAD and absf(player.global_position.x-walker.global_position.x) < 390.0 * SDLocation.ACTOR_SCALE:
@@ -426,6 +462,7 @@ func _on_hit() -> void:
 	if dead:
 		return
 	combat.cancel(player)
+	_cancel_interaction()
 	health = maxi(0, health - 25)
 	needs.bleeding = true
 	hud.queue_tutorial(&"HEAL")
@@ -464,7 +501,7 @@ func _rest() -> void:
 	hud.show_bag(inventory,needs)
 
 func _save_game() -> bool:
-	if not paused or dead or waking or transitioning or combat.action != SDCombat.Action.NONE or (is_instance_valid(walker) and walker.state != SDWalker.State.DEAD and absf(walker.position.x-player.position.x)<260.0 * SDLocation.ACTOR_SCALE):
+	if not paused or dead or waking or transitioning or is_instance_valid(pending_interaction) or combat.action != SDCombat.Action.NONE or (is_instance_valid(walker) and walker.state != SDWalker.State.DEAD and absf(walker.position.x-player.position.x)<260.0 * SDLocation.ACTOR_SCALE):
 		hud.flash_status(tr("SAVE_UNSAFE"))
 		return false
 	_remember_walker()

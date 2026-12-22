@@ -30,3 +30,6 @@ Quy chuẩn 1:1 thay thế quy tắc 0.1.9. Phố rộng ~4693px; các landmark 
 
 ## 0.2.0
 Repaint only the existing An Bình street at coordinates of layout 2; no new playable area. Hotel, rice shop, pharmacy, electrical shop, material warehouse and evacuation center have unique signs and everyday props; remain exteriors. Existing Lan/Bảy, Runner, evidence and lodging door stay at their positions. Old facade textures preserved.
+
+## 0.2.1 — An Bình street correction
+The last frontage is ordinary Tạp hóa Minh Tâm with a portable barrier and hurriedly abandoned bags. No permanent evacuation sign or navigational arrow. Existing street scene width, doors, NPC, notes, and coordinates remain; the barricade is painted environmental storytelling, not a new solid collider or enterable room. Actual evacuation site is later story content, discovered via evidence.

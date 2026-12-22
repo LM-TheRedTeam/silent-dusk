@@ -1,11 +1,13 @@
 # SILENT DUSK
 **Hoàng Hôn Tĩnh Lặng** — *Survival has a price. Humanity has another.*
 
-Original Vietnamese post-apocalyptic side-scrolling survival horror. Commercial indie project targeting Windows and Steam, presently **0.2.0 Visual Overhaul Prototype**, not a finished game. Lead project: LM — The Red Team.
+Original Vietnamese post-apocalyptic side-scrolling survival horror. Commercial indie project targeting Windows and Steam, presently **0.2.1 Motion & Noir Prototype**, not a finished game. Lead project: LM — The Red Team.
 
-![0.2.0 CPU layout proof — Kho vật tư](docs/previews/visual_020_runner.jpg)
+![0.2.1 CPU layout proof — Đường bị chặn cạnh tạp hóa Minh Tâm](docs/previews/visual_021_blocked_street.jpg)
 
-**0.2.0 — ảnh kiểm tra bố cục từ asset runtime:** [Nhà trọ](docs/previews/visual_020_street.jpg) · [Nhà nghỉ Lê Minh](docs/previews/visual_020_motel.jpg) · [Hiệu thuốc](docs/previews/visual_020_pharmacy.jpg) · [Kho vật tư](docs/previews/visual_020_runner.jpg) · [Khu sơ tán](docs/previews/visual_020_evacuation.jpg). Không phải screenshot gameplay; chưa có ánh sáng động, HUD và thời tiết.
+**0.2.1:** [Đường bị chặn](docs/previews/visual_021_blocked_street.jpg) · [Kho vật tư](docs/previews/visual_021_runner.jpg) · [Bảng sprite chuyển động mới](docs/previews/visual_021_motion.jpg). Ảnh bố cục CPU, không phải screenshot gameplay; có mô phỏng CPU của grade, chưa có ánh sáng động, HUD hay thời tiết.
+
+**0.2.0 — ảnh kiểm tra bố cục từ asset runtime:** [Nhà trọ](docs/previews/visual_020_street.jpg) · [Nhà nghỉ Lê Minh](docs/previews/visual_020_motel.jpg) · [Hiệu thuốc](docs/previews/visual_020_pharmacy.jpg) · [Kho vật tư](docs/previews/visual_020_runner.jpg) · [Ảnh cũ — biển sơ tán đã bỏ ở 0.2.1](docs/previews/visual_020_evacuation.jpg). Không phải screenshot gameplay; chưa có ánh sáng động, HUD và thời tiết.
 
 **0.1.10:** [Tỷ lệ phố An Bình](docs/previews/native_0110_street.jpg) · [Tỷ lệ Runner tại kho vật tư](docs/previews/native_0110_runner.jpg). Đây là ảnh kiểm tra bố cục CPU từ scene/asset thật, không phải screenshot gameplay.
 
@@ -99,3 +101,12 @@ QA 0.1.10: **143/143** headless checks passed; PCK export successful. Live rende
 - Tool ghép texture: `godot --headless --path . --script tools/pack_street_v20.gd -- MID.png END.png SKY.png NEAR.png` (bốn asset AI-assisted gốc được tạo cho dự án, xem ASSET_REGISTRY).
 
 QA 0.2.0: **150/150** headless checks passed; PCK export successful (14.4 MiB). Live graphical render unavailable; Windows EXE not built.
+
+## 0.2.1 — Motion & Noir
+- Bỏ biển cố định “KHU SƠ TÁN →”; tạp hóa Minh Tâm đóng cửa, rào chắn và hành lý bỏ lại. Thông báo 23/08 chỉ ghi đường tạm đóng; lời Bảy không biết điểm tập trung. Không thay đổi tin nhắn cuối của vợ và không tiết lộ Chương I. Người chơi phải tìm manh mối.
+- Texture pose riêng mới cho đi, chạy, với tay mở cửa/kiểm tra và cúi nhặt vật phẩm. Bước theo quãng đường thực, phanh trước đổi hướng, âm bước chân tại pha đặt chân. Giữ Minh 160 px, camera 1:1 và atlas riêng NPC/zombie.
+- Giao dịch pickup/đọc/mở cửa xảy ra tại mốc tiếp xúc 0.28s, không nhân đôi khi bấm liên tục; động tác bị hủy khi trúng đòn trước khi tiếp xúc. Mở cửa vẫn là fade giữa scene, chưa có cánh cửa độc lập/dynamic hinge.
+- Art direction lấy cảm hứng noir 2.5D: xanh xám lạnh, điểm sáng vàng ấm; shader grade sau world/weather và trước HUD, giữ pixel sắc nét. Đây là bước đầu thống nhất palette, không phải repaint mọi nội thất hoặc chuyển sang engine 3D.
+- Sky riêng được thay bằng mây xanh đá phiến, xanh xám lạnh và ánh hoàng hôn vàng nhạt thấp; giữ parallax độc lập.
+
+QA cuối 0.2.1: **159/159** headless checks passed (bao gồm sky mới); PCK export thành công (19.8 MiB). Windows EXE và shader/animation trực tiếp chưa được kiểm tra do không có display.

@@ -38,13 +38,17 @@ func _capture() -> void:
 	scene.player.camera.reset_smoothing()
 	await get_tree().physics_frame
 	scene.interact_nearby()
+	await get_tree().create_timer(0.50).timeout
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(folder.path_join("prologue_repair.png"))
 	scene.interact_nearby()
+	await get_tree().create_timer(0.50).timeout
 	scene.player.position = Vector2(948, 427)
 	await get_tree().physics_frame
 	scene.interact_nearby()
+	await get_tree().create_timer(0.50).timeout
 	scene.interact_nearby()
+	await get_tree().create_timer(0.50).timeout
 	scene._toggle_journal()
 	await RenderingServer.frame_post_draw
 	await RenderingServer.frame_post_draw
@@ -102,6 +106,7 @@ func _capture() -> void:
 	scene.player.position.x = 865
 	await get_tree().physics_frame
 	scene.interact_nearby()
+	await get_tree().create_timer(0.50).timeout
 	scene._toggle_bag()
 	await RenderingServer.frame_post_draw
 	await RenderingServer.frame_post_draw
@@ -125,10 +130,12 @@ func _capture() -> void:
 	scene.player.position.x = 915.0 * SDSaveManager.STREET_EXPANSION
 	await get_tree().physics_frame
 	scene.interact_nearby()
+	await get_tree().create_timer(0.50).timeout
 	await RenderingServer.frame_post_draw
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(folder.path_join("survivor_dialogue.png"))
 	scene.interact_nearby()
+	await get_tree().create_timer(0.50).timeout
 	scene.player.position.x = 1610.0 * SDSaveManager.STREET_EXPANSION
 	scene.player.camera.reset_smoothing()
 	await get_tree().create_timer(0.3).timeout

@@ -13,7 +13,7 @@ func _initialize() -> void:
 	proof(street,runner.position.x-210.0,runner.position.x,"runner_hd.webp",folder.path_join("native_runner.png"))
 	proof(street,1820.0,2240.0,"survivor_bay_hd.webp",folder.path_join("native_motel.png"))
 	proof(street,2736.0,2240.0,"survivor_bay_hd.webp",folder.path_join("native_pharmacy.png"))
-	proof(street,4260.0,runner.position.x,"runner_hd.webp",folder.path_join("native_evacuation.png"))
+	proof(street,4260.0,runner.position.x,"runner_hd.webp",folder.path_join("native_blocked_street.png"))
 	street.free()
 	print("Native-scale CPU art proofs: ",folder)
 	quit()
@@ -37,6 +37,8 @@ func proof(street: SDLocation, player_x: float, other_x: float, atlas: String, o
 	actor(frame,"minh_hd.webp",roundi(player_x)-left,427-top,false)
 	actor(frame,atlas,roundi(other_x)-left,427-top,true)
 	layer(frame,street.get_node("Foreground"),Vector2(left,top))
+	if OS.get_environment("SD_PROOF_GRADE") == "1":
+		grade_cpu(frame)
 	frame.save_png(out)
 
 func layer(frame: Image, sprite: Sprite2D, camera_origin: Vector2) -> void:
@@ -57,3 +59,21 @@ func actor(frame: Image, atlas: String, x: int, ground: int, flip: bool) -> void
 	var pose: Image = image_for("res://assets/characters/"+atlas).get_region(Rect2i(0,0,224,224))
 	if flip: pose.flip_x()
 	frame.blend_rect(pose,Rect2i(Vector2i.ZERO,pose.get_size()),Vector2i(x-112,ground-216))
+
+
+# CPU approximation of the shader, for art proof only. No live lights/weather.
+func grade_cpu(im: Image) -> void:
+	for y: int in range(im.get_height()):
+		for x: int in range(im.get_width()):
+			var c: Color = im.get_pixel(x,y)
+			var original: Vector3 = Vector3(c.r,c.g,c.b)
+			var lum: float = original.dot(Vector3(0.2126,0.7152,0.0722))
+			var graded: Vector3 = (Vector3.ONE*lum).lerp(original,0.78)
+			var shadows: float = 1.0-smoothstep(0.05,0.57,lum)
+			var hi: float = smoothstep(0.37,0.88,lum)
+			graded *= Vector3(0.82,1.02,1.09).lerp(Vector3(1.08,0.99,0.83),hi)
+			graded = graded.lerp(graded*0.89+Vector3(0.008,0.018,0.023),shadows*0.55)
+			var p: Vector2 = (Vector2(float(x)/im.get_width(),float(y)/im.get_height())-Vector2(0.5,0.5))*Vector2(1.15,0.85)
+			graded *= 1.0-smoothstep(0.26,0.68,p.length())*0.13
+			var result: Vector3 = original.lerp(graded.clamp(Vector3.ZERO,Vector3.ONE),0.72)
+			im.set_pixel(x,y,Color(result.x,result.y,result.z,c.a))

@@ -2,7 +2,7 @@ extends Node2D
 ## Decorative layer only: no input, gameplay state or menu navigation.
 
 const ART: Texture2D = preload("res://assets/ui/menu_sunset.webp")
-const ATLAS: Texture2D = SDActorFrames.MINH
+const ATLAS: Texture2D = SDActorFrames.MOTION
 const CYCLE: float = 11.0
 var elapsed: float = 3.6
 var walker: AnimatedSprite2D

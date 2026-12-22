@@ -11,10 +11,10 @@ Phase gates — không triển khai tất cả một lượt.
 | 6 Alpha | toàn gameplay/cốt truyện, data | chơi xuyên suốt từ đầu tới kết thúc |
 | 7 Beta | bug/balance/optimization, localization/accessibility, Steamworks | release candidate & giấy phép |
 | 8 Release | commercial build, store/trailer, achievements/cloud, license, support | Steam release thật, không giả tích hợp |
-Mốc hiện tại: 0.2.0 (Visual Overhaul phố An Bình, texture native, parallax mới và gợn mưa, giữ tỷ lệ 1:1). Phase 1 art approval vẫn mở; chưa coi Phase 2 hay Prologue hoàn tất.
+Mốc hiện tại: 0.2.1 (Motion & Noir, bối cảnh sơ tán thực tế, tiếp xúc vật phẩm theo animation, giữ tỷ lệ 1:1). Phase 1 art approval vẫn mở; chưa coi Phase 2 hay Prologue hoàn tất.
 
 ## Next iterations (prologue, visual approval first)
-- 0.2.1: animation continuity, grounded movement, interaction poses.
+- 0.2.1: initial animation continuity, grounded movement, interaction poses and noir grade implemented; graphical QA and full art pass still open.
 - 0.2.2: infected perception/group behavior and variety.
 - 0.2.3: character dialogue choices, NPC memory and consequences.
 - 0.2.4: survival/combat/environment audio and essential enterable interiors.

@@ -36,8 +36,8 @@
     "en": "Quit"
   },
   "PROTOTYPE": {
-    "vi": "BẢN THỬ NGHIỆM • 0.2.0",
-    "en": "PROTOTYPE • 0.2.0"
+    "vi": "BẢN THỬ NGHIỆM • 0.2.1",
+    "en": "PROTOTYPE • 0.2.1"
   },
   "SAVE_UNAVAILABLE": {
     "vi": "Lưu tiến độ sẽ được triển khai ở Phase 2.",
@@ -124,8 +124,8 @@
     "en": "Read notice"
   },
   "STREET_NOTE_TEXT": {
-    "vi": "THÔNG BÁO KHẨN · 23/08/2032\n\nTuyến đường về khu sơ tán bị gián đoạn. Tạm ngưng tiếp nhận người dân tại điểm tập trung cũ. Chờ thông báo tiếp theo.",
-    "en": "EMERGENCY NOTICE · 23 Aug 2032\n\nThe route to the evacuation centre is disrupted. Admissions at the former assembly point are suspended. Await further instructions."
+    "vi": "THÔNG BÁO · 23/08/2032\n\nTạm đóng đường do tình hình hỗn loạn. Người dân không tự ý vượt rào chắn. Thông tin tiếp theo sẽ được phát qua loa địa phương nếu có thể.",
+    "en": "NOTICE · 23 Aug 2032\n\nRoad temporarily closed due to unrest. Do not cross the barriers. Further information will be broadcast over local loudspeakers if possible."
   },
   "PAUSED": {
     "vi": "TẠM DỪNG",
@@ -620,7 +620,7 @@
     "en": "Did you just leave the lodging? Stay away from the shutters. I heard banging down the road this afternoon. I’m just waiting for my family to come get me."
   },
   "BAY_LINE": {
-    "vi": "Chú ở đây lâu rồi. Mấy bữa nay điện tắt, người ta cũng đi gần hết. Cậu có xe thì giữ cho kỹ. Đường phía trước chưa biết còn thông không.",
-    "en": "I’ve lived here a long time. The power went out days ago and almost everyone left. If you have a vehicle, look after it. No telling if the road ahead is still open."
+    "vi": "Chú ở đây lâu rồi. Mới hôm kia còn có người gọi bà con đi, mà chẳng ai nói rõ tập trung ở đâu. Mấy bữa nay mất điện, loa cũng im. Cậu có xe thì giữ cho kỹ. Đường phía trước chưa biết còn thông không.",
+    "en": "I’ve lived here a long time. Just the other day someone told people to leave, but nobody said where to gather. The power is out and the loudspeakers have gone quiet. If you have a vehicle, look after it. No telling if the road ahead is open."
   }
 }

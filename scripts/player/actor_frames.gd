@@ -9,7 +9,8 @@ const WALKER: Texture2D = preload("res://assets/characters/walker_hd.webp")
 const RUNNER: Texture2D = preload("res://assets/characters/runner_hd.webp")
 const LAN: Texture2D = preload("res://assets/characters/survivor_lan_hd.webp")
 const BAY: Texture2D = preload("res://assets/characters/survivor_bay_hd.webp")
-const WALK: Array[int] = [1,1,2,2,3,3,2,2]
+const MOTION: Texture2D = preload("res://assets/characters/minh_motion_v21.webp")
+const WALK: Array[int] = [0,1,2,3,4,5,2,3]
 
 static func add(frames: SpriteFrames, atlas: Texture2D, name: StringName, indices: Array[int], fps: float, loop: bool) -> void:
 	frames.add_animation(name)
@@ -26,10 +27,13 @@ static func minh_frames() -> SpriteFrames:
 	var f: SpriteFrames = SpriteFrames.new()
 	f.remove_animation(&"default")
 	add(f,MINH,&"idle",[0,0,0,0],3.0,true)
-	add(f,MINH,&"walk",WALK,8.8,true)
-	add(f,MINH,&"run",[4,4,5,5,6,6,5,5],13.0,true)
+	add(f,MOTION,&"walk",WALK,8.8,true)
+	add(f,MOTION,&"run",[8,8,9,9,10,10,11,11],13.0,true)
 	add(f,MINH,&"crouch",[7,8,8,7,8,8],7.0,true)
-	add(f,MINH,&"interact",[0,9,9,0],9.0,false)
+	add(f,MOTION,&"interact",[12,12,13,13,12],10.0,false)
+	add(f,MOTION,&"door",[12,12,13,13,12],10.0,false)
+	add(f,MOTION,&"pickup_low",[14,14,15,15,14],10.0,false)
+	add(f,MOTION,&"pickup_high",[12,12,13,13,12],10.0,false)
 	add(f,MINH,&"crouch_idle",[7,7,7,7],3.0,true)
 	add(f,MINH,&"hurt",[11,10,10,10,11,0],13.0,false)
 	# Contact begins at 0.22s; third frame is the extended arm.

@@ -14,3 +14,5 @@
 - Mỗi NPC và zombie được đặt vào thế giới phải có art identity riêng (khuôn mặt, tóc, trang phục, dáng người, pose); tái dùng module code được, không dùng chung sprite rồi chỉ đổi màu. Kiểm tra chiều cao người với cửa/nội thất, chân và collider; gửi concept duyệt trước khi thay nhận diện chính.
 
 - Quy chuẩn toàn game: 1 world pixel = 1 pixel atlas cho mọi nhân vật; Minh 160px trong nhà và ngoài trời. Không dùng hệ số khác theo khu vực, kể cả camera zoom dùng để giả sửa tỷ lệ. Điều chỉnh kiến trúc và khung nhìn nếu lệch. Pivot chân, collider, vận tốc, combat/AI và tương tác dùng một đơn vị. Bắt buộc kiểm thử ra/vào và load save. Phân biệt ảnh CPU layout proof với screenshot gameplay thực.
+
+- Từ V0.2.1: tham chiếu art noir/chiều sâu 2.5D của Silver Pines ở mức bảng màu, nhịp animation và tương phản ánh sáng, không sao chép asset/nội dung; giữ HD pixel góc ngang cố định và bản sắc Việt Nam. Bối cảnh prologue 24/08/2032 chỉ vài ngày sau hỗn loạn tại địa phương, tránh hạ tầng hậu tận thế lâu năm và biển chỉ đường sơ tán quá tiện lợi; manh mối có nguồn gốc đời thường, không spoil.

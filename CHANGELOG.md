@@ -1,4 +1,10 @@
 # Changelog
+## 0.2.1 — 2026-12-22 — Motion & Noir
+- Correct premature evacuation signage: ordinary Minh Tâm grocery, improvised blockade and uncertain local reports.
+- Original 16-pose motion atlas, distance-based gait, braking and contact footsteps, timed prop interaction with cancellation and repeated-input guard.
+- Noir screen grade below HUD and colder ambient palette. Fixed native actor scale, scene coordinates, narrative and save format retained.
+- 159/159 headless tests; graphics / commercial art validation pending.
+
 ## 0.2.0 — 2026-12-22 — Visual Overhaul
 - Repaint remaining six street facades with original HD pixel art and individually authored Vietnamese signs/props, keeping first four. Full native-sized architecture texture.
 - New cinematic sky and detailed distant neighborhood layer, rain ripples anchored to the wet road.

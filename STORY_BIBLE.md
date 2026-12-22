@@ -27,3 +27,6 @@ Việt ngữ đời thường, tránh anh hùng sáo rỗng; EN truyền văn h�
 
 ## 0.1.4 first sequence
 Wake on bed in room 02, sit up, stand. Explore medication, phone, repair/delivery slip; take water. Exit to corridor; choose to enter room 04, pick up medical supplies and batteries. Encounter one infected adult, avoid through crouched passage or retreat; then reach reception where the actual receipt and covered cold meal imply cô Hạnh left in a hurry. Optional crackers. Follow goal to street and find the truck later. Do not reveal H-32 cause, cô Hạnh's fate, or the wife's fate. No human survivor conversation or truck recovery yet.
+
+## 0.2.1 — chronology correction
+24/08: only a few days since the 22–23/08 local collapse. The rightmost facade is an ordinary closed Tạp hóa Minh Tâm. A displaced portable barrier and bags suggest a rushed shutdown, not an established evacuation site. A dated notice only announces road closure and possible information via local loudspeakers; Bảy heard people told to leave but does not know where to gather. Minh has no convenient arrow or guaranteed route; the last message remains unchanged and the actual assembly/transfer site is discovered later through evidence. Do not reveal the wife's location or H-32 origin during the Prologue. Existing building weathering predates the outbreak.

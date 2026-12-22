@@ -73,6 +73,9 @@ func _run() -> void:
 	check(not session.waking and session.player.input_enabled and session.player.sprite.visible, "Wake sequence hands control back")
 	check(session.player.is_on_floor(), "Character lands on collision floor")
 	check(session.player.sprite.sprite_frames.get_frame_count(&"walk") == 8 and session.player.sprite.sprite_frames.get_frame_count(&"run") == 8, "Animation frames initialized")
+	check((session.player.sprite.sprite_frames.get_frame_texture(&"walk",0) as AtlasTexture).atlas == SDActorFrames.MOTION, "Walk uses new distinct motion art")
+	check(session.player.sprite.sprite_frames.has_animation(&"door") and session.player.sprite.sprite_frames.has_animation(&"pickup_low") and session.player.sprite.sprite_frames.has_animation(&"pickup_high"), "Interaction poses have distinct animation tracks")
+	check((session.get_node("Grade") as CanvasLayer).layer < (session.get_node("HUD") as CanvasLayer).layer and (session.get_node("Grade/Screen") as ColorRect).material is ShaderMaterial,"Noir grade applied to world below HUD")
 	check((session.player.sprite.sprite_frames.get_frame_texture(&"idle",0) as AtlasTexture).atlas == SDActorFrames.MINH,"Minh uses unique HD atlas")
 	check((session.player.get_node("CollisionShape2D").shape as RectangleShape2D).size.y==155.0 and session.player.sprite.position.y==-104.0,"Adult collider and foot baseline match HD frame")
 	check(not session.weather.active, "Rain excluded from interior")
@@ -89,6 +92,7 @@ func _run() -> void:
 	Input.action_press("move_right")
 	await _frames(30)
 	check(session.player.position.x > start_x + 20.0 and session.player.sprite.animation == &"walk", "Walk moves character and selects animation")
+	check(session.player.sprite.speed_scale == 0.0 and session.player.gait_phase > 0.0,"Walk phase advances from displacement, not free-running playback")
 	Input.action_press("sprint")
 	await _frames(18)
 	check(session.player.velocity.x > 170.0 and session.player.sprite.animation == &"run", "Sprint changes speed and animation")
@@ -106,20 +110,27 @@ func _run() -> void:
 	session.player.velocity = Vector2.ZERO
 	await _frames(2)
 	session.interact_nearby()
+	check(is_instance_valid(session.pending_interaction) and not session.hud.note_open and session.player.sprite.animation==&"interact","Inspect waits for reach pose before opening note")
+	await get_tree().create_timer(0.50).timeout
 	check(session.hud.note_open and not session.player.input_enabled, "Phone story interaction blocks movement")
 	await _frames(2)
 	check(not (session.area.get_node("Interactions/Phone") as SDInteraction).indicator.visible, "Interaction marker hidden while reading")
 	session.interact_nearby()
+	await get_tree().create_timer(0.50).timeout
 	check(not session.hud.note_open and session.player.input_enabled, "Close narrative interaction")
 	check(session.evidence.records.has(&"PHONE_TEXT"), "Phone clue recorded")
 	session.interact_nearby()
+	await get_tree().create_timer(0.50).timeout
 	session.interact_nearby()
+	await get_tree().create_timer(0.50).timeout
 	check(session.evidence.records.size() == 1, "Repeated clue never duplicates")
 	session.player.position = Vector2(830, 427)
 	await _frames(2)
 	session.interact_nearby()
+	await get_tree().create_timer(0.50).timeout
 	check(session.evidence.records.has(&"REPAIR_TEXT") and session.hud.note_body.text.contains(tr("MINH_REPAIR")), "Repair ticket explains truck and triggers Minh thought")
 	session.interact_nearby()
+	await get_tree().create_timer(0.50).timeout
 	session._toggle_journal()
 	check(session.hud.journal.visible and not session.player.input_enabled and session.hud.journal.entries.item_count == 2, "Journal lists discovered evidence and blocks movement")
 	session._toggle_journal()
@@ -137,6 +148,13 @@ func _run() -> void:
 	session.player.velocity = Vector2.ZERO
 	await _frames(2)
 	session.interact_nearby()
+	check(session.inventory.count(&"WATER")==0 and water.visible and session.player.sprite.animation==&"pickup_low","Low pickup stays in world until animation contact")
+	session.interact_nearby()
+	check(session.pending_interaction==water,"Repeated use cannot duplicate pickup action")
+	session._cancel_interaction()
+	check(session.inventory.count(&"WATER")==0 and water.visible,"Cancelling before contact leaves item uncollected")
+	session.interact_nearby()
+	await get_tree().create_timer(0.50).timeout
 	check(session.inventory.count(&"WATER") == 1 and not session.area.get_node("Interactions/Water02").visible, "Actual water pickup enters bag and disappears")
 	check(session.foley.floor_step != null and session.foley.road_step != null and session.foley.door != null, "Distinct procedural step and door sounds initialized")
 	session._toggle_bag()
@@ -146,24 +164,30 @@ func _run() -> void:
 	session.player.velocity = Vector2.ZERO
 	await _frames(2)
 	session.interact_nearby()
+	check(session.current_area_id==&"rental_room" and not session.transitioning and session.player.sprite.animation==&"door","Door waits for handle pose before travel")
+	await get_tree().create_timer(0.50).timeout
 	await get_tree().create_timer(0.85).timeout
 	check(session.current_area_id == &"corridor" and not session.transitioning, "Room exits into corridor")
 	session.player.position = Vector2(598, 427)
 	await _frames(2)
 	session.interact_nearby()
+	await get_tree().create_timer(0.50).timeout
 	await get_tree().create_timer(0.85).timeout
 	check(session.current_area_id == &"room04", "Room 04 is accessible")
 	session.player.position = Vector2(671, 427)
 	await _frames(2)
 	session.interact_nearby()
+	await get_tree().create_timer(0.50).timeout
 	check(session.inventory.count(&"BANDAGE") == 1, "Bandage collected")
 	session.player.position = Vector2(746, 427)
 	await _frames(2)
 	session.interact_nearby()
+	await get_tree().create_timer(0.50).timeout
 	check(session.inventory.count(&"BATTERY") == 1, "Battery collected")
 	session.player.position = Vector2(122, 427)
 	await _frames(2)
 	session.interact_nearby()
+	await get_tree().create_timer(0.50).timeout
 	await get_tree().create_timer(0.85).timeout
 	check(session.current_area_id == &"corridor", "Return from Room 04")
 	# Perception and timing: real ray occlusion, range, last-known target and dodging.
@@ -207,28 +231,35 @@ func _run() -> void:
 	check(session.health == 100 and session.inventory.count(&"BANDAGE") == 0, "Bandage restores condition and is consumed")
 	session.player.position = Vector2(1423, 427)
 	session.player.velocity = Vector2.ZERO
-	await _frames(2)
+	await _frames(24)
 	session.interact_nearby()
+	await get_tree().create_timer(0.50).timeout
 	await get_tree().create_timer(0.85).timeout
 	check(session.current_area_id == &"reception", "Corridor connects to reception")
 	check(not session.walker_memory.is_empty() and int(session.walker_memory["state"]) in [SDWalker.State.CHASE, SDWalker.State.ATTACK, SDWalker.State.SEARCH], "Walker state remembered when leaving")
 	session.player.position = Vector2(490, 427)
 	await _frames(2)
 	session.interact_nearby()
+	await get_tree().create_timer(0.50).timeout
 	check(session.evidence.records.has(&"RECEIPT_TEXT"), "Receipt relocated to reception")
 	session.interact_nearby()
+	await get_tree().create_timer(0.50).timeout
 	session.player.position = Vector2(590, 427)
 	await _frames(2)
 	session.interact_nearby()
+	await get_tree().create_timer(0.50).timeout
 	check(session.inventory.count(&"FOOD") == 1, "Crackers collected at reception")
 	session.player.position = Vector2(892, 427)
 	await _frames(2)
 	session.interact_nearby()
+	await get_tree().create_timer(0.50).timeout
 	check(session.evidence.records.has(&"MEAL_TEXT"), "Cold meal hints at Aunt Hanh")
 	session.interact_nearby()
+	await get_tree().create_timer(0.50).timeout
 	session.player.position = Vector2(1133, 427)
 	await _frames(2)
 	session.interact_nearby()
+	await get_tree().create_timer(0.50).timeout
 	await get_tree().create_timer(0.85).timeout
 	check(session.current_area_id == &"street" and not session.transitioning, "Reception exits onto street")
 	check(session.player.camera.limit_right == 4693, "Street camera bounds")
@@ -248,15 +279,17 @@ func _run() -> void:
 	check(street_fx.is_processing(),"Street atmosphere resumes with game")
 	App.rain_enabled=old_rain
 	session._apply_atmosphere()
-	check((session.area.get_node("Sky/Art") as Sprite2D).texture.resource_path.ends_with("sky_visual_v20.webp"),"Outdoor sky uses detailed separate parallax texture")
+	check((session.area.get_node("Sky/Art") as Sprite2D).texture.resource_path.ends_with("sky_visual_v21.webp"),"Outdoor sky uses new cold noir parallax texture")
 	var near_layer: Parallax2D=session.area.get_node("Near")
 	var near_art: Sprite2D=near_layer.get_node("Art")
 	check(near_art.texture.resource_path.ends_with("near_visual_v20.webp") and near_art.texture.get_width()>=960+(session.area.world_width-960)*near_layer.scroll_scale.x,"Detailed near layer covers entire street camera traversal")
 	session.player.position = session.area.get_node("Interactions/EarlyPaper").position
 	await _frames(2)
 	session.interact_nearby()
+	await get_tree().create_timer(0.50).timeout
 	check(session.evidence.records.has(&"NEWS_EARLY_TEXT"), "Outdoor newspaper records epidemic clue")
 	session.interact_nearby()
+	await get_tree().create_timer(0.50).timeout
 
 	check(session.area.get_node("Sky") is Parallax2D and session.area.get_node("Near") is Parallax2D, "Parallax environment layers")
 	var phase: float = session.lighting.phase
@@ -266,6 +299,7 @@ func _run() -> void:
 	session.player.velocity = Vector2.ZERO
 	await _frames(2)
 	session.interact_nearby()
+	await get_tree().create_timer(0.50).timeout
 	await get_tree().create_timer(0.85).timeout
 	check(session.current_area_id == &"reception", "Return to lodging reception from street")
 	check(not session.area.get_node("Interactions/CrackersDesk").visible, "Collected food stays absent on return")
@@ -364,6 +398,7 @@ func _run() -> void:
 	session.player.position.x=865
 	await _frames(2)
 	session.interact_nearby()
+	await get_tree().create_timer(0.50).timeout
 	check(session.inventory.count(&"PIPE")==1 and not (session.area.get_node("Interactions/Pipe04") as SDInteraction).is_visible_in_tree(),"Pipe collectible appears once in Room 04")
 	session._toggle_bag()
 	session.hud.equip_requested.emit()
@@ -398,21 +433,25 @@ func _run() -> void:
 	check(lan.identity!=bay.identity and lan.voice_profile!=bay.voice_profile,"Two unique survivor identities and voices")
 	check((lan.actor.sprite_frames.get_frame_texture(&"idle",0) as AtlasTexture).atlas != (bay.actor.sprite_frames.get_frame_texture(&"idle",0) as AtlasTexture).atlas,"Survivors have independent texture assets")
 	check((restored.walker.actor.sprite_frames.get_frame_texture(&"idle",0) as AtlasTexture).atlas==SDActorFrames.RUNNER,"Runner uses dedicated HD atlas")
-	check(restored.area.get_node("Architecture").texture.resource_path.ends_with("street_visual_v20.webp"),"Street uses integrated HD facade texture")
+	check(restored.area.get_node("Architecture").texture.resource_path.ends_with("street_visual_v21.webp"),"Street uses integrated HD facade texture")
 	restored.player.position.x = lan.position.x
 	restored.player.velocity = Vector2.ZERO
 	await _frames(2)
 	var evidence_before: int = restored.evidence.records.size()
 	restored.interact_nearby()
+	await get_tree().create_timer(0.50).timeout
 	check(restored.hud.note_open and lan.talking and not restored.player.input_enabled,"Lan dialogue plays a talk pose and locks movement")
 	check(restored.voice.playing and restored.evidence.records.size()==evidence_before,"Dialogue has voice cue without fake journal entry")
 	restored.interact_nearby()
+	await get_tree().create_timer(0.50).timeout
 	check(not lan.talking and not restored.hud.note_open and restored.player.input_enabled,"Closing dialogue restores NPC idle and movement")
 	restored.player.position.x = bay.position.x
 	await _frames(2)
 	restored.interact_nearby()
+	await get_tree().create_timer(0.50).timeout
 	check(bay.talking and restored.hud.note_title.text==tr("NPC_BAY"),"Bay has independent dialogue")
 	restored.interact_nearby()
+	await get_tree().create_timer(0.50).timeout
 	# Canonical native world units and 1:1 camera in every area.
 	check(SDLocation.ACTOR_SCALE==1.0 and restored.player.sprite.scale==Vector2.ONE,"Street player retains native 160px pose")
 	check(restored.walker.actor.scale==Vector2.ONE and lan.actor.scale==Vector2.ONE and bay.actor.scale==Vector2.ONE,"Every exterior character uses native atlas size")

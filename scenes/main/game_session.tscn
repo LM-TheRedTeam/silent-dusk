@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/game_session.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/actors/minh.tscn" id="2"]
@@ -7,6 +7,11 @@
 [ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="5"]
 
 [ext_resource type="Script" path="res://scripts/world/ambient_audio.gd" id="6"]
+
+[ext_resource type="Shader" path="res://shaders/noir_grade.gdshader" id="7"]
+
+[sub_resource type="ShaderMaterial" id="NoirGrade"]
+shader = ExtResource("7")
 
 [node name="GameSession" type="Node2D"]
 script = ExtResource("1")
@@ -24,6 +29,18 @@ layer = 4
 
 [node name="WeatherFX" type="Node2D" parent="Weather"]
 script = ExtResource("4")
+
+[node name="Grade" type="CanvasLayer" parent="."]
+layer = 6
+
+[node name="Screen" type="ColorRect" parent="Grade"]
+material = SubResource("NoirGrade")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="HUD" type="CanvasLayer" parent="."]
 layer = 10
