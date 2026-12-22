@@ -31,3 +31,11 @@ The old procedural `menu_backdrop.png` remains archived in the project assets bu
 
 ## 0.1.3 evidence props
 Original pixel prop overlay textures: assets/environment/evidence_room.png (1280×540) and evidence_street.png (3520×540), authored specifically for this prototype using tools/evidence_art.py. Transparent layers with medicine, water, bag, paperwork, newspapers and notices. No external art. Review pending. Audio: 18 original synthetic nonverbal OGG cues in audio/voice/cues/ (six profiles × three), mono 24 kHz, authored using tools/build_vocalizations.py. No real speaker recording, cloning, or imitation of a named actor. Prototype synthetic art/audio awaiting listening and rights review before release.
+
+## 0.1.4 additions
+All original source-built prototype art, no third-party game assets. Generator tools/lodging_art.py:
+- assets/environment/lodging_corridor.png 1600×540; lodging_room04.png 960×540; lodging_reception.png 1280×540 — authored pixel texture, furniture, doors, signage, tiles, local details.
+- assets/environment/lodging_pickups.png 128×32 — 4 original pickup art cells.
+- assets/characters/minh_wake.png 768×128 — 6 original pose cells; final cell reuses own Minh atlas. walker_atlas.png 1024×128 — 8 original infected walk cells.
+- evidence_room overlay regenerated to avoid duplicate water/receipt.
+- SDLodgingFoley: original procedural step (indoor/road) and door cues; infected groan derives from own synthesized vocal asset. Prototype review required.

@@ -24,3 +24,6 @@ Việt ngữ đời thường, tránh anh hùng sáo rỗng; EN truyền văn h�
 - Không xác nhận Minh miễn nhiễm hoặc mắc H-32; không tiết lộ nguồn bệnh, cơ chế lây, số phận cô Hạnh/vợ hay các bí mật sơ tán trong Prologue.
 - Thời lượng mục tiêu 25–30 phút: tỉnh giấc (3), khu trọ (4), gặp zombie (5), NPC/lựa chọn (5), tìm xe/phụ tùng (10), rời đi (3). Ngoại truyện không bắt buộc. Mục tiêu 8 nội thất, 25 loại vật phẩm, 4 NPC, 2 nhiệm vụ phụ, 2 tình huống đạo đức, 2 loại zombie. Không cam kết đã phát triển.
 - 0.1.3 triển khai phần bằng chứng và lời độc thoại đầu tiên trong hai scene cũ. Các phân cảnh còn lại, NPC, vật tư, xe tải và kết chương đang chờ các phase gameplay/narrative.
+
+## 0.1.4 first sequence
+Wake on bed in room 02, sit up, stand. Explore medication, phone, repair/delivery slip; take water. Exit to corridor; choose to enter room 04, pick up medical supplies and batteries. Encounter one infected adult, avoid through crouched passage or retreat; then reach reception where the actual receipt and covered cold meal imply cô Hạnh left in a hurry. Optional crackers. Follow goal to street and find the truck later. Do not reveal H-32 cause, cô Hạnh's fate, or the wife's fate. No human survivor conversation or truck recovery yet.

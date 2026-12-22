@@ -10,3 +10,5 @@ func is_door() -> bool:
 	return not target_area.is_empty()
 @export var record_evidence: bool = false
 @export var thought_key: StringName
+@export var pickup_id: StringName
+@export var item_id: StringName

@@ -13,3 +13,6 @@ Stable IDs cho area/entity, loot collected, doors, NPC known/left/dead/hostile, 
 
 ## Prologue 0.1.3
 Room: actual contextual props and five inspectable records (phone memory, medicine/water, lodging payment receipt, repair ticket, delivery slip). Street: four records (two old newspapers, emergency closure notice, pharmacy stock/closure notice). Only one accessible interior and two linked scenes remain; facade doors are not represented as accessible. Nine optional records are retained within the current play session in the Field Notes UI. No physical item inventory or persistent save yet.
+
+## An Bình block, 0.1.4
+Room 02 exits to a 1600×540 corridor with return doors to room 02, room 04, and reception. Room 04 (960×540) contains medicine/batteries; reception (1280×540) contains the lodging receipt, cold meal under food dome, crackers and main street exit. Street returns to reception. One infected stands near the far corridor; crouching and moving quietly allows passing, noisy standing alerts it. No fixed shelter/base or re-spawned loot. All four pickups and the infected's last position/awareness are retained in session. Five linked areas overall, four accessible interiors. No additional street interior implemented.

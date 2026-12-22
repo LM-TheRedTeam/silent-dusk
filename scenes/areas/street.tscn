@@ -104,7 +104,7 @@ position = Vector2(570, 427)
 position = Vector2(489, 427)
 script = ExtResource("2")
 prompt_key = &"DOOR_IN"
-target_area = &"rental_room"
+target_area = &"reception"
 target_spawn = &"from_street"
 [node name="Notice" type="Marker2D" parent="Interactions"]
 position = Vector2(1180, 427)

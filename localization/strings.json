@@ -36,8 +36,8 @@
     "en": "Quit"
   },
   "PROTOTYPE": {
-    "vi": "BẢN THỬ NGHIỆM • 0.1.3",
-    "en": "PROTOTYPE • 0.1.3"
+    "vi": "BẢN THỬ NGHIỆM • 0.1.4",
+    "en": "PROTOTYPE • 0.1.4"
   },
   "SAVE_UNAVAILABLE": {
     "vi": "Lưu tiến độ sẽ được triển khai ở Phase 2.",
@@ -76,8 +76,8 @@
     "en": "Off"
   },
   "GUIDE_BODY": {
-    "vi": "A / D hoặc ← / →  ·  Di chuyển\nShift  ·  Chạy\nC  ·  Đi khom\nE  ·  Tương tác / cửa\nF  ·  Đèn pin\nT  ·  Đổi ngày / đêm (thử nghiệm)\nEsc  ·  Tạm dừng\n\nTay cầm: cần trái / D-pad, RB chạy, B khom, A tương tác, X đèn pin, Y đổi thời gian, Start tạm dừng.\nJ / BACK  ·  Sổ ghi chép",
-    "en": "A / D or ← / →  ·  Move\nShift  ·  Sprint\nC  ·  Crouch\nE  ·  Interact / door\nF  ·  Flashlight\nT  ·  Preview day/night\nEsc  ·  Pause\n\nController: left stick / D-pad, RB sprint, B crouch, A interact, X flashlight, Y time preview, Start pause.\nJ / BACK  ·  Field notes"
+    "vi": "A / D hoặc ← / →  ·  Di chuyển\nShift  ·  Chạy\nC  ·  Đi khom\nE  ·  Tương tác / cửa\nF  ·  Đèn pin\nT  ·  Đổi ngày / đêm (thử nghiệm)\nEsc  ·  Tạm dừng\n\nTay cầm: cần trái / D-pad, RB chạy, B khom, A tương tác, X đèn pin, Y đổi thời gian, Start tạm dừng.\nJ / BACK  ·  Sổ ghi chép\nI / LB  ·  Balo\nQ  ·  Dùng băng gạc",
+    "en": "A / D or ← / →  ·  Move\nShift  ·  Sprint\nC  ·  Crouch\nE  ·  Interact / door\nF  ·  Flashlight\nT  ·  Preview day/night\nEsc  ·  Pause\n\nController: left stick / D-pad, RB sprint, B crouch, A interact, X flashlight, Y time preview, Start pause.\nJ / BACK  ·  Field notes\nI / LB  ·  Backpack\nQ  ·  Use bandage"
   },
   "CREDITS_BODY": {
     "vi": "Một dự án game độc lập của LM — The Red Team.\nBối cảnh, nhân vật và hình ảnh prototype được phát triển riêng cho Silent Dusk.",
@@ -196,8 +196,8 @@
     "en": "Inspect medicine and water"
   },
   "MEDICINE_TEXT": {
-    "vi": "Hai vỉ thuốc hạ sốt, một chai nước đã mở và hộp cháo ăn dở. Không có toa thuốc hay kết quả xét nghiệm.",
-    "en": "Two blister packs of fever medicine, an opened bottle of water and a half-eaten bowl of porridge. No prescription or test results."
+    "vi": "Hai vỉ thuốc hạ sốt và dấu vết bữa ăn bỏ dở. Không có toa thuốc hay kết quả xét nghiệm.",
+    "en": "Two blister packs of fever medicine and the remains of a half-eaten meal. No prescription or test results."
   },
   "NEWS_EARLY": {
     "vi": "Đọc tờ báo cũ",
@@ -254,5 +254,153 @@
   "EVIDENCE_RECORDED": {
     "vi": "Đã ghi lại manh mối",
     "en": "Clue recorded"
+  },
+  "AREA_CORRIDOR": {
+    "vi": "Hành lang nhà trọ",
+    "en": "Lodging corridor"
+  },
+  "AREA_ROOM04": {
+    "vi": "Phòng 04",
+    "en": "Room 04"
+  },
+  "AREA_RECEPTION": {
+    "vi": "Quầy lễ tân",
+    "en": "Reception"
+  },
+  "ENTER_ROOM02": {
+    "vi": "Vào phòng 02",
+    "en": "Enter room 02"
+  },
+  "ENTER_ROOM04": {
+    "vi": "Vào phòng 04",
+    "en": "Enter room 04"
+  },
+  "ENTER_RECEPTION": {
+    "vi": "Vào lễ tân",
+    "en": "Enter reception"
+  },
+  "BACK_CORRIDOR": {
+    "vi": "Ra hành lang",
+    "en": "Go to corridor"
+  },
+  "TAKE_WATER": {
+    "vi": "Nhặt nước suối",
+    "en": "Take bottled water"
+  },
+  "TAKE_BANDAGE": {
+    "vi": "Nhặt băng gạc",
+    "en": "Take bandage"
+  },
+  "TAKE_FOOD": {
+    "vi": "Nhặt bánh quy",
+    "en": "Take crackers"
+  },
+  "TAKE_BATTERY": {
+    "vi": "Nhặt pin tiểu",
+    "en": "Take batteries"
+  },
+  "WATER": {
+    "vi": "Nước suối",
+    "en": "Bottled water"
+  },
+  "BANDAGE": {
+    "vi": "Băng gạc",
+    "en": "Bandage"
+  },
+  "FOOD": {
+    "vi": "Bánh quy",
+    "en": "Crackers"
+  },
+  "BATTERY": {
+    "vi": "Pin tiểu",
+    "en": "Batteries"
+  },
+  "BAG": {
+    "vi": "Balo",
+    "en": "Backpack"
+  },
+  "BAG_EMPTY": {
+    "vi": "Balo chưa có vật phẩm.",
+    "en": "Your backpack is empty."
+  },
+  "USE_BANDAGE": {
+    "vi": "Q / R3 · Dùng băng gạc",
+    "en": "Q / R3 · Use bandage"
+  },
+  "BAG_CLOSE": {
+    "vi": "I / LB · Đóng",
+    "en": "I / LB · Close"
+  },
+  "BAG_HINT": {
+    "vi": "Nước, thức ăn và pin được cất giữ cho hành trình.",
+    "en": "Water, food and batteries are stored for the journey."
+  },
+  "ITEM_TAKEN": {
+    "vi": "Đã nhặt: %s",
+    "en": "Picked up: %s"
+  },
+  "HEALTH": {
+    "vi": "Thể trạng: %d%%",
+    "en": "Condition: %d%%"
+  },
+  "HEALED": {
+    "vi": "Đã băng vết thương",
+    "en": "Wound dressed"
+  },
+  "NO_BANDAGE": {
+    "vi": "Không có băng gạc",
+    "en": "No bandage"
+  },
+  "NO_HEAL": {
+    "vi": "Không cần băng bó",
+    "en": "No wound to dress"
+  },
+  "CHECK_MEAL": {
+    "vi": "Kiểm tra mâm cơm",
+    "en": "Inspect meal"
+  },
+  "MEAL_TEXT": {
+    "vi": "Mâm cơm nguội được đậy bằng lồng bàn. Không có ai ở quầy.",
+    "en": "A cold meal covered by a food dome. No one is at the desk."
+  },
+  "MINH_MEAL": {
+    "vi": "Cô Hạnh… Đi đâu rồi?",
+    "en": "Aunt Hanh… where did you go?"
+  },
+  "GOAL_SEARCH": {
+    "vi": "Tìm đường ra khỏi nhà trọ",
+    "en": "Find a way out of the lodging"
+  },
+  "GOAL_TRUCK": {
+    "vi": "Tìm chiếc xe tải",
+    "en": "Find the truck"
+  },
+  "DANGER_HINT": {
+    "vi": "Có người ở phía trước… Đi khom (C / B) để tránh gây tiếng động.",
+    "en": "Someone is ahead… Crouch (C / B) and stay quiet."
+  },
+  "DANGER_ALERT": {
+    "vi": "Nó nghe thấy mình rồi!",
+    "en": "It heard me!"
+  },
+  "DANGER_SAFE": {
+    "vi": "Đã thoát khỏi tầm truy đuổi.",
+    "en": "You escaped the chase."
+  },
+  "DEFEAT": {
+    "vi": "Minh không thể tiếp tục.",
+    "en": "Minh cannot go on."
+  },
+  "RETRY": {
+    "vi": "Chơi lại từ đầu",
+    "en": "Restart from beginning"
+  },
+  "WAKE_SKIP": {
+    "vi": "E / A · Bỏ qua",
+    "en": "E / A · Skip"
+  },
+  "BANDAGE_USED": {
+    "vi": "Đã dùng băng gạc",
+    "en": "Bandage used"
   }
 }

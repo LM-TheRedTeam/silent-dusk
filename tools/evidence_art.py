@@ -21,12 +21,11 @@ for x,y in [(391,361),(408,362)]:
     d.rounded_rectangle((x,y,x+14,y+9),radius=1,fill="#abb9af",outline="#526767")
     for a in (x+4,x+10):
         for b in (y+3,y+6):d.point((a,b),fill="#f5e9ce")
-d.rounded_rectangle((551,403,559,425),radius=2,fill="#789c9e",outline="#344d50")
-d.rectangle((552,411,558,418),fill="#a6c5c0");d.rectangle((553,399,557,403),fill="#6486a4")
+
 # Open worn day bag by wardrobe, with receipt.
 d.rounded_rectangle((610,402,651,426),radius=4,fill="#4c5247",outline="#252f2c",width=2)
 d.arc((621,389,639,409),180,360,fill="#777b60",width=3)
-d.line((615,410,646,410),fill="#81806a",width=2);paper(d,628,398,24,18)
+d.line((615,410,646,410),fill="#81806a",width=2)
 # Repair ticket on suitcase, delivery copy on table.
 paper(d,815,380,30,17);paper(d,1040,338,25,14)
 room.save(root/"evidence_room.png",optimize=True)

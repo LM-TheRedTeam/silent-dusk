@@ -1,0 +1,98 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/area.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/interaction.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/lighting/glow.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/environment/lodging_corridor.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/environment/lodging_pickups.png" id="pickup"]
+[ext_resource type="Script" path="res://scripts/world/walker.gd" id="walker"]
+
+[sub_resource type="RectangleShape2D" id="Ground"]
+size = Vector2(1600, 36)
+
+[sub_resource type="RectangleShape2D" id="Wall"]
+size = Vector2(30, 540)
+
+[node name="corridor" type="Node2D"]
+script = ExtResource("1")
+area_id = &"corridor"
+world_width = 1600
+interior = true
+location_key = &"AREA_CORRIDOR"
+
+[node name="Art" type="Sprite2D" parent="."]
+texture = ExtResource("4")
+centered = false
+texture_filter = 1
+
+[node name="Ground" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 2
+[node name="Collision" type="CollisionShape2D" parent="Ground"]
+position = Vector2(800.0, 446)
+shape = SubResource("Ground")
+
+[node name="LeftBoundary" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 2
+[node name="Collision" type="CollisionShape2D" parent="LeftBoundary"]
+position = Vector2(0, 270)
+shape = SubResource("Wall")
+
+[node name="RightBoundary" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 2
+[node name="Collision" type="CollisionShape2D" parent="RightBoundary"]
+position = Vector2(1600, 270)
+shape = SubResource("Wall")
+
+[node name="Spawns" type="Node2D" parent="."]
+[node name="start" type="Marker2D" parent="Spawns"]
+position = Vector2(210, 427)
+[node name="from_room" type="Marker2D" parent="Spawns"]
+position = Vector2(220, 427)
+[node name="from_04" type="Marker2D" parent="Spawns"]
+position = Vector2(650, 427)
+[node name="from_reception" type="Marker2D" parent="Spawns"]
+position = Vector2(1355, 427)
+
+[node name="Interactions" type="Node2D" parent="."]
+[node name="Room02" type="Marker2D" parent="Interactions"]
+position = Vector2(158, 427)
+script = ExtResource("2")
+prompt_key = &"ENTER_ROOM02"
+target_area = &"rental_room"
+target_spawn = &"from_street"
+
+[node name="Room04" type="Marker2D" parent="Interactions"]
+position = Vector2(598, 427)
+script = ExtResource("2")
+prompt_key = &"ENTER_ROOM04"
+target_area = &"room04"
+target_spawn = &"start"
+
+[node name="Reception" type="Marker2D" parent="Interactions"]
+position = Vector2(1423, 427)
+script = ExtResource("2")
+prompt_key = &"ENTER_RECEPTION"
+target_area = &"reception"
+target_spawn = &"start"
+
+[node name="Light0" type="PointLight2D" parent="."]
+position = Vector2(402, 200)
+color = Color(1, 0.67, 0.43, 1)
+energy = 0.65
+texture_scale = 2.0
+texture = ExtResource("3")
+
+[node name="Light1" type="PointLight2D" parent="."]
+position = Vector2(1140, 180)
+color = Color(1, 0.62, 0.38, 1)
+energy = 0.7
+texture_scale = 2.4
+texture = ExtResource("3")
+
+[node name="Walker" type="Node2D" parent="."]
+position = Vector2(1030, 427)
+z_index = 4
+script = ExtResource("walker")

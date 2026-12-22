@@ -1,0 +1,113 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/area.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/interaction.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/lighting/glow.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/environment/lodging_reception.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/environment/lodging_pickups.png" id="pickup"]
+
+[sub_resource type="RectangleShape2D" id="Ground"]
+size = Vector2(1280, 36)
+
+[sub_resource type="RectangleShape2D" id="Wall"]
+size = Vector2(30, 540)
+
+[node name="reception" type="Node2D"]
+script = ExtResource("1")
+area_id = &"reception"
+world_width = 1280
+interior = true
+location_key = &"AREA_RECEPTION"
+
+[node name="Art" type="Sprite2D" parent="."]
+texture = ExtResource("4")
+centered = false
+texture_filter = 1
+
+[node name="Ground" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 2
+[node name="Collision" type="CollisionShape2D" parent="Ground"]
+position = Vector2(640.0, 446)
+shape = SubResource("Ground")
+
+[node name="LeftBoundary" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 2
+[node name="Collision" type="CollisionShape2D" parent="LeftBoundary"]
+position = Vector2(0, 270)
+shape = SubResource("Wall")
+
+[node name="RightBoundary" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 2
+[node name="Collision" type="CollisionShape2D" parent="RightBoundary"]
+position = Vector2(1280, 270)
+shape = SubResource("Wall")
+
+[node name="Spawns" type="Node2D" parent="."]
+[node name="start" type="Marker2D" parent="Spawns"]
+position = Vector2(230, 427)
+[node name="from_street" type="Marker2D" parent="Spawns"]
+position = Vector2(1055, 427)
+
+[node name="Interactions" type="Node2D" parent="."]
+[node name="Back" type="Marker2D" parent="Interactions"]
+position = Vector2(158, 427)
+script = ExtResource("2")
+prompt_key = &"BACK_CORRIDOR"
+target_area = &"corridor"
+target_spawn = &"from_reception"
+
+[node name="ReceiptDesk" type="Marker2D" parent="Interactions"]
+position = Vector2(490, 427)
+script = ExtResource("2")
+prompt_key = &"RECEIPT"
+narrative_key = &"RECEIPT_TEXT"
+record_evidence = true
+thought_key = &"MINH_RECEIPT"
+
+[node name="CrackersDesk" type="Marker2D" parent="Interactions"]
+position = Vector2(590, 427)
+script = ExtResource("2")
+prompt_key = &"TAKE_FOOD"
+pickup_id = &"CrackersDesk"
+item_id = &"FOOD"
+
+[node name="PickupArt" type="Sprite2D" parent="Interactions/CrackersDesk"]
+position = Vector2(0, -173)
+texture = ExtResource("pickup")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+texture_filter = 1
+z_index = 2
+
+[node name="Meal" type="Marker2D" parent="Interactions"]
+position = Vector2(892, 427)
+script = ExtResource("2")
+prompt_key = &"CHECK_MEAL"
+narrative_key = &"MEAL_TEXT"
+record_evidence = true
+thought_key = &"MINH_MEAL"
+
+[node name="Street" type="Marker2D" parent="Interactions"]
+position = Vector2(1133, 427)
+script = ExtResource("2")
+prompt_key = &"DOOR_OUT"
+target_area = &"street"
+target_spawn = &"return_door"
+
+[node name="Light0" type="PointLight2D" parent="."]
+position = Vector2(858, 185)
+color = Color(1, 0.68, 0.45, 1)
+energy = 0.8
+texture_scale = 2.5
+texture = ExtResource("3")
+
+[node name="Light1" type="PointLight2D" parent="."]
+position = Vector2(545, 250)
+color = Color(0.85, 0.8, 0.62, 1)
+energy = 0.45
+texture_scale = 1.4
+texture = ExtResource("3")
+

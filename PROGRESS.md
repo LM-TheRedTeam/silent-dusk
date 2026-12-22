@@ -1,4 +1,4 @@
-# PROGRESS — 0.1.3 / 22-12-2026
+# PROGRESS — 0.1.4 / 22-12-2026
 Current gate: **Phase 0 migration + first Phase 1 Visual Prototype delivered for review. Phase 1 not accepted yet.**
 | System | State | Evidence / limitation |
 |---|---|---|
@@ -47,3 +47,11 @@ Current gate: **Phase 0 migration + first Phase 1 Visual Prototype delivered for
 - Implemented: nine optional contextual records in the existing room/street, physical pixel props, 3 localized first-read thoughts, session-only journal and nonverbal character vocal cues. Title and prior gameplay maintained.
 - Prologue scope locked to 25–30 minutes target; current play area is still a short prototype. No accessible new interiors, NPC, zombie combat, inventory/loot, truck or persistent save yet. 18 original synthesized clips: Minh (deep slightly rough baritone) and five additional age/timbre profiles; only Minh integrated into scenes. No English dub or actor clone; sonic quality needs listening approval.
 - QA: Godot 4.8 import and 44/44 smoke checks passed (including 18 clips load, dialogue cue, journal). 14 base rasters, 10 signs and 64 translated keys verified. Actual Compatibility render of repair clue and journal inspected (virtual GPU); render exit emitted two ObjectDB leak warnings, not yet diagnosed.
+
+## 0.1.4 — An Bình opening playable segment
+- Implemented: six original wake poses (lying to sitting to standing), fade-in and skip, input lock until sequence finishes. Existing Minh identity kept. No full glasses-donning/equipment animation.
+- Five linked areas: room 02 → corridor ↔ room 04 → reception ↔ street, all accessible doors have matching return links. Receipt relocated to reception; cold meal clue (total 10 optional records); prior nine evidence records preserved. Objective text, no map location header.
+- Four actual pickups (water, bandage, crackers, batteries) removed when collected, deduplicated across scene reloads. I/LB opens bag; Q/R3 spends a bandage to recover 25 health. Other supplies are stored only; survival/weight/food consumption and permanent save not implemented.
+- One adult infected in corridor, prototype Idle/Investigate/Chase/Search, nearby noise and frontal sight, crouched passage, limited chase range, contact damage and cooldown, defeat/restart. Position and last awareness retained during session; investigation/search simplified; no combat attacks, weapons, stealth occlusion or obstacle pathfinding. Avoidance is the intended opening approach.
+- Original procedural indoor/outdoor footstep/door cues; infected low nonverbal groan; not commercial-quality sound design. Art prototypes authored at same pixel density, QA preview. Phase 1 art review still open; small gameplay iteration explicitly requested, no broad expansion. No 5–7 minute timing claim or completed 30-minute Prologue; NPC encounters, truck, survival, full save, chapter ending, Windows build/real hardware remain pending.
+- QA: Godot 4.8 import and 65/65 smoke checks passed (opening control lock/release, area links, pickup uniqueness, inventory, crouch avoidance, detection, damage, bandage, remembered walker state, clue retention and foley initialization); 20 base raster dimensions, 10 sign textures, 101 paired translation keys verified. Actual Compatibility render in virtual software GPU captured, no ObjectDB leak warning in final run; no target Windows build/hardware performance claim. Visual polish and actual gamepad testing pending.

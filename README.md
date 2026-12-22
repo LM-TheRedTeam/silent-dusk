@@ -1,14 +1,14 @@
 # SILENT DUSK
 **Hoàng Hôn Tĩnh Lặng** — *Survival has a price. Humanity has another.*
 
-Original Vietnamese post-apocalyptic side-scrolling survival horror. Commercial indie project targeting Windows and Steam, presently **0.1.3 Visual Prototype**, not a finished game. Lead project: LM — The Red Team.
+Original Vietnamese post-apocalyptic side-scrolling survival horror. Commercial indie project targeting Windows and Steam, presently **0.1.4 Visual Prototype**, not a finished game. Lead project: LM — The Red Team.
 
 ![Actual Godot street preview](docs/previews/street.jpg)
 
 ## Chạy trên PC
 1. Cài **Godot 4.8 stable** bản Standard (GDScript), từ https://godotengine.org/download/.
 2. Clone hoặc tải ZIP của repository, giải nén. Trong Godot Project Manager chọn Import → `project.godot` ngay tại thư mục gốc; mở project rồi F5.
-3. Chọn Trò chơi mới. Minh bắt đầu trong nhà trọ; đi tới cửa LỐI RA và nhấn E để ra phố, trở lại cửa nhà trọ để vào. Đọc điện thoại, phiếu sửa xe, biên nhận, thuốc, giấy giao hàng và báo/thông báo ngoài phố. J / Back mở Sổ ghi chép (chỉ lưu trong phiên). T dùng thử chu kỳ sáng/tối.
+3. Chọn Trò chơi mới. Minh tỉnh dậy trong phòng 02 (E bỏ qua hoạt ảnh), đi qua hành lang, phòng 04 và quầy lễ tân để ra phố. C đi khom khi gặp người nhiễm. I mở balo; Q dùng băng gạc nếu bị thương. Đọc điện thoại, phiếu sửa xe, biên nhận, thuốc, giấy giao hàng và báo/thông báo ngoài phố. J / Back mở Sổ ghi chép (chỉ lưu trong phiên). T dùng thử chu kỳ sáng/tối.
 4. Menu **Tiếp tục / Tải trò chơi** chưa hoạt động vì chưa có gameplay save system.
 
 | Keyboard | Controller | Tác dụng |
@@ -20,6 +20,8 @@ Original Vietnamese post-apocalyptic side-scrolling survival horror. Commercial 
 | F | X | Đèn pin |
 | T | Y | Preview ngày/đêm |
 | J | Back | Sổ ghi chép |
+| I | LB | Balo |
+| Q | R3 | Dùng băng gạc |
 | Esc | Start | Tạm dừng |
 
 Mouse điều khiển menu. Mappings controller có trong code, chưa kiểm trên tay cầm thật.
@@ -39,7 +41,7 @@ godot --headless --path . --export-release "Windows Prototype" builds/SilentDusk
 Phải có cả .exe và .pck nếu preset không embed. Môi trường hiện tại thiếu Windows templates, nên chưa giao build .exe. PCK export thử thành công; không phải chương trình chạy độc lập.
 
 ## Cấu trúc
-- scenes/: menu, phiên chơi, hai khu vực, actor Minh.
+- scenes/: menu, phiên chơi, năm khu vực, actor Minh.
 - scripts/: app/config, player, world, HUD/menu.
 - assets/: nguyên bản 2D, pixel art sprite sheet, light masks.
 - localization/: VI/EN translation key.
@@ -49,6 +51,7 @@ Phải có cả .exe và .pck nếu preset không embed. Môi trường hiện t
 [Web prototype cũ được lưu nguyên tại archive/web-v1](https://github.com/LM-TheRedTeam/silent-dusk/tree/archive/web-v1). Không duy trì Phaser/song song. Website Pages không còn là mục tiêu chính.
 
 ## Current screenshots
+[Lodging corridor](docs/previews/lodging_corridor.jpg) · [Reception](docs/previews/lodging_reception.jpg) · [Room 04](docs/previews/lodging_room04.jpg) · [Wake sequence](docs/previews/lodging_wake.jpg)
 [Repair evidence](docs/previews/prologue_repair.jpg) · [Field notes](docs/previews/prologue_journal.jpg)
 
 Voice preview: [Minh — deep nonverbal cue](audio/voice/cues/minh/cue_1.ogg). Original synthetic placeholder, not a real actor or English dialogue.
@@ -57,4 +60,4 @@ Voice preview: [Minh — deep nonverbal cue](audio/voice/cues/minh/cue_1.ogg). O
 ![Pharmacy district](docs/previews/street_pharmacy.jpg)
 ![Room render](docs/previews/room.jpg)
 
-Đồ họa chưa được chủ dự án duyệt, chưa đạt chuẩn thương mại cuối cùng. Không combat, zombie, inventory, xe tải hay lưu tiến độ gameplay ở build hình ảnh này; xem PROGRESS.md.
+Đồ họa chưa được chủ dự án duyệt, chưa đạt chuẩn thương mại cuối cùng. Có người nhiễm, né tránh và balo cơ bản; chưa có chiến đấu chủ động, xe tải, NPC hoặc lưu tiến độ gameplay; xem PROGRESS.md.

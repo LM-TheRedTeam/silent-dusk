@@ -7,6 +7,8 @@
 
 [ext_resource type="Texture2D" path="res://assets/environment/evidence_room.png" id="evidence"]
 
+[ext_resource type="Texture2D" path="res://assets/environment/lodging_pickups.png" id="pickup"]
+
 [sub_resource type="RectangleShape2D" id="Ground"]
 size = Vector2(1280, 36)
 
@@ -63,9 +65,9 @@ position = Vector2(220, 427)
 [node name="Exit" type="Marker2D" parent="Interactions"]
 position = Vector2(145, 427)
 script = ExtResource("2")
-prompt_key = &"DOOR_OUT"
-target_area = &"street"
-target_spawn = &"return_door"
+prompt_key = &"BACK_CORRIDOR"
+target_area = &"corridor"
+target_spawn = &"start"
 [node name="Phone" type="Marker2D" parent="Interactions"]
 position = Vector2(948, 427)
 script = ExtResource("2")
@@ -81,13 +83,20 @@ narrative_key = &"MEDICINE_TEXT"
 record_evidence = true
 thought_key = &"MINH_MEDICINE"
 
-[node name="Receipt" type="Marker2D" parent="Interactions"]
-position = Vector2(635, 427)
+[node name="Water02" type="Marker2D" parent="Interactions"]
+position = Vector2(552, 427)
 script = ExtResource("2")
-prompt_key = &"RECEIPT"
-narrative_key = &"RECEIPT_TEXT"
-record_evidence = true
-thought_key = &"MINH_RECEIPT"
+prompt_key = &"TAKE_WATER"
+pickup_id = &"Water02"
+item_id = &"WATER"
+
+[node name="PickupArt" type="Sprite2D" parent="Interactions/Water02"]
+position = Vector2(0, -14)
+texture = ExtResource("pickup")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+texture_filter = 1
+z_index = 2
 
 [node name="Repair" type="Marker2D" parent="Interactions"]
 position = Vector2(830, 427)

@@ -16,7 +16,7 @@ func nearest_interaction(player: MinhController) -> SDInteraction:
 	var distance: float = 76.0
 	for child: Node in $Interactions.get_children():
 		var point: SDInteraction = child as SDInteraction
-		if point != null:
+		if point != null and point.visible:
 			var d: float = absf(point.global_position.x - player.global_position.x)
 			if d <= distance:
 				closest = point

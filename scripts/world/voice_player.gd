@@ -2,7 +2,7 @@ class_name SDVoicePlayer
 extends AudioStreamPlayer
 ## Original non-language speech cues. Localized text carries the meaning.
 const PROFILES: Array[StringName] = [&"minh", &"male_young", &"male_older", &"female_young", &"female_older", &"child"]
-const MINH_LINES: Dictionary = {&"INTRO": 1, &"MINH_RECEIPT": 2, &"MINH_REPAIR": 3, &"MINH_MEDICINE": 1}
+const MINH_LINES: Dictionary = {&"INTRO": 1, &"MINH_RECEIPT": 2, &"MINH_REPAIR": 3, &"MINH_MEDICINE": 1, &"MINH_MEAL": 2}
 
 func play_line(key: StringName) -> bool:
 	# A line selects a short emotional cue, never synthesized English dialogue.

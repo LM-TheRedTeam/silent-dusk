@@ -14,6 +14,14 @@ signal menu_requested
 var note_open: bool = false
 var journal: SDEvidenceJournal
 var note_title: Label
+var bag: PanelContainer
+var bag_text: Label
+var status: Label
+var goal: Label
+var health_label: Label
+var defeat: PanelContainer
+var status_tween: Tween
+signal retry_requested
 
 func _ready() -> void:
 	var root: Control = Control.new()
@@ -72,6 +80,42 @@ func _ready() -> void:
 	fade.color = Color(0.015, 0.025, 0.032, 0.0)
 	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(fade)
+	goal = SDUI.label("", 16, Color("#e0ca9d"))
+	goal.position = Vector2(628, 20)
+	goal.size = Vector2(308, 50)
+	goal.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	goal.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	root.add_child(goal)
+	health_label = SDUI.label("", 16, Color("#e7a18c"))
+	health_label.position = Vector2(24, 480)
+	root.add_child(health_label)
+	status = SDUI.label("", 17, Color("#e0c5a0"))
+	status.position = Vector2(170, 440)
+	status.size = Vector2(620, 35)
+	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	root.add_child(status)
+	bag = _panel(Vector2(260, 100), Vector2(440, 300))
+	var bag_box: VBoxContainer = VBoxContainer.new()
+	bag.add_child(bag_box)
+	bag_box.add_child(SDUI.label(tr("BAG"), 28, Color("#e5cba0")))
+	bag_text = SDUI.label("", 19)
+	bag_text.custom_minimum_size = Vector2(370, 120)
+	bag_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	bag_box.add_child(bag_text)
+	bag_box.add_child(SDUI.label(tr("BAG_HINT"), 14))
+	bag_box.add_child(SDUI.label(tr("USE_BANDAGE"), 15))
+	bag_box.add_child(SDUI.label(tr("BAG_CLOSE"), 15))
+	root.add_child(bag)
+	bag.hide()
+	defeat = _panel(Vector2(260, 150), Vector2(440, 180))
+	var death_box: VBoxContainer = VBoxContainer.new()
+	defeat.add_child(death_box)
+	death_box.add_child(SDUI.label(tr("DEFEAT"), 24))
+	var retry: Button = SDUI.button(&"RETRY")
+	retry.pressed.connect(func() -> void: retry_requested.emit())
+	death_box.add_child(retry)
+	root.add_child(defeat)
+	defeat.hide()
 
 func _panel(at: Vector2, dimensions: Vector2) -> PanelContainer:
 	var p: PanelContainer = PanelContainer.new()
@@ -113,3 +157,27 @@ func set_intro() -> void:
 	var tween: Tween = create_tween()
 	tween.tween_interval(7.0)
 	tween.tween_property(intro, "modulate:a", 0.0, 1.4)
+
+func show_bag(inventory: SDLodgingInventory) -> void:
+	var lines: PackedStringArray = []
+	for item: StringName in SDLodgingInventory.ITEMS:
+		if inventory.count(item) > 0:
+			lines.append("%s  ×%d" % [tr(item), inventory.count(item)])
+	bag_text.text = "\n".join(lines) if not lines.is_empty() else tr("BAG_EMPTY")
+	bag.show()
+
+func flash_status(value: String) -> void:
+	status.text = value
+	status.modulate.a = 1.0
+	if status_tween != null:
+		status_tween.kill()
+	status_tween = create_tween()
+	status_tween.tween_interval(3.2)
+	status_tween.tween_property(status, "modulate:a", 0.0, 0.5)
+
+func update_health(value: int) -> void:
+	health_label.text = tr("HEALTH") % value if value < 100 else ""
+
+func show_defeat() -> void:
+	defeat.show()
+	(defeat.get_child(0).get_child(1) as Button).grab_focus()

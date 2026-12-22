@@ -1,4 +1,9 @@
 # Changelog
+## 0.1.4 — 2026-12-22
+- Animated wake sequence; An Bình corridor, room 04 and reception connected to original room/street.
+- Four in-world pickups, backpack, bandage use, context objective, one first-infected stealth encounter with condition damage and restart.
+- Grounded reception clue, original environment/actor prototypes and procedural step/door sounds; title and prior evidence unchanged.
+
 ## 0.1.3 — 2026-12-22
 - Grounded opening backstory: Minh’s stalled delivery, overheated truck, lodging receipt and illness, minimal non-spoiler epidemic headlines.
 - Nine optional evidence interactions, journal, first-read character thoughts, original small environment prop overlays.

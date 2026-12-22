@@ -39,6 +39,8 @@ func _install_input() -> void:
 	_map_action("pause_game", [KEY_ESCAPE], [JOY_BUTTON_START])
 	_map_action("preview_time", [KEY_T], [JOY_BUTTON_Y])
 	_map_action("journal", [KEY_J], [JOY_BUTTON_BACK])
+	_map_action("inventory", [KEY_I], [JOY_BUTTON_LEFT_SHOULDER])
+	_map_action("bandage", [KEY_Q], [JOY_BUTTON_RIGHT_STICK])
 
 func _map_action(action: StringName, keys: Array, buttons: Array, axis: float = 0.0) -> void:
 	if not InputMap.has_action(action):

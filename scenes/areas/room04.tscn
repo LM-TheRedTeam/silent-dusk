@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/area.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/interaction.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/lighting/glow.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/environment/lodging_room04.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/environment/lodging_pickups.png" id="pickup"]
+
+[sub_resource type="RectangleShape2D" id="Ground"]
+size = Vector2(960, 36)
+
+[sub_resource type="RectangleShape2D" id="Wall"]
+size = Vector2(30, 540)
+
+[node name="room04" type="Node2D"]
+script = ExtResource("1")
+area_id = &"room04"
+world_width = 960
+interior = true
+location_key = &"AREA_ROOM04"
+
+[node name="Art" type="Sprite2D" parent="."]
+texture = ExtResource("4")
+centered = false
+texture_filter = 1
+
+[node name="Ground" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 2
+[node name="Collision" type="CollisionShape2D" parent="Ground"]
+position = Vector2(480.0, 446)
+shape = SubResource("Ground")
+
+[node name="LeftBoundary" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 2
+[node name="Collision" type="CollisionShape2D" parent="LeftBoundary"]
+position = Vector2(0, 270)
+shape = SubResource("Wall")
+
+[node name="RightBoundary" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 2
+[node name="Collision" type="CollisionShape2D" parent="RightBoundary"]
+position = Vector2(960, 270)
+shape = SubResource("Wall")
+
+[node name="Spawns" type="Node2D" parent="."]
+[node name="start" type="Marker2D" parent="Spawns"]
+position = Vector2(185, 427)
+
+[node name="Interactions" type="Node2D" parent="."]
+[node name="Return" type="Marker2D" parent="Interactions"]
+position = Vector2(122, 427)
+script = ExtResource("2")
+prompt_key = &"BACK_CORRIDOR"
+target_area = &"corridor"
+target_spawn = &"from_04"
+
+[node name="Bandage04" type="Marker2D" parent="Interactions"]
+position = Vector2(671, 427)
+script = ExtResource("2")
+prompt_key = &"TAKE_BANDAGE"
+pickup_id = &"Bandage04"
+item_id = &"BANDAGE"
+
+[node name="PickupArt" type="Sprite2D" parent="Interactions/Bandage04"]
+position = Vector2(0, -124)
+texture = ExtResource("pickup")
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 32)
+texture_filter = 1
+z_index = 2
+
+[node name="Batteries04" type="Marker2D" parent="Interactions"]
+position = Vector2(746, 427)
+script = ExtResource("2")
+prompt_key = &"TAKE_BATTERY"
+pickup_id = &"Batteries04"
+item_id = &"BATTERY"
+
+[node name="PickupArt" type="Sprite2D" parent="Interactions/Batteries04"]
+position = Vector2(0, -125)
+texture = ExtResource("pickup")
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)
+texture_filter = 1
+z_index = 2
+
+[node name="Light0" type="PointLight2D" parent="."]
+position = Vector2(465, 180)
+color = Color(0.93, 0.61, 0.42, 1)
+energy = 0.8
+texture_scale = 2.2
+texture = ExtResource("3")
+

@@ -19,3 +19,6 @@ Palette evolves toward cinematic warm coral/amber against blue-violet shadows an
 
 ## 0.1.2 — main menu sunset
 Dedicated original AI-assisted cinematic key art (not an in-world tile or copied game asset): abandoned Vietnamese roadside, electric poles, motorbike, distant truck, puddle reflections and coral/amber sunset. Native 960×540 texture, nearest sampling, preserved teal/violet shadows for left-side menu readability. Minh uses the existing eight-frame walk atlas facing right, with a restrained warm tint, contact shadow and a slow looping crossing toward the sun. The backdrop drifts gently and pixel dust moves independently; no fake gameplay, no change to scene cameras. Menu art remains subject to art consistency and release rights review.
+
+## 0.1.4 An Bình
+Native-size prototype corridor, small rented room, reception: numbered doors, barred sunset-lit windows, chipped plaster, plastic stools, food dome, tiled floor, wear, reception sign; no westernized architecture or fixed base. Side-view original adult wake/Walker poses. Texture and sprite quality still below final commercial HD pixel standard; animation and atmosphere require further artist pass, avoid claiming final art.

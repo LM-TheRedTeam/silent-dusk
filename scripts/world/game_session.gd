@@ -3,7 +3,10 @@ extends Node2D
 
 const AREAS: Dictionary = {
 	&"rental_room": preload("res://scenes/areas/rental_room.tscn"),
-	&"street": preload("res://scenes/areas/street.tscn")
+	&"street": preload("res://scenes/areas/street.tscn"),
+	&"corridor": preload("res://scenes/areas/corridor.tscn"),
+	&"room04": preload("res://scenes/areas/room04.tscn"),
+	&"reception": preload("res://scenes/areas/reception.tscn")
 }
 
 @onready var area_host: Node2D = $AreaHost
@@ -18,19 +21,31 @@ var transitioning: bool = false
 var paused: bool = false
 var evidence: SDEvidenceLog = SDEvidenceLog.new()
 var voice: SDVoicePlayer = SDVoicePlayer.new()
+var inventory: SDLodgingInventory = SDLodgingInventory.new()
+var health: int = 100
+var dead: bool = false
+var wake: SDWakeSequence
+var waking: bool = false
+var walker: SDWalker
+var warned: bool = false
+var walker_memory: Dictionary = {}
+var foley: SDLodgingFoley = SDLodgingFoley.new()
 
 func _ready() -> void:
 	add_child(voice)
+	add_child(foley)
 	hud.resume_requested.connect(_toggle_pause)
+	hud.retry_requested.connect(func() -> void: get_tree().reload_current_scene())
 	hud.menu_requested.connect(func() -> void: get_tree().change_scene_to_file("res://scenes/main/main_menu.tscn"))
 	App.settings_changed.connect(_apply_atmosphere)
 	change_area_now(&"rental_room", &"start")
-	hud.set_intro()
-	voice.play_line(&"INTRO")
+	_begin_wake()
 
 func change_area_now(id: StringName, spawn: StringName) -> bool:
 	if not AREAS.has(id):
 		return false
+	if is_instance_valid(walker):
+		walker_memory = {"x": walker.position.x, "state": walker.state, "facing": walker.facing}
 	if is_instance_valid(area):
 		area_host.remove_child(area)
 		area.queue_free()
@@ -38,6 +53,20 @@ func change_area_now(id: StringName, spawn: StringName) -> bool:
 	area = packed.instantiate() as SDLocation
 	area_host.add_child(area)
 	current_area_id = id
+	walker = area.get_node_or_null("Walker") as SDWalker
+	if walker != null:
+		if not walker_memory.is_empty():
+			walker.position.x = float(walker_memory["x"])
+			walker.facing = int(walker_memory["facing"])
+			walker.state = SDWalker.State.IDLE if int(walker_memory["state"]) == SDWalker.State.IDLE else SDWalker.State.SEARCH
+		walker.struck.connect(_on_hit)
+		walker.spotted.connect(func() -> void: hud.flash_status(tr("DANGER_ALERT")))
+	for node: Node in area.get_node("Interactions").get_children():
+		var point: SDInteraction = node as SDInteraction
+		if point != null and not point.pickup_id.is_empty() and inventory.collected.has(point.pickup_id):
+			point.hide()
+	hud.status.text = ""
+	hud.goal.text = tr("GOAL_TRUCK") if id == &"street" else tr("GOAL_SEARCH")
 	player.global_position = area.spawn_point(spawn)
 	player.velocity = Vector2.ZERO
 	player.configure_camera(area.world_width)
@@ -56,13 +85,33 @@ func _process(_delta: float) -> void:
 	if not is_instance_valid(area):
 		return
 	hud.period.text = tr("STORY_DATE") + "  /  " + tr(lighting.period_key())
-	if paused or transitioning or hud.note_open or hud.journal.visible:
+	if paused or transitioning or waking or dead or hud.note_open or hud.journal.visible or hud.bag.visible:
 		hud.prompt.text = ""
 		return
 	var interaction: SDInteraction = area.nearest_interaction(player)
 	hud.prompt.text = tr("PROMPT") % tr(interaction.prompt_key) if interaction != null else ""
 
 func _unhandled_input(event: InputEvent) -> void:
+	if dead:
+		return
+	if waking:
+		if event.is_action_pressed("interact"):
+			_finish_wake()
+			get_viewport().set_input_as_handled()
+		return
+	if event.is_action_pressed("inventory") and not transitioning and not paused:
+		_toggle_bag()
+		get_viewport().set_input_as_handled()
+		return
+	if event.is_action_pressed("bandage") and not transitioning and not paused and not hud.note_open and not hud.journal.visible:
+		_use_bandage()
+		get_viewport().set_input_as_handled()
+		return
+	if hud.bag.visible:
+		if event.is_action_pressed("pause_game"):
+			_toggle_bag()
+			get_viewport().set_input_as_handled()
+		return
 	if event.is_action_pressed("journal") and not transitioning and not paused:
 		_toggle_journal()
 		get_viewport().set_input_as_handled()
@@ -92,7 +141,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func interact_nearby() -> void:
-	if paused or transitioning or hud.journal.visible:
+	if paused or transitioning or waking or dead or hud.journal.visible or hud.bag.visible:
 		return
 	if hud.note_open:
 		_close_note()
@@ -101,6 +150,11 @@ func interact_nearby() -> void:
 	if point == null:
 		return
 	player.play_interaction()
+	if not point.pickup_id.is_empty():
+		if inventory.collect(point.pickup_id, point.item_id):
+			point.hide()
+			hud.flash_status(tr("ITEM_TAKEN") % tr(point.item_id))
+		return
 	if point.is_door():
 		_travel(point.target_area, point.target_spawn)
 	elif not point.narrative_key.is_empty():
@@ -118,6 +172,8 @@ func _close_note() -> void:
 	player.input_enabled = true
 
 func _toggle_journal() -> void:
+	if hud.bag.visible:
+		hud.bag.hide()
 	if hud.note_open:
 		_close_note()
 	if hud.journal.visible:
@@ -132,6 +188,7 @@ func _toggle_journal() -> void:
 
 func _travel(destination: StringName, spawn: StringName) -> void:
 	voice.stop()
+	foley.open_door()
 	transitioning = true
 	player.input_enabled = false
 	var out: Tween = create_tween()
@@ -145,7 +202,7 @@ func _travel(destination: StringName, spawn: StringName) -> void:
 	player.input_enabled = true
 
 func _toggle_pause() -> void:
-	if transitioning:
+	if transitioning or waking or dead:
 		return
 	paused = not paused
 	player.input_enabled = not paused
@@ -156,6 +213,86 @@ func _toggle_pause() -> void:
 		player.sprite.play()
 	ambience.stream_paused = paused
 	voice.stream_paused = paused
+	foley.stream_paused = paused
 	lighting.advancing = not paused
 	weather.set_process(not paused)
 	hud.show_pause(paused)
+
+func _begin_wake() -> void:
+	waking = true
+	player.input_enabled = false
+	player.sprite.hide()
+	player.position = Vector2(425, 427)
+	player.camera.reset_smoothing()
+	wake = SDWakeSequence.new()
+	wake.position = Vector2(425, 369)
+	wake.z_index = 5
+	add_child(wake)
+	wake.animation_finished.connect(_finish_wake)
+	hud.flash_status(tr("WAKE_SKIP"))
+	hud.fade.color.a = 1.0
+	var fade_in: Tween = create_tween()
+	fade_in.tween_property(hud.fade, "color:a", 0.0, 0.65)
+
+func _finish_wake() -> void:
+	if not waking:
+		return
+	waking = false
+	if is_instance_valid(wake):
+		wake.queue_free()
+	player.sprite.show()
+	player.input_enabled = true
+	hud.status.text = ""
+	hud.set_intro()
+	voice.play_line(&"INTRO")
+
+func _physics_process(delta: float) -> void:
+	if paused or transitioning or waking or dead or hud.note_open or hud.bag.visible or hud.journal.visible:
+		return
+	foley.step(delta, absf(player.velocity.x), area.interior, Input.is_action_pressed("crouch"))
+	if not is_instance_valid(walker):
+		return
+	if not warned and absf(player.global_position.x-walker.global_position.x) < 390.0:
+		warned = true
+		hud.flash_status(tr("DANGER_HINT"))
+	walker.tick(delta, player, Input.is_action_pressed("crouch"))
+
+func _toggle_bag() -> void:
+	if hud.note_open:
+		_close_note()
+	if hud.journal.visible:
+		hud.journal.hide()
+	if hud.bag.visible:
+		hud.bag.hide()
+		hud.prompt.show()
+		player.input_enabled = true
+	else:
+		hud.show_bag(inventory)
+		hud.prompt.hide()
+		player.input_enabled = false
+
+func _use_bandage() -> void:
+	if health >= 100:
+		hud.flash_status(tr("NO_HEAL"))
+	elif inventory.consume(&"BANDAGE"):
+		health = mini(100, health + 25)
+		hud.update_health(health)
+		hud.flash_status(tr("HEALED"))
+	else:
+		hud.flash_status(tr("NO_BANDAGE"))
+	if hud.bag.visible:
+		hud.show_bag(inventory)
+
+func _on_hit() -> void:
+	if dead:
+		return
+	health = maxi(0, health - 25)
+	hud.update_health(health)
+	player.sprite.modulate = Color(1.0, 0.43, 0.43)
+	var hit: Tween = create_tween()
+	hit.tween_property(player.sprite, "modulate", Color.WHITE, 0.32)
+	if health == 0:
+		dead = true
+		player.input_enabled = false
+		player.set_physics_process(false)
+		hud.show_defeat()
