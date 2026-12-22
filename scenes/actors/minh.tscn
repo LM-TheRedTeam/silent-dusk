@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/lighting/flashlight.png" id="2"]
 
 [sub_resource type="RectangleShape2D" id="Body"]
-size = Vector2(35, 110)
+size = Vector2(42, 155)
 
 [node name="Minh" type="CharacterBody2D"]
 z_index = 5
@@ -13,11 +13,11 @@ collision_mask = 1
 script = ExtResource("1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -55)
+position = Vector2(0, -77.5)
 shape = SubResource("Body")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-position = Vector2(0, -58)
+position = Vector2(0, -104)
 texture_filter = 1
 
 [node name="Camera2D" type="Camera2D" parent="."]
@@ -27,7 +27,7 @@ position_smoothing_speed = 6.0
 limit_smoothed = true
 
 [node name="Flashlight" type="PointLight2D" parent="."]
-position = Vector2(12, -76)
+position = Vector2(12, -110)
 enabled = false
 color = Color(0.87, 0.91, 1, 1)
 energy = 0.95

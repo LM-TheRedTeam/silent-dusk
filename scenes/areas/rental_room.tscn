@@ -70,7 +70,7 @@ script = ExtResource("2")
 prompt_key = &"BACK_CORRIDOR"
 target_area = &"corridor"
 target_spawn = &"start"
-indicator_offset = Vector2(0, -141)
+indicator_offset = Vector2(0, -180)
 
 [node name="Phone" type="Marker2D" parent="Interactions"]
 position = Vector2(948, 427)

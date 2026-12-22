@@ -4,7 +4,7 @@ func _ready() -> void:
 	call_deferred("_capture")
 
 func _capture() -> void:
-	App.tutorial_path = "user://preview17_tutorials.cfg"
+	App.tutorial_path = "user://preview18_tutorials.cfg"
 	App.tutorial_seen.clear()
 	var menu: Control = (load("res://scenes/main/main_menu.tscn") as PackedScene).instantiate()
 	add_child(menu)
@@ -56,12 +56,23 @@ func _capture() -> void:
 	await RenderingServer.frame_post_draw
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(folder.path_join("lodging_corridor.png"))
+	scene.hud.tutorial_queue.clear()
+	scene.hud.tutorial_remaining = 0.0
+	for id: StringName in SDTutorialCatalog.IDS: App.tutorial_seen[id] = true
+	scene.walker.position.x = 1160
+	scene.walker.state = SDWalker.State.IDLE
+	scene.walker.facing = -1
+	scene.player.position.x = 940
+	scene.player.camera.reset_smoothing()
+	await RenderingServer.frame_post_draw
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(folder.path_join("character_scale.png"))
 	# Controlled rendering fixture: capture actual punch contact and fall animation.
 	scene.walker.position.x = 1040.0
 	scene.walker.facing = -1
 	scene.walker.state = SDWalker.State.ATTACK
 	scene.walker.state_time = 0.0
-	scene.player.position.x = 995.0
+	scene.player.position.x = 965.0
 	scene.player.facing = 1
 	scene.player.interacting = 0.0
 	scene.player.camera.reset_smoothing()
@@ -75,7 +86,7 @@ func _capture() -> void:
 	scene.walker.facing = -1
 	scene.walker.state = SDWalker.State.ATTACK
 	scene.walker.state_time = 0.0
-	scene.player.position.x = 995.0
+	scene.player.position.x = 965.0
 	scene.player.facing = 1
 	scene.player.hurt_timer = 0.0
 	scene.combat.recovery = 0.0
@@ -106,6 +117,30 @@ func _capture() -> void:
 	await get_tree().create_timer(0.5).timeout
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(folder.path_join("street.png"))
+	scene.player.position.x = 870
+	scene.player.camera.reset_smoothing()
+	await get_tree().create_timer(0.3).timeout
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(folder.path_join("survivor_lan.png"))
+	scene.player.position.x = 915
+	await get_tree().physics_frame
+	scene.interact_nearby()
+	await RenderingServer.frame_post_draw
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(folder.path_join("survivor_dialogue.png"))
+	scene.interact_nearby()
+	scene.player.position.x = 1610
+	scene.player.camera.reset_smoothing()
+	await get_tree().create_timer(0.3).timeout
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(folder.path_join("survivor_bay.png"))
+	scene.player.position.x = 2640
+	scene.walker.position.x = 2850
+	scene.walker.facing = -1
+	scene.player.camera.reset_smoothing()
+	await RenderingServer.frame_post_draw
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(folder.path_join("runner_hd.png"))
 	scene.player.position = Vector2(1375, 427)
 	scene.player.camera.reset_smoothing()
 	await get_tree().create_timer(0.35).timeout

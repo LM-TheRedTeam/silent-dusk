@@ -2,7 +2,7 @@ extends Node2D
 ## Decorative layer only: no input, gameplay state or menu navigation.
 
 const ART: Texture2D = preload("res://assets/ui/menu_sunset.webp")
-const ATLAS: Texture2D = preload("res://assets/characters/minh_atlas.png")
+const ATLAS: Texture2D = SDActorFrames.MINH
 const CYCLE: float = 11.0
 var elapsed: float = 3.6
 var walker: AnimatedSprite2D
@@ -19,16 +19,9 @@ func _ready() -> void:
 	walker = AnimatedSprite2D.new()
 	var frames: SpriteFrames = SpriteFrames.new()
 	frames.remove_animation(&"default")
-	frames.add_animation(&"walk")
-	frames.set_animation_loop(&"walk", true)
-	frames.set_animation_speed(&"walk", 8.8)
-	for i: int in range(8):
-		var frame_texture: AtlasTexture = AtlasTexture.new()
-		frame_texture.atlas = ATLAS
-		frame_texture.region = Rect2(i * 128, 128, 128, 128)
-		frames.add_frame(&"walk", frame_texture)
+	SDActorFrames.add(frames,ATLAS,&"walk",SDActorFrames.WALK,8.8,true)
 	walker.sprite_frames = frames
-	walker.scale = Vector2(0.89, 0.89)
+	walker.scale = Vector2(0.60, 0.60)
 	add_child(walker)
 	walker.play(&"walk")
 	_update_scene()
@@ -40,7 +33,7 @@ func _process(delta: float) -> void:
 func _update_scene() -> void:
 	var phase: float = fposmod(elapsed, CYCLE) / CYCLE
 	var fade: float = smoothstep(0.0, 0.13, phase) * (1.0 - smoothstep(0.86, 1.0, phase))
-	walker.position = Vector2(roundf(475.0 + 457.0 * phase), 404.0)
+	walker.position = Vector2(roundf(475.0 + 457.0 * phase), 393.0)
 	# Warm rim tint integrates the gameplay sprite into the gold-hour scene.
 	walker.modulate = Color(1.0, 0.80, 0.61, fade)
 	backdrop.position.x = roundf(480.0 + sin(elapsed * 0.12) * 8.0)
@@ -49,7 +42,7 @@ func _update_scene() -> void:
 func _draw() -> void:
 	if not is_instance_valid(walker):
 		return
-	var foot: Vector2 = walker.position + Vector2(0, 51)
+	var foot: Vector2 = walker.position + Vector2(0, 62.4)
 	var a: float = walker.modulate.a
 	draw_colored_polygon(PackedVector2Array([
 		foot + Vector2(-18, -1), foot + Vector2(9, -2),

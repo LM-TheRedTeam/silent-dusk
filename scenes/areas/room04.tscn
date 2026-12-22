@@ -60,7 +60,7 @@ script = ExtResource("2")
 prompt_key = &"BACK_CORRIDOR"
 target_area = &"corridor"
 target_spawn = &"from_04"
-indicator_offset = Vector2(0, -139)
+indicator_offset = Vector2(0, -180)
 
 [node name="Bandage04" type="Marker2D" parent="Interactions"]
 position = Vector2(671, 427)

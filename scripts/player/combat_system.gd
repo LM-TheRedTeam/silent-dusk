@@ -44,7 +44,7 @@ func tick(delta: float, player: MinhController, walker: SDWalker) -> bool:
 		resolved = true
 		if is_instance_valid(walker) and walker.state != SDWalker.State.DEAD:
 			var dx: float = walker.global_position.x-player.global_position.x
-			if absf(dx) <= (82.0 if action == Action.STRIKE else (62.0 if action == Action.PUNCH else 56.0)) and dx*player.facing >= 0.0 and walker._clear_path(player.global_position+Vector2(0,-76),walker.global_position+Vector2(0,-76)):
+			if absf(dx) <= (108.0 if action == Action.STRIKE else (86.0 if action == Action.PUNCH else 76.0)) and dx*player.facing >= 0.0 and walker._clear_path(player.global_position+Vector2(0,-110),walker.global_position+Vector2(0,-110)):
 				walker.receive_impact(40 if action == Action.STRIKE else (25 if action == Action.PUNCH else 0), player.facing, 42.0 if action == Action.STRIKE else (30.0 if action == Action.PUNCH else 72.0))
 				contact = true
 				last_contact = true

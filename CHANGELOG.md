@@ -1,4 +1,10 @@
 # Changelog
+## 0.1.8 — 2026-12-22 — Character identity & scale
+- Five distinct original HD character atlases; adult Minh with glasses, backpack, grounded feet and adjusted collision and melee reach. Six wake poses, updated menu walk, local hitstop and camera feedback.
+- Two optional survivors with separate bilingual dialogue and nonverbal voice cues.
+- First street segment rebuilt with detailed Vietnamese facades; rest unchanged.
+- 121/121 smoke checks and actual Godot previews. Sprite timing and commercial artwork remain prototype; no new chapter.
+
 ## 0.1.7 — 2026-12-22 — Survival & interaction UX
 - Context-sensitive world-space icons for doors, pickups and clues; highlights only the nearest actionable point.
 - Brief cinematic chapter title and bottom thought subtitles; ten one-time tutorial cards with persistent history, bilingual Guide from menu/pause.

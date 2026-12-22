@@ -1,4 +1,4 @@
-# PROGRESS — 0.1.7 / 22-12-2026
+# PROGRESS — 0.1.8 / 22-12-2026
 Current gate: **Phase 0 migration + first Phase 1 Visual Prototype delivered for review. Phase 1 not accepted yet.**
 | System | State | Evidence / limitation |
 |---|---|---|
@@ -15,7 +15,7 @@ Current gate: **Phase 0 migration + first Phase 1 Visual Prototype delivered for
 | Input | Partially Implemented | keyboard and mapped controller tested in code, no physical controller |
 | Windows .exe | Blocked | export attempted; Windows 4.8 stable templates missing in environment; PCK exported |
 | Combat, zombie, survival, save | Partially Implemented / Tested | 0.1.7 single-slot saves, local AI and survival; see latest section |
-| Steamworks/Steam Deck, NPC, truck, full quest, achievements | Not Started | Phase 2+; do not claim integration |
+| Steamworks/Steam Deck, truck, full quest, achievements | Not Started | Phase 2+; do not claim integration |
 | Performance | Not Started (target-hardware profiler) | compatibility render via Mesa llvmpipe successful, vsync not supported in virtual driver; no 60 FPS claim |
 
 ## QA
@@ -83,3 +83,10 @@ Current gate: **Phase 0 migration + first Phase 1 Visual Prototype delivered for
 - Implemented / Tested: street Runner with separate atlas, local perception and patrol, faster chase/strike and independent persistent state. No group AI, expanded world or new story.
 - QA: Godot 4.8 headless import and phase1_smoke **111/111 passed**. Actual Compatibility render captures. Windows/physical controller and target hardware performance still unverified.
 - Art: no full street replacement, pipe overlay and runner atlas remain prototype. Phase 1 approval not assumed, Prologue not yet 30-minute complete.
+
+## 0.1.8 — character identity & scale
+- Implemented / Tested: Minh 160px, upright adult proportion; separate Walker (151px hunched), Runner (157px), Lan (145px) and Bảy (146px) atlases; matching collision, melee reach, torch and ground contact. Wake poses updated. Menu uses updated walk art.
+- Implemented / Tested: two optional, independent survivor dialogues with nonverbal voice cues; fixed authored positions, no branching, roaming AI or NPC memory yet. Existing prologue story intact.
+- Partially implemented: HD facade texture covers first ~1,175px of 3,520px street; rest retained. Distinct pose drawings reused in animation sequences; full commercial frame-by-frame cleanup pending.
+- QA: 121/121 smoke checks, Godot 4.8 import and 21 real Compatibility screenshots; no script errors. Virtual Mesa llvmpipe; VSync unsupported and exit ObjectDB warnings. Windows performance and controller hardware not tested.
+- Next: art approval and remaining street texture, pose continuity/foot planting, richer NPC/AI only after visual gate.

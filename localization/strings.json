@@ -36,8 +36,8 @@
     "en": "Quit"
   },
   "PROTOTYPE": {
-    "vi": "BẢN THỬ NGHIỆM • 0.1.7",
-    "en": "PROTOTYPE • 0.1.7"
+    "vi": "BẢN THỬ NGHIỆM • 0.1.8",
+    "en": "PROTOTYPE • 0.1.8"
   },
   "SAVE_UNAVAILABLE": {
     "vi": "Lưu tiến độ sẽ được triển khai ở Phase 2.",
@@ -598,5 +598,29 @@
   "PIPE_BROKEN": {
     "vi": "Ống sắt đã hỏng.",
     "en": "Pipe broke."
+  },
+  "NPC_LAN": {
+    "vi": "Chị Lan",
+    "en": "Lan"
+  },
+  "NPC_BAY": {
+    "vi": "Chú Bảy",
+    "en": "Mr. Bay"
+  },
+  "TALK_LAN": {
+    "vi": "Nói chuyện với chị Lan",
+    "en": "Talk to Lan"
+  },
+  "TALK_BAY": {
+    "vi": "Nói chuyện với chú Bảy",
+    "en": "Talk to Mr. Bay"
+  },
+  "LAN_LINE": {
+    "vi": "Anh mới từ nhà trọ ra à? Đừng đi sát mấy cửa cuốn. Hồi chiều tôi nghe tiếng đập cửa ở phía cuối đường. Tôi chỉ đợi người nhà tới đón thôi.",
+    "en": "Did you just leave the lodging? Stay away from the shutters. I heard banging down the road this afternoon. I’m just waiting for my family to come get me."
+  },
+  "BAY_LINE": {
+    "vi": "Chú ở đây lâu rồi. Mấy bữa nay điện tắt, người ta cũng đi gần hết. Cậu có xe thì giữ cho kỹ. Đường phía trước chưa biết còn thông không.",
+    "en": "I’ve lived here a long time. The power went out days ago and almost everyone left. If you have a vehicle, look after it. No telling if the road ahead is still open."
   }
 }

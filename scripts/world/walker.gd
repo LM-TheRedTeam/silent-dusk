@@ -21,6 +21,7 @@ var knockback: float = 0.0
 var impact_audio: AudioStreamPlayer2D
 var step_audio: AudioStreamPlayer2D
 var step_clock: float = 0.0
+var impact_hold: float = 0.0
 const COVER_MASK: int = 4
 @export var runner: bool = false
 @export var patrol_min: float = 720.0
@@ -35,26 +36,12 @@ func _ready() -> void:
 	var shadow: Sprite2D = Sprite2D.new()
 	shadow.texture = preload("res://assets/lighting/contact_shadow.png")
 	shadow.position = Vector2(0, -1)
+	shadow.scale = Vector2(1.3, 1.0)
 	add_child(shadow)
 	actor = AnimatedSprite2D.new()
-	actor.position = Vector2(0, -58)
+	actor.position = Vector2(0, SDActorFrames.OFFSET)
 	actor.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	var frames: SpriteFrames = SpriteFrames.new()
-	frames.remove_animation(&"default")
-	var atlas: Texture2D = preload("res://assets/characters/runner_combat.png") if runner else preload("res://assets/characters/walker_combat.png")
-	for row: int in range(5):
-		var names: Array[StringName] = [&"walk", &"idle", &"attack", &"hurt", &"fall"]
-		var counts: Array[int] = [8, 4, 6, 4, 8]
-		var rates: Array[float] = [6.0, 2.5, 10.0, 12.0, 12.0]
-		var key: StringName = names[row]
-		frames.add_animation(key)
-		frames.set_animation_speed(key, rates[row])
-		frames.set_animation_loop(key, row < 2)
-		for i: int in range(counts[row]):
-			var cell: AtlasTexture = AtlasTexture.new()
-			cell.atlas = atlas
-			cell.region = Rect2(i * 128, row * 128, 128, 128)
-			frames.add_frame(key, cell)
+	var frames: SpriteFrames = SDActorFrames.infected_frames(runner)
 	actor.sprite_frames = frames
 	add_child(actor)
 	actor.play(&"idle")
@@ -94,7 +81,7 @@ func can_see(player: MinhController, crouched: bool) -> bool:
 		max_range += 45.0
 	if distance > max_range or (distance > 31.0 and signf(dx) != float(facing)):
 		return false
-	return _clear_path(global_position + Vector2(0, -94), player.global_position + Vector2(0, -48 if crouched else -86))
+	return _clear_path(global_position + Vector2(0, -125), player.global_position + Vector2(0, -58 if crouched else -125))
 
 func hear_noise(source: Vector2, radius: float) -> bool:
 	if state == State.DEAD:
@@ -132,11 +119,17 @@ func receive_impact(damage: int, direction: int, distance: float) -> void:
 	state_time = 0.0
 	state = State.DEAD if health <= 0 else State.STAGGER
 	actor.play(&"fall" if state == State.DEAD else &"hurt")
-	actor.speed_scale = 1.0
+	impact_hold = 0.055
+	actor.speed_scale = 0.0
+	actor.modulate = Color(1.18,0.85,0.76)
+	var flash: Tween = create_tween()
+	flash.tween_property(actor,"modulate",Color.WHITE,0.14)
 	groan.stop()
 	impact_audio.play()
 
 func restore_corpse() -> void:
+	impact_hold = 0.0
+	actor.speed_scale = 1.0
 	actor.flip_h = facing < 0
 	health = 0
 	state = State.DEAD
@@ -155,6 +148,9 @@ func _advance(target: float, speed: float, delta: float) -> bool:
 
 func tick(delta: float, player: MinhController, crouched: bool) -> void:
 	state_time += delta
+	if impact_hold > 0.0:
+		impact_hold = maxf(0.0,impact_hold-delta)
+		if impact_hold == 0.0: actor.speed_scale = 1.0
 	if state in [State.STAGGER, State.DEAD]:
 		var step: float = knockback * minf(1.0, delta*9.0)
 		position.x = clampf(position.x+step, patrol_min, patrol_max)
@@ -215,7 +211,7 @@ func tick(delta: float, player: MinhController, crouched: bool) -> void:
 			# Commit to the telegraph: a dodge during wind-up really avoids damage.
 			if state_time >= (0.24 if runner else 0.30) and not attack_hit:
 				attack_hit = true
-				if distance <= 48.0 and signf(player.global_position.x-global_position.x) == float(facing) and visible:
+				if distance <= 66.0 and signf(player.global_position.x-global_position.x) == float(facing) and visible:
 					struck.emit()
 			if state_time >= (0.60 if runner else 0.70):
 				cooldown = 0.55 if runner else 0.65

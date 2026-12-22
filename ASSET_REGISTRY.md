@@ -66,3 +66,16 @@ Original 0.1.5 atlases and background textures preserved, new atlases generated 
 ## 0.1.7 additions
 - assets/characters/runner_combat.png (1024×640), original procedural adult infected workwear/stride variant, 5 animation rows, source tools/polish_actors.py; prototype, commercial review pending.
 - scripts/world/interaction_indicator.gd and pipe_art.gd: original Godot-drawn icon/prop, no external assets.
+
+## 0.1.8 — original AI-assisted runtime art
+| Asset | Dimensions | Source / status |
+|---|---|---|
+| `assets/characters/minh_hd.webp` | 896×896 | AI-assisted original project art, packed via tools/pack_hd_actors.py; prototype, commercial/Steam AI review pending |
+| `assets/characters/minh_wake_hd.webp` | 896×448 | AI-assisted original project art, packed via tools/pack_hd_actors.py; prototype, commercial/Steam AI review pending |
+| `assets/characters/runner_hd.webp` | 896×672 | AI-assisted original project art, packed via tools/pack_hd_actors.py; prototype, commercial/Steam AI review pending |
+| `assets/characters/survivor_bay_hd.webp` | 896×224 | AI-assisted original project art, packed via tools/pack_hd_actors.py; prototype, commercial/Steam AI review pending |
+| `assets/characters/survivor_lan_hd.webp` | 896×224 | AI-assisted original project art, packed via tools/pack_hd_actors.py; prototype, commercial/Steam AI review pending |
+| `assets/characters/walker_hd.webp` | 896×672 | AI-assisted original project art, packed via tools/pack_hd_actors.py; prototype, commercial/Steam AI review pending |
+| `assets/environment/street_hd.webp` | 3520×540 | AI-assisted original project art, packed via tools/pack_hd_actors.py; prototype, commercial/Steam AI review pending |
+
+Source generated for Silent Dusk in this session, based on approved original concept; no game asset copied. Runtime files retained; source-generation sheets are not included in this commit. Preview JPEGs are actual Godot screenshots. Previous assets preserved.

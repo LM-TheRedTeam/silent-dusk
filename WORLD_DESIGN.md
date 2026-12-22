@@ -18,3 +18,6 @@ Room: actual contextual props and five inspectable records (phone memory, medici
 Room 02 exits to a 1600×540 corridor with return doors to room 02, room 04, and reception. Room 04 (960×540) contains medicine/batteries; reception (1280×540) contains the lodging receipt, cold meal under food dome, crackers and main street exit. Street returns to reception. One infected stands near the far corridor; crouching and moving quietly allows passing, noisy standing alerts it. No fixed shelter/base or re-spawned loot. All four pickups and the infected's last position/awareness are retained in session. Five linked areas overall, four accessible interiors. No additional street interior implemented.
 
 0.1.5 — An Bình corridor: low laundry cart near the closed storage shutter (x840), permits crouched concealment and attenuates sound; it is not a traversable new room or hard movement blocker. No additional location or main story beat added. Room 02 and corridor high-detail textures keep existing routes and evidence anchors.
+
+## 0.1.8 An Bình
+Hai tương tác tùy chọn ngoài phố: Lan và chú Bảy, mỗi người có sprite và thoại riêng, không mở chương mới và không tiết lộ H-32. Chưa có hậu quả/di chuyển NPC. Đoạn đầu phố được thay texture HD, giữ nguyên các điểm tương tác.

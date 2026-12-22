@@ -73,6 +73,8 @@ func _run() -> void:
 	check(not session.waking and session.player.input_enabled and session.player.sprite.visible, "Wake sequence hands control back")
 	check(session.player.is_on_floor(), "Character lands on collision floor")
 	check(session.player.sprite.sprite_frames.get_frame_count(&"walk") == 8 and session.player.sprite.sprite_frames.get_frame_count(&"run") == 8, "Animation frames initialized")
+	check((session.player.sprite.sprite_frames.get_frame_texture(&"idle",0) as AtlasTexture).atlas == SDActorFrames.MINH,"Minh uses unique HD atlas")
+	check((session.player.get_node("CollisionShape2D").shape as RectangleShape2D).size.y==155.0 and session.player.sprite.position.y==-104.0,"Adult collider and foot baseline match HD frame")
 	check(not session.weather.active, "Rain excluded from interior")
 	await _frames(3)
 	var med: SDInteraction = session.area.get_node("Interactions/Medicine")
@@ -370,6 +372,26 @@ func _run() -> void:
 	check(restored.walker.state==SDWalker.State.DEAD and not restored.walker.runner,"Corridor and street enemies have separate memories")
 	restored.change_area_now(&"street",&"start")
 	check(restored.walker.state==SDWalker.State.DEAD,"Runner corpse persists on return")
+	var lan: SDSurvivor = restored.area.get_node("Interactions/Lan") as SDSurvivor
+	var bay: SDSurvivor = restored.area.get_node("Interactions/Bay") as SDSurvivor
+	check(lan.identity!=bay.identity and lan.voice_profile!=bay.voice_profile,"Two unique survivor identities and voices")
+	check((lan.actor.sprite_frames.get_frame_texture(&"idle",0) as AtlasTexture).atlas != (bay.actor.sprite_frames.get_frame_texture(&"idle",0) as AtlasTexture).atlas,"Survivors have independent texture assets")
+	check((restored.walker.actor.sprite_frames.get_frame_texture(&"idle",0) as AtlasTexture).atlas==SDActorFrames.RUNNER,"Runner uses dedicated HD atlas")
+	check(restored.area.get_node("Architecture").texture.resource_path.ends_with("street_hd.webp"),"Street uses integrated HD facade texture")
+	restored.player.position.x = 950
+	restored.player.velocity = Vector2.ZERO
+	await _frames(2)
+	var evidence_before: int = restored.evidence.records.size()
+	restored.interact_nearby()
+	check(restored.hud.note_open and lan.talking and not restored.player.input_enabled,"Lan dialogue plays a talk pose and locks movement")
+	check(restored.voice.playing and restored.evidence.records.size()==evidence_before,"Dialogue has voice cue without fake journal entry")
+	restored.interact_nearby()
+	check(not lan.talking and not restored.hud.note_open and restored.player.input_enabled,"Closing dialogue restores NPC idle and movement")
+	restored.player.position.x = 1680
+	await _frames(2)
+	restored.interact_nearby()
+	check(bay.talking and restored.hud.note_title.text==tr("NPC_BAY"),"Bay has independent dialogue")
+	restored.interact_nearby()
 	restored.queue_free()
 	await get_tree().process_frame
 	session.ambience.stop()

@@ -60,7 +60,7 @@ script = ExtResource("2")
 prompt_key = &"BACK_CORRIDOR"
 target_area = &"corridor"
 target_spawn = &"from_reception"
-indicator_offset = Vector2(0, -139)
+indicator_offset = Vector2(0, -180)
 
 [node name="ReceiptDesk" type="Marker2D" parent="Interactions"]
 position = Vector2(490, 427)
@@ -101,7 +101,7 @@ script = ExtResource("2")
 prompt_key = &"DOOR_OUT"
 target_area = &"street"
 target_spawn = &"return_door"
-indicator_offset = Vector2(0, -139)
+indicator_offset = Vector2(0, -180)
 
 [node name="Light0" type="PointLight2D" parent="."]
 position = Vector2(858, 185)

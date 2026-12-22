@@ -10,3 +10,5 @@
 - Không lấy asset/code/music của game thương mại; tham chiếu đặc điểm nghệ thuật, không sao chép. Đăng ký asset, nguồn và giấy phép; AI asset cần kiểm định và khai báo Steam theo yêu cầu hiện hành lúc phát hành.
 - Mỗi phiên: audit → mục tiêu → implement → test → sửa → cập nhật docs / PROGRESS / CHANGELOG → commit có ý nghĩa. Ghi chính xác Implemented, Partially Implemented, Placeholder, Tested, Blocked, Not Started. Không tuyên bố build, Steamworks, hay 60 FPS nếu chưa kiểm chứng.
 - Không commit .godot, build nhị phân, thông tin bí mật hoặc save cá nhân. Giữ UID/import settings và test. Không xóa archive.
+
+- Mỗi NPC và zombie được đặt vào thế giới phải có art identity riêng (khuôn mặt, tóc, trang phục, dáng người, pose); tái dùng module code được, không dùng chung sprite rồi chỉ đổi màu. Kiểm tra chiều cao người với cửa/nội thất, chân và collider; gửi concept duyệt trước khi thay nhận diện chính.

@@ -1,9 +1,11 @@
 # SILENT DUSK
 **Hoàng Hôn Tĩnh Lặng** — *Survival has a price. Humanity has another.*
 
-Original Vietnamese post-apocalyptic side-scrolling survival horror. Commercial indie project targeting Windows and Steam, presently **0.1.7 Survival & UX Prototype**, not a finished game. Lead project: LM — The Red Team.
+Original Vietnamese post-apocalyptic side-scrolling survival horror. Commercial indie project targeting Windows and Steam, presently **0.1.8 Character & Art Prototype**, not a finished game. Lead project: LM — The Red Team.
 
 ![Actual Godot street preview](docs/previews/street.jpg)
+
+[Character scale](docs/previews/character_scale.jpg) · [Combat](docs/previews/combat_contact.jpg) · [Survivor dialogue](docs/previews/survivor_dialogue.jpg) · [Runner](docs/previews/runner_hd.jpg)
 
 ## Chạy trên PC
 1. Cài **Godot 4.8 stable** bản Standard (GDScript), từ https://godotengine.org/download/.
@@ -66,3 +68,6 @@ Voice preview: [Minh — deep nonverbal cue](audio/voice/cues/minh/cue_1.ogg). O
 ![Room render](docs/previews/room.jpg)
 
 Đồ họa chưa được chủ dự án duyệt, chưa đạt chuẩn thương mại cuối cùng. Có người nhiễm, né tránh và balo cơ bản; đã có cận chiến tay không cơ bản; chưa có vũ khí, xe tải, NPC hoặc lưu tiến độ gameplay; xem PROGRESS.md.
+
+## 0.1.8
+Minh, Walker, Runner, Lan và chú Bảy có atlas riêng. Hai người sống sót trên phố có tương tác hội thoại VI/EN và tiếng phản hồi riêng. Mới thay đoạn phố đầu; sprite/animation và art thương mại vẫn cần duyệt. QA: 121/121 smoke checks; actual Godot render (software GPU), chưa kiểm thử Windows EXE/hardware controller.

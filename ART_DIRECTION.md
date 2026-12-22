@@ -1,6 +1,6 @@
 # Art direction — HD pixel side view
 ## Khóa phong cách
-Không top-down, isometric, xoay camera, góc chiến đấu riêng, chibi hoặc hình khối giả sprite trong bản thương mại. Tỷ lệ trưởng thành; tóc đen, kính đen, jacket xanh rêu, quần tối và balo là silhouette bắt buộc của Minh. Tỉ lệ sprite Phase 1: ô 128×128, chiều cao hình 110–114px, một pixel asset = một pixel viewport ở 960×540. Căn bàn chân y=122; mặt đất y=428. Phóng theo nearest-neighbour, không trộn pixel density. Bản thử còn cần duyệt animation và nghệ thuật.
+Không top-down, isometric, xoay camera, góc chiến đấu riêng, chibi hoặc hình khối giả sprite trong bản thương mại. Tỷ lệ trưởng thành; tóc đen, kính đen, jacket xanh rêu, quần tối và balo là silhouette bắt buộc của Minh. Tỉ lệ sprite hiện hành 0.1.8: ô 224×224, Minh cao 160px, một pixel asset = một pixel viewport ở 960×540. Căn bàn chân y=216 trong atlas; mặt đất y≈428. Phóng theo nearest-neighbour, không trộn pixel density. Bản thử còn cần duyệt animation và nghệ thuật.
 
 ## Palette và texture
 Thử bảng tối xanh đen (#121d27), xanh rêu (#59634a), xi măng xanh xám (#68786c), gạch nâu (#996b57), ánh điện vàng (#c5ac78), đèn pin lạnh (#dce8ff). Độ tương phản có đọc silhouette; dấu thời gian, ẩm mốc, rỉ, kính, vải, tường/cửa cũ. Biển hiệu Việt có dấu. Ưu tiên cảnh điện ảnh, mất mát đời thường, không làm thành phố phương Tây đổi tên.
@@ -30,3 +30,9 @@ Native-size prototype corridor, small rented room, reception: numbered doors, ba
 
 ### 0.1.6
 Room 04 and reception have independent HD textures with matching aged plaster, faded teal walls, traditional Vietnamese tiles, signage, reception counter and covered meal. All four interiors retain the same navigation/interaction scale. Dynamic dust and modest light variation across the four rooms, not a substitute for real material lighting. Actor combat silhouettes are hand-authored procedural pixel poses; final animation cleanup, street/background matching, wake sequence and visual review remain open.
+
+## 0.1.8 — adult character standard
+- Minh 160px relative to 180–190px interior doors; Walker 151px hunched, Runner 157px leaning, Lan 145px, Bảy 146px hunched. Distinct body shape, clothing, face/hair and gait; not recolors of a shared sprite.
+- Each placed character needs independent art identity; reuse runtime controllers, not silhouettes. NPC dialogue poses and infected motions are authored separately. 16 Minh poses, 4 each other identity, 6 Minh wake poses; sequences reuse drawings; no claim of full commercial animation.
+- Native 224px cells, 216 foot baseline, nearest sampling; match collider and interaction anchors to scale; test against doors and furniture. AI-assisted prototype art, final consistency and release review pending.
+- Street first four facade section receives warm Vietnamese HD art, blending into the original strip; remaining architecture requires future pass.

@@ -5,8 +5,8 @@ const WALK_SPEED: float = 126.0
 const RUN_SPEED: float = 225.0
 const CROUCH_SPEED: float = 67.0
 const GRAVITY: float = 1250.0
-const FRAME_SIZE: Vector2i = Vector2i(128, 128)
-const ATLAS: Texture2D = preload("res://assets/characters/minh_combat.png")
+const STAND_HEIGHT: float = 155.0
+const CROUCH_HEIGHT: float = 118.0
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var camera: Camera2D = $Camera2D
@@ -20,24 +20,16 @@ var hurt_timer: float = 0.0
 var combat_pose: StringName = &""
 var dodge_timer: float = 0.0
 var pipe_swing: bool = false
+var impact_hold: float = 0.0
 var pipe_art: Node2D
 
 func _ready() -> void:
-	var frames: SpriteFrames = SpriteFrames.new()
-	frames.remove_animation("default")
-	_add_animation(frames, &"idle", 0, 4, 3.0, true)
-	_add_animation(frames, &"walk", 1, 8, 8.8, true)
-	_add_animation(frames, &"run", 2, 8, 13.0, true)
-	_add_animation(frames, &"crouch", 3, 6, 7.0, true)
-	_add_animation(frames, &"interact", 4, 4, 9.0, false)
-	_add_animation(frames, &"crouch_idle", 5, 4, 3.0, true)
-	_add_animation(frames, &"hurt", 6, 6, 13.0, false)
-	_add_animation(frames, &"punch", 7, 6, 10.0, false)
-	_add_animation(frames, &"push", 8, 6, 10.0, false)
-	_add_animation(frames, &"dodge", 9, 6, 12.0, false)
+	var frames: SpriteFrames = SDActorFrames.minh_frames()
+	$CollisionShape2D.shape = $CollisionShape2D.shape.duplicate()
 	var shadow: Sprite2D = Sprite2D.new()
 	shadow.texture = preload("res://assets/lighting/contact_shadow.png")
 	shadow.position = Vector2(0, -1)
+	shadow.scale = Vector2(1.30,1.0)
 	shadow.z_index = -1
 	add_child(shadow)
 	sprite.sprite_frames = frames
@@ -49,21 +41,17 @@ func _ready() -> void:
 	pipe_art.hide()
 	_refresh_torch()
 
-func _add_animation(frames: SpriteFrames, name: StringName, row: int, count: int, fps: float, loop: bool) -> void:
-	frames.add_animation(name)
-	frames.set_animation_speed(name, fps)
-	frames.set_animation_loop(name, loop)
-	for i: int in range(count):
-		var texture: AtlasTexture = AtlasTexture.new()
-		texture.atlas = ATLAS
-		texture.region = Rect2(i * FRAME_SIZE.x, row * FRAME_SIZE.y, FRAME_SIZE.x, FRAME_SIZE.y)
-		frames.add_frame(name, texture)
-
 func _physics_process(delta: float) -> void:
 	var direction: float = Input.get_axis("move_left", "move_right") if input_enabled else 0.0
 	var crouch: bool = input_enabled and Input.is_action_pressed("crouch")
+	var body: CollisionShape2D = $CollisionShape2D
+	var shape: RectangleShape2D = body.shape as RectangleShape2D
+	var height: float = CROUCH_HEIGHT if crouch else STAND_HEIGHT
+	shape.size = Vector2(42.0,height)
+	body.position.y = -height/2.0
 	var run: bool = input_enabled and Input.is_action_pressed("sprint") and not crouch
 	var speed: float = CROUCH_SPEED if crouch else (RUN_SPEED if run else WALK_SPEED)
+	impact_hold = maxf(0.0,impact_hold-delta)
 	interacting = maxf(0.0, interacting - delta)
 	hurt_timer = maxf(0.0, hurt_timer - delta)
 	dodge_timer = maxf(0.0, dodge_timer - delta)
@@ -96,10 +84,12 @@ func _physics_process(delta: float) -> void:
 	pipe_art.visible = pipe_swing and combat_pose == &"punch"
 	if pipe_art.visible:
 		var progress: float = clampf(float(sprite.frame)/5.0,0.0,1.0)
-		pipe_art.position = Vector2(float(facing)*(18.0+22.0*sin(PI*progress)),-80.0)
+		pipe_art.position = Vector2(float(facing)*(23.0+44.0*sin(PI*progress)),-112.0)
 		pipe_art.rotation = float(facing)*lerpf(-1.1,0.9,progress)
-		pipe_art.scale.x = float(facing)
+		pipe_art.scale = Vector2(1.35*float(facing),1.35)
 	sprite.speed_scale = clampf(absf(velocity.x) / speed, 0.45, 1.15) if sprite.animation in [&"walk", &"run", &"crouch"] else 1.0
+	if impact_hold > 0.0:
+		sprite.speed_scale = 0.0
 	look_ahead = lerpf(look_ahead, float(facing) * 65.0 if absf(velocity.x) > 12.0 else 0.0, minf(delta * 4.0, 1.0))
 	camera.offset.x = look_ahead
 

@@ -1,7 +1,7 @@
 class_name SDInteractionIndicator
 extends Node2D
 ## Small world-space pictogram; no light bloom, no constant markers across the map.
-enum Kind {DOOR, PICKUP, INSPECT}
+enum Kind {DOOR, PICKUP, INSPECT, TALK}
 var kind: Kind = Kind.INSPECT
 var focused: bool = false
 
@@ -36,6 +36,11 @@ func _draw() -> void:
 			draw_rect(Rect2(-6, 1, 12, 5), ink, false, 1.2)
 			draw_line(Vector2(0, -7), Vector2(0, 2), ink, 1.6)
 			draw_polyline(PackedVector2Array([Vector2(-3,-1),Vector2(0,2),Vector2(3,-1)]), ink, 1.6)
+		Kind.TALK:
+			draw_rect(Rect2(-7,-6,14,10),ink,false,1.4)
+			draw_polyline(PackedVector2Array([Vector2(-3,4),Vector2(-5,7),Vector2(0,4)]),ink,1.4)
+			for x: int in [-3,0,3]:
+				draw_circle(Vector2(x,-1),0.8,ink)
 		Kind.INSPECT:
 			draw_arc(Vector2(-2,-2), 4.5, 0, TAU, 16, ink, 1.6, false)
 			draw_line(Vector2(1.5,1.5), Vector2(6,6), ink, 1.8)

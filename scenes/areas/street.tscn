@@ -6,12 +6,14 @@
 [ext_resource type="Texture2D" path="res://assets/environment/sky.png" id="4"]
 [ext_resource type="Texture2D" path="res://assets/environment/far.png" id="5"]
 [ext_resource type="Texture2D" path="res://assets/environment/near.png" id="6"]
-[ext_resource type="Texture2D" path="res://assets/environment/street.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/environment/street_hd.webp" id="7"]
 [ext_resource type="Texture2D" path="res://assets/environment/foreground.png" id="8"]
 
 [ext_resource type="Texture2D" path="res://assets/environment/evidence_street.png" id="evidence"]
 
 [ext_resource type="Script" path="res://scripts/world/walker.gd" id="runner"]
+
+[ext_resource type="Script" path="res://scripts/world/survivor.gd" id="survivor"]
 
 [sub_resource type="RectangleShape2D" id="Ground"]
 size = Vector2(3520, 36)
@@ -108,7 +110,7 @@ script = ExtResource("2")
 prompt_key = &"DOOR_IN"
 target_area = &"reception"
 target_spawn = &"from_street"
-indicator_offset = Vector2(0, -139)
+indicator_offset = Vector2(0, -180)
 
 [node name="Notice" type="Marker2D" parent="Interactions"]
 position = Vector2(1180, 427)
@@ -184,21 +186,21 @@ position = Vector2(2992, 428)
 occluder = SubResource("PoleOccluder")
 
 [node name="SignLightGrocery" type="PointLight2D" parent="."]
-position = Vector2(155, 260)
+position = Vector2(155, 180)
 color = Color(1, 0.60, 0.24, 1)
 energy = 0.77
 texture_scale = 2.0
 texture = ExtResource("3")
 
 [node name="SignLightLodging" type="PointLight2D" parent="."]
-position = Vector2(456, 267)
+position = Vector2(456, 180)
 color = Color(0.37, 0.59, 1, 1)
 energy = 0.46
 texture_scale = 1.7
 texture = ExtResource("3")
 
 [node name="SignLightCafe" type="PointLight2D" parent="."]
-position = Vector2(738, 285)
+position = Vector2(738, 180)
 color = Color(1, 0.58, 0.26, 1)
 energy = 0.62
 texture_scale = 1.7
@@ -225,3 +227,24 @@ script = ExtResource("runner")
 runner = true
 patrol_min = 2500.0
 patrol_max = 3340.0
+
+
+[node name="Lan" type="Marker2D" parent="Interactions"]
+position = Vector2(950, 427)
+script = ExtResource("survivor")
+identity = &"lan"
+voice_profile = &"female_young"
+speaker_key = &"NPC_LAN"
+prompt_key = &"TALK_LAN"
+narrative_key = &"LAN_LINE"
+indicator_offset = Vector2(0, -162)
+
+[node name="Bay" type="Marker2D" parent="Interactions"]
+position = Vector2(1680, 427)
+script = ExtResource("survivor")
+identity = &"bay"
+voice_profile = &"male_older"
+speaker_key = &"NPC_BAY"
+prompt_key = &"TALK_BAY"
+narrative_key = &"BAY_LINE"
+indicator_offset = Vector2(0, -163)

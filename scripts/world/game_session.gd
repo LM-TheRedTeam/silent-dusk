@@ -27,6 +27,7 @@ var dead: bool = false
 var wake: SDWakeSequence
 var waking: bool = false
 var walker: SDWalker
+var active_survivor: SDSurvivor
 var warned: bool = false
 var walker_memory: Dictionary = {}
 var street_walker_memory: Dictionary = {}
@@ -209,6 +210,14 @@ func interact_nearby() -> void:
 	var point: SDInteraction = area.nearest_interaction(player)
 	if point == null:
 		return
+	if point is SDSurvivor:
+		active_survivor = point as SDSurvivor
+		active_survivor.begin_talk()
+		player.input_enabled = false
+		player.facing = 1 if point.global_position.x > player.global_position.x else -1
+		hud.show_note(point.narrative_key,active_survivor.speaker_key)
+		voice.play_profile(active_survivor.voice_profile,1)
+		return
 	player.play_interaction()
 	if not point.pickup_id.is_empty():
 		if inventory.collect(point.pickup_id, point.item_id):
@@ -232,6 +241,9 @@ func interact_nearby() -> void:
 			voice.play_line(point.thought_key)
 
 func _close_note() -> void:
+	if is_instance_valid(active_survivor):
+		active_survivor.end_talk()
+	active_survivor = null
 	voice.stop()
 	hud.close_note()
 	player.input_enabled = true
@@ -304,7 +316,7 @@ func _begin_wake() -> void:
 	player.position = Vector2(425, 427)
 	player.camera.reset_smoothing()
 	wake = SDWakeSequence.new()
-	wake.position = Vector2(425, 369)
+	wake.position = Vector2(425, 323)
 	wake.z_index = 5
 	add_child(wake)
 	wake.animation_finished.connect(_finish_wake)
@@ -349,10 +361,12 @@ func _physics_process(delta: float) -> void:
 		if inventory.pipe_durability == 0: hud.flash_status(tr("PIPE_BROKEN"))
 	hud.update_stamina(combat.stamina)
 	if hit_contact:
+		player.impact_hold = 0.055
 		if is_instance_valid(walker) and walker.state == SDWalker.State.DEAD:
 			hud.flash_status(tr("INFECTED_DOWN"))
 		# A tiny, short camera impulse, separate from locomotion camera smoothing.
-		player.camera.offset.y = 2.5
+		player.camera.offset.y = 3.5
+		player.camera.offset.x -= float(player.facing)*4.0
 		var shake: Tween = create_tween()
 		shake.tween_property(player.camera, "offset:y", 0.0, 0.12)
 	var crouched: bool = Input.is_action_pressed("crouch")

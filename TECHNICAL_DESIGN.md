@@ -34,3 +34,6 @@ SDCombat (RefCounted) maintains state, time, stamina, recovery and one contact p
 - SDInteraction owns a world-space SDInteractionIndicator; SDLocation selects nearby candidates and SDSession suppresses during modal/combat. SDTutorialCatalog uses translation keys, App persists seen IDs in tutorials.cfg independent of slot; SDHUD queues and SDTutorialGuide reuses catalog.
 - SDSurvival owns needs; SDLodgingInventory owns weights, items and pipe durability. SDCombat owns timed contact and stamina; SDSession coordinates damage/consumables.
 - SDSaveManager uses user://survival_slot.cfg schema 1, validated ConfigFile, staged rename and previous-file backup. Safe manual save only, no autosave or multi-slot yet. Separate enemy memory by area; no Steam integration.
+
+## 0.1.8 actor presentation
+ActorFrames centralizes atlas slicing and clip definitions, not art identity. Each actor has a separate texture. PlayerController uses taller standing/crouch shapes, adult-height torch and combat ray. Local visual hitstop and camera impulse do not stop survival clock. Survivor nodes are fixed optional interactables with separate localized note-style dialogue and voice cue; no NPC memory/consequences yet.
