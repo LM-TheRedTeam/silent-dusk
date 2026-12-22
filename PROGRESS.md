@@ -1,4 +1,4 @@
-# PROGRESS — 0.1.10 / 22-12-2026
+# PROGRESS — 0.2.0 / 22-12-2026
 Current gate: **Phase 0 migration + first Phase 1 Visual Prototype delivered for review. Phase 1 not accepted yet.**
 | System | State | Evidence / limitation |
 |---|---|---|
@@ -106,3 +106,12 @@ Current gate: **Phase 0 migration + first Phase 1 Visual Prototype delivered for
 - CPU layout proof from actual runtime scene and atlases, no live lighting/animation/weather/HUD. Graphical QA remains pending, not a commercial art pass.
 
 - Final QA: 143/143 headless checks passed, no final run warnings or errors. PCK export succeeded (8.2 MiB). Live render explicitly attempted and blocked by unavailable X11/Wayland; Windows EXE not tested.
+
+## 0.2.0 — street visual overhaul
+- Implemented: native 4693×720 full-width street texture. Preserve authored first four storefronts; repaint the six remaining facades with original AI-assisted HD pixel art, differentiated Vietnamese signs and local prop detail. Original v0.1.10 textures retained. Pack calibrated to current ground plane and static anchors.
+- Implemented: independent cinematic dusk sky 2172×720 and near rooftops/tropical vegetation 2600×720; old far silhouette subdued. Near parallax 0.4 and sky 0.08, no camera zoom changes.
+- Implemented: 60 deterministic world-space rain ripple points over road band, draw short pulses when rain enabled; pause and settings integrated. Puddle reflections are baked art, not real-time reflections. Props remain painted scenery, no new collision or enterable rooms.
+- Keep Minh 160px and distinct NPC/zombie atlases, existing interactions, map coordinates, save schema and story intact.
+- CPU proof captures of five locations from actual runtime scene and assets. Not gameplay renders; lighting, weather, animation and target PC performance require graphical QA. Commercial art and license/AI disclosure review pending.
+
+- Final QA: 150/150 headless checks passed. PCK export successful (14.4 MiB); no Windows EXE. Graphical render attempted, unable to open display.

@@ -1,9 +1,11 @@
 # SILENT DUSK
 **Hoàng Hôn Tĩnh Lặng** — *Survival has a price. Humanity has another.*
 
-Original Vietnamese post-apocalyptic side-scrolling survival horror. Commercial indie project targeting Windows and Steam, presently **0.1.10 Unified World Scale Prototype**, not a finished game. Lead project: LM — The Red Team.
+Original Vietnamese post-apocalyptic side-scrolling survival horror. Commercial indie project targeting Windows and Steam, presently **0.2.0 Visual Overhaul Prototype**, not a finished game. Lead project: LM — The Red Team.
 
-![0.1.10 CPU layout proof — An Bình](docs/previews/native_0110_street.jpg)
+![0.2.0 CPU layout proof — Kho vật tư](docs/previews/visual_020_runner.jpg)
+
+**0.2.0 — ảnh kiểm tra bố cục từ asset runtime:** [Nhà trọ](docs/previews/visual_020_street.jpg) · [Nhà nghỉ Lê Minh](docs/previews/visual_020_motel.jpg) · [Hiệu thuốc](docs/previews/visual_020_pharmacy.jpg) · [Kho vật tư](docs/previews/visual_020_runner.jpg) · [Khu sơ tán](docs/previews/visual_020_evacuation.jpg). Không phải screenshot gameplay; chưa có ánh sáng động, HUD và thời tiết.
 
 **0.1.10:** [Tỷ lệ phố An Bình](docs/previews/native_0110_street.jpg) · [Tỷ lệ Runner tại kho vật tư](docs/previews/native_0110_runner.jpg). Đây là ảnh kiểm tra bố cục CPU từ scene/asset thật, không phải screenshot gameplay.
 
@@ -89,3 +91,11 @@ QA 0.1.9: **138/138** headless checks, PCK export successful; no new graphical s
 - Công cụ ảnh kiểm tra: `godot --headless --path . --script tools/proof_world_scale.gd` (SD_PREVIEW_DIR tùy chọn). Hình ảnh chưa có ánh sáng động, thời tiết hay HUD; cần Godot graphical render để duyệt.
 
 QA 0.1.10: **143/143** headless checks passed; PCK export successful. Live render blocked by unavailable X11/Wayland.
+
+## 0.2.0 — Visual Overhaul
+- Hoàn thiện dải mặt tiền phố hiện tại từ tạp hóa đến khu sơ tán bằng art HD đồng bộ, giữ phần đầu đã duyệt; sáu công trình sau được vẽ mới. Kiến trúc, xe máy/xe đạp, xe bánh mì, ghế nhựa, thùng hàng, cây và các bảng hiệu riêng. Mặt tiền chỉ là cảnh quan, không tạo nội thất hoặc va chạm mới.
+- Texture kiến trúc 4693×720 native, bầu trời và dãy nhà mái ngói/cây xa độc lập với parallax. Mặt đường phản chiếu được vẽ trong texture, thêm gợn mưa world-space khi bật mưa (độc lập với camera).
+- Không đổi chiều cao 160px, camera 1:1, tọa độ cửa/NPC/giấy tờ, collision hay save. Full release art/animation và graphical QA chưa hoàn tất.
+- Tool ghép texture: `godot --headless --path . --script tools/pack_street_v20.gd -- MID.png END.png SKY.png NEAR.png` (bốn asset AI-assisted gốc được tạo cho dự án, xem ASSET_REGISTRY).
+
+QA 0.2.0: **150/150** headless checks passed; PCK export successful (14.4 MiB). Live graphical render unavailable; Windows EXE not built.

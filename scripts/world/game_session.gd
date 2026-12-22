@@ -109,6 +109,10 @@ func _apply_atmosphere() -> void:
 	weather.active = App.rain_enabled and is_instance_valid(area) and not area.interior
 	if is_instance_valid(area):
 		ambience.set_exterior(not area.interior)
+		var street_fx: SDStreetAtmosphere = area.get_node_or_null("StreetAtmosphere") as SDStreetAtmosphere
+		if street_fx != null:
+			street_fx.set_rain_enabled(weather.active)
+			street_fx.set_process(not paused)
 
 func _process(delta: float) -> void:
 	if not is_instance_valid(area):
@@ -313,6 +317,9 @@ func _toggle_pause() -> void:
 			walker.actor.play()
 	lighting.advancing = not paused
 	weather.set_process(not paused)
+	var street_fx: SDStreetAtmosphere = area.get_node_or_null("StreetAtmosphere") as SDStreetAtmosphere
+	if street_fx != null:
+		street_fx.set_process(not paused)
 	hud.show_pause(paused)
 
 func _begin_wake() -> void:

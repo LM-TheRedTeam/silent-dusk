@@ -1,4 +1,10 @@
 # Changelog
+## 0.2.0 — 2026-12-22 — Visual Overhaul
+- Repaint remaining six street facades with original HD pixel art and individually authored Vietnamese signs/props, keeping first four. Full native-sized architecture texture.
+- New cinematic sky and detailed distant neighborhood layer, rain ripples anchored to the wet road.
+- Preserved 160px native Minh, 1:1 camera, collision, entrance/quest/NPC coordinates and save compatibility.
+- CPU layout proofs; no live gameplay screenshot or claim of final commercial art.
+
 ## 0.1.10 — 2026-12-22 — Unified world scale
 - Native 160px Minh everywhere, NPC and infected maintain their individual sizes; removed per-area scale override.
 - Enlarge street uniformly 4/3 and all related anchors/collision/lighting; camera 1:1 with adjusted framing.

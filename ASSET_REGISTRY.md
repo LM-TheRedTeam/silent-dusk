@@ -87,3 +87,12 @@ Source generated for Silent Dusk in this session, based on approved original con
 
 ## 0.1.10
 Không thêm texture mới: scene sử dụng lại street_calibrated.webp và evidence_street_calibrated.webp ở transform 4/3. Ảnh CPU `docs/previews/native_0110_*.jpg` được sinh từ scene/atlas thật bằng `tools/proof_world_scale.gd`, không phải live gameplay.
+
+## 0.2.0 original AI-assisted assets
+| Runtime asset | Size | Source and status |
+|---|---|---|
+| environment/street_visual_v20.webp | 4693×720 | First four original project facades from street_calibrated.webp, plus two original AI-assisted generated plates (mid: exec-41e17ca5-746e-4a88-b827-6582733f3361.png; end: exec-4fba2308-33c8-4617-9e92-e660e85ba3d3.png). Packed from source with tools/pack_street_v20.gd. |
+| environment/sky_visual_v20.webp | 2172×720 | Original dusk sky: exec-a0acfc8a-4345-4800-a2af-df552175d288.png. |
+| environment/near_visual_v20.webp | 2600×720 | Original distant Vietnamese rooftops and vegetation: exec-44c25c4b-b70d-4cdc-95e1-b393e07b629d.png. |
+| scripts/world/street_atmosphere.gd | procedural draw | Original world-space rain ripple render, no third-party images. |
+Source generations created in this session from project-owned references; original source sheets remain separate from runtime Git tree. No copied commercial game assets. Prototype, art quality and rights/Steam AI disclosure review pending. Proof JPGs visual_020_*.jpg are CPU geometry composites, not gameplay screenshots.

@@ -11,6 +11,9 @@ func _initialize() -> void:
 	proof(street,start.x,lan.position.x,"survivor_lan_hd.webp",folder.path_join("native_street.png"))
 	var runner: Node2D = street.get_node("Walker")
 	proof(street,runner.position.x-210.0,runner.position.x,"runner_hd.webp",folder.path_join("native_runner.png"))
+	proof(street,1820.0,2240.0,"survivor_bay_hd.webp",folder.path_join("native_motel.png"))
+	proof(street,2736.0,2240.0,"survivor_bay_hd.webp",folder.path_join("native_pharmacy.png"))
+	proof(street,4260.0,runner.position.x,"runner_hd.webp",folder.path_join("native_evacuation.png"))
 	street.free()
 	print("Native-scale CPU art proofs: ",folder)
 	quit()
@@ -39,6 +42,12 @@ func proof(street: SDLocation, player_x: float, other_x: float, atlas: String, o
 func layer(frame: Image, sprite: Sprite2D, camera_origin: Vector2) -> void:
 	var im: Image = image_for(sprite.texture.resource_path)
 	im.resize(roundi(im.get_width()*sprite.scale.x),roundi(im.get_height()*sprite.scale.y),Image.INTERPOLATE_NEAREST)
+	if sprite.modulate.a < 1.0:
+		for y: int in range(im.get_height()):
+			for x: int in range(im.get_width()):
+				var c: Color=im.get_pixel(x,y)
+				c.a *= sprite.modulate.a
+				im.set_pixel(x,y,c)
 	var dst: Vector2i = Vector2i((sprite.position-camera_origin).round())
 	var intersect: Rect2i = Rect2i(dst,im.get_size()).intersection(Rect2i(Vector2i.ZERO,frame.get_size()))
 	if intersect.has_area():

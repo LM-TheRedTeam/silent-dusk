@@ -233,6 +233,25 @@ func _run() -> void:
 	check(session.current_area_id == &"street" and not session.transitioning, "Reception exits onto street")
 	check(session.player.camera.limit_right == 4693, "Street camera bounds")
 	check(session.weather.active == bool(app.get("rain_enabled")), "Outdoor rain honors setting")
+	var street_fx: SDStreetAtmosphere=session.area.get_node("StreetAtmosphere") as SDStreetAtmosphere
+	check(street_fx.positions.size()==60 and street_fx.active==session.weather.active,"World-space street rain ripples honor rain setting")
+	var old_rain: bool=App.rain_enabled
+	App.rain_enabled=false
+	session._apply_atmosphere()
+	check(not street_fx.active and not session.weather.active,"Rain toggle disables ripples and screen rain together")
+	App.rain_enabled=true
+	session._apply_atmosphere()
+	check(street_fx.active and street_fx.positions[0].y>=446.0 and street_fx.positions[0].y<=473.0,"Ripple locations remain on road below ground")
+	session._toggle_pause()
+	check(not street_fx.is_processing(),"Street atmosphere pauses with game")
+	session._toggle_pause()
+	check(street_fx.is_processing(),"Street atmosphere resumes with game")
+	App.rain_enabled=old_rain
+	session._apply_atmosphere()
+	check((session.area.get_node("Sky/Art") as Sprite2D).texture.resource_path.ends_with("sky_visual_v20.webp"),"Outdoor sky uses detailed separate parallax texture")
+	var near_layer: Parallax2D=session.area.get_node("Near")
+	var near_art: Sprite2D=near_layer.get_node("Art")
+	check(near_art.texture.resource_path.ends_with("near_visual_v20.webp") and near_art.texture.get_width()>=960+(session.area.world_width-960)*near_layer.scroll_scale.x,"Detailed near layer covers entire street camera traversal")
 	session.player.position = session.area.get_node("Interactions/EarlyPaper").position
 	await _frames(2)
 	session.interact_nearby()
@@ -379,7 +398,7 @@ func _run() -> void:
 	check(lan.identity!=bay.identity and lan.voice_profile!=bay.voice_profile,"Two unique survivor identities and voices")
 	check((lan.actor.sprite_frames.get_frame_texture(&"idle",0) as AtlasTexture).atlas != (bay.actor.sprite_frames.get_frame_texture(&"idle",0) as AtlasTexture).atlas,"Survivors have independent texture assets")
 	check((restored.walker.actor.sprite_frames.get_frame_texture(&"idle",0) as AtlasTexture).atlas==SDActorFrames.RUNNER,"Runner uses dedicated HD atlas")
-	check(restored.area.get_node("Architecture").texture.resource_path.ends_with("street_calibrated.webp"),"Street uses integrated HD facade texture")
+	check(restored.area.get_node("Architecture").texture.resource_path.ends_with("street_visual_v20.webp"),"Street uses integrated HD facade texture")
 	restored.player.position.x = lan.position.x
 	restored.player.velocity = Vector2.ZERO
 	await _frames(2)
@@ -404,7 +423,7 @@ func _run() -> void:
 	check(is_equal_approx(lan.indicator.position.y,lan.indicator_offset.y) and lan.indicator.scale==Vector2.ONE,"NPC icon follows head without shrinking icon")
 	check(restored.player.camera.zoom==Vector2.ONE and restored.player.camera.limit_top==-64,"Street camera reframes without zooming characters")
 	var architecture: Sprite2D=restored.area.get_node("Architecture")
-	check(architecture.scale.is_equal_approx(Vector2.ONE*4.0/3.0) and is_equal_approx(architecture.position.y+427.0*architecture.scale.y,427.0),"Facade enlarged uniformly around ground baseline")
+	check(architecture.scale==Vector2.ONE and architecture.texture.get_size()==Vector2(4693,720) and is_equal_approx(architecture.position.y+427.0*4.0/3.0,427.0),"Native HD facade maintains enlarged world grid and ground baseline")
 	check(is_equal_approx(lan.position.x,950.0*4.0/3.0) and is_equal_approx(restored.area.get_node("Interactions/Lodging").position.x,489.0*4.0/3.0),"NPC and door anchors follow enlarged architecture")
 	restored.player.position.x=lan.position.x+80.0
 	check(restored.area.nearest_interaction(restored.player)==null,"Exterior interaction uses same indoor maximum reach")

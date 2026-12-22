@@ -27,3 +27,6 @@ Phố An Bình dùng actor_scale 0.75. Chân mặt đường, vị trí cửa, d
 
 ## 0.1.10
 Quy chuẩn 1:1 thay thế quy tắc 0.1.9. Phố rộng ~4693px; các landmark x cũ nhân 4/3, mặt đất y427 không thay đổi. Cửa, NPC, giấy tờ, ánh sáng và patrol theo kiến trúc. Save cũ migrate tọa độ phố. Không đổi lộ trình hoặc thêm khu vực.
+
+## 0.2.0
+Repaint only the existing An Bình street at coordinates of layout 2; no new playable area. Hotel, rice shop, pharmacy, electrical shop, material warehouse and evacuation center have unique signs and everyday props; remain exteriors. Existing Lan/Bảy, Runner, evidence and lodging door stay at their positions. Old facade textures preserved.

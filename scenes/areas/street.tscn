@@ -3,10 +3,10 @@
 [ext_resource type="Script" path="res://scripts/world/area.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world/interaction.gd" id="2"]
 [ext_resource type="Texture2D" path="res://assets/lighting/glow.png" id="3"]
-[ext_resource type="Texture2D" path="res://assets/environment/sky.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/environment/sky_visual_v20.webp" id="4"]
 [ext_resource type="Texture2D" path="res://assets/environment/far.png" id="5"]
-[ext_resource type="Texture2D" path="res://assets/environment/near.png" id="6"]
-[ext_resource type="Texture2D" path="res://assets/environment/street_calibrated.webp" id="7"]
+[ext_resource type="Texture2D" path="res://assets/environment/near_visual_v20.webp" id="6"]
+[ext_resource type="Texture2D" path="res://assets/environment/street_visual_v20.webp" id="7"]
 [ext_resource type="Texture2D" path="res://assets/environment/foreground.png" id="8"]
 
 [ext_resource type="Texture2D" path="res://assets/environment/evidence_street_calibrated.webp" id="evidence"]
@@ -14,6 +14,8 @@
 [ext_resource type="Script" path="res://scripts/world/walker.gd" id="runner"]
 
 [ext_resource type="Script" path="res://scripts/world/survivor.gd" id="survivor"]
+
+[ext_resource type="Script" path="res://scripts/world/street_atmosphere.gd" id="atmosphere"]
 
 [sub_resource type="RectangleShape2D" id="Ground"]
 size = Vector2(4693.333333, 48)
@@ -38,7 +40,6 @@ z_index = -30
 
 [node name="Art" type="Sprite2D" parent="Sky"]
 position = Vector2(0, -142.333333)
-scale = Vector2(1.333333, 1.333333)
 texture = ExtResource("4")
 centered = false
 texture_filter = 1
@@ -48,6 +49,7 @@ scroll_scale = Vector2(0.2, 0)
 z_index = -20
 
 [node name="Art" type="Sprite2D" parent="Far"]
+modulate = Color(1, 1, 1, 0.35)
 position = Vector2(0, -142.333333)
 scale = Vector2(1.333333, 1.333333)
 texture = ExtResource("5")
@@ -55,19 +57,17 @@ centered = false
 texture_filter = 1
 
 [node name="Near" type="Parallax2D" parent="."]
-scroll_scale = Vector2(0.54, 0)
+scroll_scale = Vector2(0.4, 0)
 z_index = -10
 
 [node name="Art" type="Sprite2D" parent="Near"]
 position = Vector2(0, -142.333333)
-scale = Vector2(1.333333, 1.333333)
 texture = ExtResource("6")
 centered = false
 texture_filter = 1
 
 [node name="Architecture" type="Sprite2D" parent="."]
 position = Vector2(0, -142.333333)
-scale = Vector2(1.333333, 1.333333)
 texture = ExtResource("7")
 centered = false
 texture_filter = 1
@@ -88,6 +88,10 @@ texture = ExtResource("evidence")
 centered = false
 texture_filter = 1
 z_index = 1
+
+[node name="StreetAtmosphere" type="Node2D" parent="."]
+z_index = 2
+script = ExtResource("atmosphere")
 
 [node name="Ground" type="StaticBody2D" parent="."]
 collision_layer = 1

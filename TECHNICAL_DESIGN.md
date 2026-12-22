@@ -43,3 +43,6 @@ SDLocation.actor_scale configures the player, infected and survivor art on each 
 
 ## 0.1.10 — common world unit
 SDLocation.ACTOR_SCALE = 1.0 replaces exported scale. Camera zoom is reset to Vector2.ONE per area, top from SDLocation.camera_top. Street width 4693 world px; every street landmark x uses old x*4/3, y remains 427 at foot level, other art/light positions expand about that ground. Static floor/boundary shapes and patrol intervals were resized, actor roots unscaled. Save layout marker 2 migrates old player street x and street infected x/last_known once, even when player saves indoors; indoor positions untouched. Read and restore are idempotent; write records layout 2; historical saves are not rewritten on read.
+
+## 0.2.0 environment
+tools/pack_street_v20.gd packs first strip and two generated plates through piecewise x/y placement to existing native street coordinates (floor y427), plus independent sky and near layers. Architecture Sprite2D now scale 1 and image 4693×720; other scene anchors unchanged. New SDStreetAtmosphere is a road-only Node2D with seeded positions and bounded short arc drawing, not physics entities. Session propagates rain settings and pause state. Existing camera, character sizes, save layout 2 and collision coordinates unchanged.
