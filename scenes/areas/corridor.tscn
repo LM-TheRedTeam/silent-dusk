@@ -3,9 +3,18 @@
 [ext_resource type="Script" path="res://scripts/world/area.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world/interaction.gd" id="2"]
 [ext_resource type="Texture2D" path="res://assets/lighting/glow.png" id="3"]
-[ext_resource type="Texture2D" path="res://assets/environment/lodging_corridor.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/environment/lodging_corridor_hd.webp" id="4"]
 [ext_resource type="Texture2D" path="res://assets/environment/lodging_pickups.png" id="pickup"]
 [ext_resource type="Script" path="res://scripts/world/walker.gd" id="walker"]
+
+[ext_resource type="Texture2D" path="res://assets/environment/lodging_cart.png" id="cart"]
+[ext_resource type="Script" path="res://scripts/world/lodging_atmosphere.gd" id="atmo"]
+
+[sub_resource type="RectangleShape2D" id="Cover"]
+size = Vector2(70, 80)
+
+[sub_resource type="OccluderPolygon2D" id="CoverShadow"]
+polygon = PackedVector2Array(-35, -40, 35, -40, 35, 40, -35, 40)
 
 [sub_resource type="RectangleShape2D" id="Ground"]
 size = Vector2(1600, 36)
@@ -81,14 +90,14 @@ target_spawn = &"start"
 [node name="Light0" type="PointLight2D" parent="."]
 position = Vector2(402, 200)
 color = Color(1, 0.67, 0.43, 1)
-energy = 0.65
+energy = 0.38
 texture_scale = 2.0
 texture = ExtResource("3")
 
 [node name="Light1" type="PointLight2D" parent="."]
 position = Vector2(1140, 180)
 color = Color(1, 0.62, 0.38, 1)
-energy = 0.7
+energy = 0.42
 texture_scale = 2.4
 texture = ExtResource("3")
 
@@ -96,3 +105,24 @@ texture = ExtResource("3")
 position = Vector2(1030, 427)
 z_index = 4
 script = ExtResource("walker")
+
+[node name="Atmosphere" type="Node2D" parent="."]
+script = ExtResource("atmo")
+z_index = 2
+
+[node name="LaundryCart" type="StaticBody2D" parent="."]
+position = Vector2(840, 388)
+collision_layer = 4
+collision_mask = 0
+z_index = 8
+
+[node name="Sprite" type="Sprite2D" parent="LaundryCart"]
+position = Vector2(0, -8)
+texture = ExtResource("cart")
+texture_filter = 1
+
+[node name="SightCover" type="CollisionShape2D" parent="LaundryCart"]
+shape = SubResource("Cover")
+
+[node name="Shadow" type="LightOccluder2D" parent="LaundryCart"]
+occluder = SubResource("CoverShadow")

@@ -36,8 +36,8 @@
     "en": "Quit"
   },
   "PROTOTYPE": {
-    "vi": "BẢN THỬ NGHIỆM • 0.1.4",
-    "en": "PROTOTYPE • 0.1.4"
+    "vi": "BẢN THỬ NGHIỆM • 0.1.5",
+    "en": "PROTOTYPE • 0.1.5"
   },
   "SAVE_UNAVAILABLE": {
     "vi": "Lưu tiến độ sẽ được triển khai ở Phase 2.",
@@ -376,12 +376,12 @@
     "en": "Find the truck"
   },
   "DANGER_HINT": {
-    "vi": "Có người ở phía trước… Đi khom (C / B) để tránh gây tiếng động.",
-    "en": "Someone is ahead… Crouch (C / B) and stay quiet."
+    "vi": "Có người ở phía trước… Đi khom (C / B), tận dụng vật cản.",
+    "en": "Someone is ahead… Crouch (C / B) and use cover."
   },
   "DANGER_ALERT": {
-    "vi": "Nó nghe thấy mình rồi!",
-    "en": "It heard me!"
+    "vi": "Nó phát hiện mình rồi!",
+    "en": "It spotted me!"
   },
   "DANGER_SAFE": {
     "vi": "Đã thoát khỏi tầm truy đuổi.",

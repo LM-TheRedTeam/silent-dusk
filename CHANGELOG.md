@@ -1,4 +1,10 @@
 # Changelog
+## 0.1.5 — 2026-12-22 — Visual & AI Overhaul
+- Unique HD textures for Room 02/corridor; original furniture, clues and doors remain in place. Warm sunset, aged materials, window dust, contact shadows and a foreground cart.
+- Seven Minh animation states, speed-aware transition phase, crouch breathing and hurt pose; three infected animation rows including wind-up/attack.
+- Local raycast sight, directional torch, sound events with cover attenuation, patrol, investigate, pursue last known location, search and telegraphed attacks.
+- No new story/locations; art/animations and additional AI types remain in production.
+
 ## 0.1.4 — 2026-12-22
 - Animated wake sequence; An Bình corridor, room 04 and reception connected to original room/street.
 - Four in-world pickups, backpack, bandage use, context objective, one first-infected stealth encounter with condition damage and restart.

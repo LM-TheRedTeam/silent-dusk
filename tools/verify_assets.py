@@ -5,6 +5,12 @@ import json
 root = Path(__file__).resolve().parents[1]
 layout = {
 "characters/minh_atlas.png": (1024,640),
+"characters/minh_polished.png": (1024,896),
+"characters/walker_polished.png": (1024,384),
+"environment/lodging_corridor_hd.webp": (1600,540),
+"environment/rental_room_hd.webp": (1280,540),
+"environment/lodging_cart.png": (100,94),
+"lighting/contact_shadow.png": (80,24),
 "characters/minh_preview.png": (128,128),
 "environment/sky.png": (1600,540),
 "environment/far.png": (1800,540),

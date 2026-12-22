@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scripts/world/area.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world/interaction.gd" id="2"]
 [ext_resource type="Texture2D" path="res://assets/lighting/glow.png" id="3"]
-[ext_resource type="Texture2D" path="res://assets/environment/rental_room.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/environment/rental_room_hd.webp" id="4"]
 
 [ext_resource type="Texture2D" path="res://assets/environment/evidence_room.png" id="evidence"]
 
@@ -115,14 +115,14 @@ record_evidence = true
 
 [node name="LocalLight0" type="PointLight2D" parent="."]
 position = Vector2(520, 170)
-color = Color(0.55, 0.69, 0.82, 1)
-energy = 0.8
+color = Color(1, 0.79, 0.55, 1)
+energy = 0.26
 texture_scale = 2.4
 texture = ExtResource("3")
 
 [node name="LocalLight1" type="PointLight2D" parent="."]
 position = Vector2(810, 300)
 color = Color(1, 0.72, 0.41, 1)
-energy = 0.55
+energy = 0.32
 texture_scale = 1.0
 texture = ExtResource("3")

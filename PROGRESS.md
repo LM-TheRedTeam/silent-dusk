@@ -1,4 +1,4 @@
-# PROGRESS — 0.1.4 / 22-12-2026
+# PROGRESS — 0.1.5 / 22-12-2026
 Current gate: **Phase 0 migration + first Phase 1 Visual Prototype delivered for review. Phase 1 not accepted yet.**
 | System | State | Evidence / limitation |
 |---|---|---|
@@ -55,3 +55,12 @@ Current gate: **Phase 0 migration + first Phase 1 Visual Prototype delivered for
 - One adult infected in corridor, prototype Idle/Investigate/Chase/Search, nearby noise and frontal sight, crouched passage, limited chase range, contact damage and cooldown, defeat/restart. Position and last awareness retained during session; investigation/search simplified; no combat attacks, weapons, stealth occlusion or obstacle pathfinding. Avoidance is the intended opening approach.
 - Original procedural indoor/outdoor footstep/door cues; infected low nonverbal groan; not commercial-quality sound design. Art prototypes authored at same pixel density, QA preview. Phase 1 art review still open; small gameplay iteration explicitly requested, no broad expansion. No 5–7 minute timing claim or completed 30-minute Prologue; NPC encounters, truck, survival, full save, chapter ending, Windows build/real hardware remain pending.
 - QA: Godot 4.8 import and 65/65 smoke checks passed (opening control lock/release, area links, pickup uniqueness, inventory, crouch avoidance, detection, damage, bandage, remembered walker state, clue retention and foley initialization); 20 base raster dimensions, 10 sign textures, 101 paired translation keys verified. Actual Compatibility render in virtual software GPU captured, no ObjectDB leak warning in final run; no target Windows build/hardware performance claim. Visual polish and actual gamepad testing pending.
+
+
+## 0.1.5 — Visual & AI overhaul
+- Implemented: distinct HD Room 02/corridor textures, sunset lighting, dust, contact shadows and a low foreground cart with sight/light occlusion. Existing locations, story clues, pickups, and main menu retained.
+- Implemented: new player atlas 7 rows (including breathing crouch and damage reaction), locomotion phase preservation, acceleration and velocity-dependent animation cadence; infected idle/walk/attack. Animation remains prototype-quality; no full motion-captured sequence or player combat.
+- Implemented: six-state walker, real vision raycast, direction/range/crouch/flashlight detection, discrete sound events attenuated by cover, last-known location, pursuit/search and attack wind-up/recovery. Session memory extended; only one infected, no group behavior or obstacle navigation yet.
+- Tested: 72/72 Godot 4.8 headless checks, including cover occlusion, noise attenuation, last-known memory and dodge/hit timing; 26 raster dimensions, 10 sign textures, 101 localization pairs.
+- Partially implemented: commercial art consistency (Room 04/reception/street and wake animation still older pipeline), final animation/audio design, navigation and varied infected. Phase 1 gate still open. No claimed complete 30-minute chapter, Steam integration, target PC performance, Windows executable or real controller test.
+- Actual 960×540 Godot Compatibility render captured for all 11 existing preview views; Room 02 and corridor visually checked. Virtual software GPU, not a performance benchmark. Render-only harness emitted two ObjectDB leak warnings at exit (still to diagnose); headless gameplay smoke completed 72/72 without reported script errors. No Windows export performed.

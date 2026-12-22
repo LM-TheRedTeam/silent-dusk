@@ -20,3 +20,9 @@ SDInteraction exports record_evidence and thought_key. SDEvidenceLog stores stab
 
 ## 0.1.4 segment
 SDWakeSequence is a separate six-frame atlas; SDSession locks controls and shows original sprite on finish/skip. SDLocation contains reusable marker links and props. SDLodgingInventory records stable pickup IDs and item counts; collected markers are hidden and ignored on reentry; use_bandage consumes one and recovers 25/100 condition. SDWalker processes only active corridor, detection, pursuit and cooldown; previous position/awareness stored by session on room change; no navmesh/occlusion yet. Defeat offers full scene restart. SDLodgingFoley makes short original WAV cues at runtime; two step surfaces and door. No inventory/save disk persistence. UI localization in catalog.
+
+### 0.1.5 perception and presentation
+- SDWalker: Idle, Patrol, Investigate, Chase, Search, Attack. Physics ray on vision-only layer 4; low cover can conceal a crouched player, but crouching is not invisibility. Facing, distance, crouch and directed flashlight affect detection. Step/door sound events attenuate through cover. Awareness stores last known location, searches there, then returns to patrol. No real-time omniscient tracking when the target is not perceived.
+- Attack uses a 0.30 s telegraph and range/facing/LOS recheck, 0.70 s animation/recovery and additional cooldown. One stationary corridor actor; no navigation mesh, group communication, other infected classes, player weapon combat or cross-area pursuit.
+- World state remembers position, facing and last known location in session; pursuit becomes Search on area reload. No disk save yet.
+- Cover cart's layer 4 is not in player collision mask; actors pass behind it in side-view lane. LightOccluder2D interacts with flashlight shadows. Contact shadows and dust are independent visuals. Footstep events are emitted at distinct walk/run/crouch intervals through the existing procedural sound system.

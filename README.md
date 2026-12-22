@@ -1,14 +1,14 @@
 # SILENT DUSK
 **Hoàng Hôn Tĩnh Lặng** — *Survival has a price. Humanity has another.*
 
-Original Vietnamese post-apocalyptic side-scrolling survival horror. Commercial indie project targeting Windows and Steam, presently **0.1.4 Visual Prototype**, not a finished game. Lead project: LM — The Red Team.
+Original Vietnamese post-apocalyptic side-scrolling survival horror. Commercial indie project targeting Windows and Steam, presently **0.1.5 Visual & AI Prototype**, not a finished game. Lead project: LM — The Red Team.
 
 ![Actual Godot street preview](docs/previews/street.jpg)
 
 ## Chạy trên PC
 1. Cài **Godot 4.8 stable** bản Standard (GDScript), từ https://godotengine.org/download/.
 2. Clone hoặc tải ZIP của repository, giải nén. Trong Godot Project Manager chọn Import → `project.godot` ngay tại thư mục gốc; mở project rồi F5.
-3. Chọn Trò chơi mới. Minh tỉnh dậy trong phòng 02 (E bỏ qua hoạt ảnh), đi qua hành lang, phòng 04 và quầy lễ tân để ra phố. C đi khom khi gặp người nhiễm. I mở balo; Q dùng băng gạc nếu bị thương. Đọc điện thoại, phiếu sửa xe, biên nhận, thuốc, giấy giao hàng và báo/thông báo ngoài phố. J / Back mở Sổ ghi chép (chỉ lưu trong phiên). T dùng thử chu kỳ sáng/tối.
+3. Chọn Trò chơi mới. Minh tỉnh dậy trong phòng 02 (E bỏ qua hoạt ảnh), đi qua hành lang, phòng 04 và quầy lễ tân để ra phố. C đi khom và ẩn sau xe đẩy thấp khi gặp người nhiễm. Chạy gây tiếng động; nếu bị phát hiện, lùi khỏi cú vồ và thoát qua cửa. I mở balo; Q dùng băng gạc nếu bị thương. Đọc điện thoại, phiếu sửa xe, biên nhận, thuốc, giấy giao hàng và báo/thông báo ngoài phố. J / Back mở Sổ ghi chép (chỉ lưu trong phiên). T dùng thử chu kỳ sáng/tối.
 4. Menu **Tiếp tục / Tải trò chơi** chưa hoạt động vì chưa có gameplay save system.
 
 | Keyboard | Controller | Tác dụng |
@@ -32,7 +32,7 @@ godot --headless --path . --editor --import --quit
 godot --headless --path . res://tests/phase1_smoke.tscn
 godot --path . res://tests/render_preview.tscn
 ```
-Render test cần graphical display; lưu PNG trong `user://` hoặc thư mục môi trường `SD_PREVIEW_DIR`. Python + Pillow chỉ cần khi tái tạo/kiểm asset: `python tools/build_art.py` và `python tools/verify_assets.py`.
+Render test cần graphical display; lưu PNG trong `user://` hoặc thư mục môi trường `SD_PREVIEW_DIR`. Python + Pillow chỉ cần khi tái tạo/kiểm asset: `python tools/build_art.py`, `python tools/polish_actors.py` và `python tools/verify_assets.py`.
 Để xuất Windows: trong Godot cài Export Templates **đúng 4.8 stable**, Project → Export → Windows Prototype → Export Project. Hoặc:
 ```bash
 mkdir -p builds

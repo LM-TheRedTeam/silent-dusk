@@ -22,3 +22,8 @@ Dedicated original AI-assisted cinematic key art (not an in-world tile or copied
 
 ## 0.1.4 An Bình
 Native-size prototype corridor, small rented room, reception: numbered doors, barred sunset-lit windows, chipped plaster, plastic stools, food dome, tiled floor, wear, reception sign; no westernized architecture or fixed base. Side-view original adult wake/Walker poses. Texture and sprite quality still below final commercial HD pixel standard; animation and atmosphere require further artist pass, avoid claiming final art.
+
+### 0.1.5 — Visual & AI pass: An Bình
+- New unique 1600×540 corridor and 1280×540 Room 02 background textures: warm sunset, oxidized rails, peeling plaster, worn blue-green paint and reflective floral cement/ceramic tiles. Original layout is retained for gameplay interaction anchors.
+- Actor atlases stay 128×128 per cell; adult proportions, glasses, olive jacket, backpack, stride transitions, breathing crouch and a hit reaction. Infected's maintenance uniform, hunch and wind-up use distinct poses. Contact shadows ground both actors; subtle world-space dust in the corridor. Laundry cart is a foreground prop that actually blocks low line of sight, not a painted gameplay promise.
+- Backgrounds are AI-assisted prototype assets with human layout integration and review; detailed art still needs pixel-level continuity, Room 04/reception/street matching, animation cleanup and commercial approval. Do not label as final art.

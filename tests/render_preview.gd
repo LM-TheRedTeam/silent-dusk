@@ -41,7 +41,7 @@ func _capture() -> void:
 	get_viewport().get_texture().get_image().save_png(folder.path_join("prologue_journal.png"))
 	scene._toggle_journal()
 	scene.change_area_now(&"corridor", &"start")
-	scene.player.position = Vector2(835, 427)
+	scene.player.position = Vector2(760, 427)
 	scene.player.camera.reset_smoothing()
 	await RenderingServer.frame_post_draw
 	await RenderingServer.frame_post_draw

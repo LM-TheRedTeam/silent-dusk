@@ -45,7 +45,7 @@ func change_area_now(id: StringName, spawn: StringName) -> bool:
 	if not AREAS.has(id):
 		return false
 	if is_instance_valid(walker):
-		walker_memory = {"x": walker.position.x, "state": walker.state, "facing": walker.facing}
+		walker_memory = {"x": walker.position.x, "state": walker.state, "facing": walker.facing, "last_known": walker.last_known}
 	if is_instance_valid(area):
 		area_host.remove_child(area)
 		area.queue_free()
@@ -58,6 +58,7 @@ func change_area_now(id: StringName, spawn: StringName) -> bool:
 		if not walker_memory.is_empty():
 			walker.position.x = float(walker_memory["x"])
 			walker.facing = int(walker_memory["facing"])
+			walker.last_known = float(walker_memory.get("last_known", walker.position.x))
 			walker.state = SDWalker.State.IDLE if int(walker_memory["state"]) == SDWalker.State.IDLE else SDWalker.State.SEARCH
 		walker.struck.connect(_on_hit)
 		walker.spotted.connect(func() -> void: hud.flash_status(tr("DANGER_ALERT")))
@@ -189,12 +190,16 @@ func _toggle_journal() -> void:
 func _travel(destination: StringName, spawn: StringName) -> void:
 	voice.stop()
 	foley.open_door()
+	if is_instance_valid(walker):
+		walker.hear_noise(player.global_position, 160.0)
 	transitioning = true
 	player.input_enabled = false
 	var out: Tween = create_tween()
 	out.tween_property(hud.fade, "color:a", 1.0, 0.26)
 	await out.finished
 	change_area_now(destination, spawn)
+	if is_instance_valid(walker):
+		walker.hear_noise(player.global_position, 115.0)
 	var across: Tween = create_tween()
 	across.tween_property(hud.fade, "color:a", 0.0, 0.32)
 	await across.finished
@@ -249,13 +254,16 @@ func _finish_wake() -> void:
 func _physics_process(delta: float) -> void:
 	if paused or transitioning or waking or dead or hud.note_open or hud.bag.visible or hud.journal.visible:
 		return
-	foley.step(delta, absf(player.velocity.x), area.interior, Input.is_action_pressed("crouch"))
+	var crouched: bool = Input.is_action_pressed("crouch")
+	var step: bool = foley.step(delta, absf(player.velocity.x), area.interior, crouched)
 	if not is_instance_valid(walker):
 		return
 	if not warned and absf(player.global_position.x-walker.global_position.x) < 390.0:
 		warned = true
 		hud.flash_status(tr("DANGER_HINT"))
-	walker.tick(delta, player, Input.is_action_pressed("crouch"))
+	if step:
+		walker.hear_noise(player.global_position, 50.0 if crouched else (295.0 if absf(player.velocity.x) > 165.0 else 125.0))
+	walker.tick(delta, player, crouched)
 
 func _toggle_bag() -> void:
 	if hud.note_open:
@@ -287,6 +295,7 @@ func _on_hit() -> void:
 	if dead:
 		return
 	health = maxi(0, health - 25)
+	player.play_hurt()
 	hud.update_health(health)
 	player.sprite.modulate = Color(1.0, 0.43, 0.43)
 	var hit: Tween = create_tween()

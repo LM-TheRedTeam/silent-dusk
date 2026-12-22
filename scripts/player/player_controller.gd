@@ -6,7 +6,7 @@ const RUN_SPEED: float = 225.0
 const CROUCH_SPEED: float = 67.0
 const GRAVITY: float = 1250.0
 const FRAME_SIZE: Vector2i = Vector2i(128, 128)
-const ATLAS: Texture2D = preload("res://assets/characters/minh_atlas.png")
+const ATLAS: Texture2D = preload("res://assets/characters/minh_polished.png")
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var camera: Camera2D = $Camera2D
@@ -16,6 +16,7 @@ var input_enabled: bool = true
 var interacting: float = 0.0
 var flashlight_enabled: bool = false
 var look_ahead: float = 0.0
+var hurt_timer: float = 0.0
 
 func _ready() -> void:
 	var frames: SpriteFrames = SpriteFrames.new()
@@ -25,6 +26,13 @@ func _ready() -> void:
 	_add_animation(frames, &"run", 2, 8, 13.0, true)
 	_add_animation(frames, &"crouch", 3, 6, 7.0, true)
 	_add_animation(frames, &"interact", 4, 4, 9.0, false)
+	_add_animation(frames, &"crouch_idle", 5, 4, 3.0, true)
+	_add_animation(frames, &"hurt", 6, 6, 13.0, false)
+	var shadow: Sprite2D = Sprite2D.new()
+	shadow.texture = preload("res://assets/lighting/contact_shadow.png")
+	shadow.position = Vector2(0, -1)
+	shadow.z_index = -1
+	add_child(shadow)
 	sprite.sprite_frames = frames
 	sprite.play(&"idle")
 	_refresh_torch()
@@ -45,9 +53,10 @@ func _physics_process(delta: float) -> void:
 	var run: bool = input_enabled and Input.is_action_pressed("sprint") and not crouch
 	var speed: float = CROUCH_SPEED if crouch else (RUN_SPEED if run else WALK_SPEED)
 	interacting = maxf(0.0, interacting - delta)
-	if interacting > 0.0:
+	hurt_timer = maxf(0.0, hurt_timer - delta)
+	if interacting > 0.0 or hurt_timer > 0.0:
 		direction = 0.0
-	velocity.x = move_toward(velocity.x, direction * speed, 1050.0 * delta)
+	velocity.x = move_toward(velocity.x, direction * speed, (850.0 if direction != 0.0 else 1250.0) * delta)
 	if not is_on_floor():
 		velocity.y += GRAVITY * delta
 	else:
@@ -57,21 +66,36 @@ func _physics_process(delta: float) -> void:
 		facing = 1 if direction > 0 else -1
 	sprite.flip_h = facing < 0
 	_refresh_torch()
-	if interacting > 0.0:
+	if hurt_timer > 0.0:
+		_play(&"hurt")
+	elif interacting > 0.0:
 		_play(&"interact")
 	elif absf(velocity.x) > 8.0:
 		_play(&"crouch" if crouch else (&"run" if run else &"walk"))
 	elif crouch:
-		_play(&"crouch")
-		sprite.pause()
+		_play(&"crouch_idle")
 	else:
 		_play(&"idle")
+	sprite.speed_scale = clampf(absf(velocity.x) / speed, 0.45, 1.15) if sprite.animation in [&"walk", &"run", &"crouch"] else 1.0
 	look_ahead = lerpf(look_ahead, float(facing) * 65.0 if absf(velocity.x) > 12.0 else 0.0, minf(delta * 4.0, 1.0))
 	camera.offset.x = look_ahead
 
 func _play(name: StringName) -> void:
-	if sprite.animation != name or not sprite.is_playing():
+	if sprite.animation != name:
+		var gait: Array[StringName] = [&"walk", &"run", &"crouch"]
+		var phase: float = (sprite.frame + sprite.frame_progress) / sprite.sprite_frames.get_frame_count(sprite.animation)
+		var preserve: bool = sprite.animation in gait and name in gait
 		sprite.play(name)
+		if preserve:
+			var target: float = phase * sprite.sprite_frames.get_frame_count(name)
+			sprite.set_frame_and_progress(int(target), fposmod(target, 1.0))
+	elif not sprite.is_playing() and name not in [&"hurt", &"interact"]:
+		sprite.play(name)
+
+func play_hurt() -> void:
+	hurt_timer = 0.36
+	interacting = 0.0
+	sprite.play(&"hurt")
 
 func toggle_flashlight() -> void:
 	flashlight_enabled = not flashlight_enabled

@@ -36,10 +36,10 @@ func _make(duration: float, frequency: float, noise: float, creak: bool) -> Audi
 	result.data = data
 	return result
 
-func step(delta: float, speed: float, indoor: bool, crouched: bool) -> void:
+func step(delta: float, speed: float, indoor: bool, crouched: bool) -> bool:
 	if speed < 10.0:
 		elapsed = 0.0
-		return
+		return false
 	elapsed += delta
 	var interval: float = 0.56 if crouched else (0.27 if speed > 165.0 else 0.40)
 	if elapsed >= interval:
@@ -48,6 +48,8 @@ func step(delta: float, speed: float, indoor: bool, crouched: bool) -> void:
 		pitch_scale = rng.randf_range(0.9, 1.12)
 		volume_db = -30.0 if crouched else (-20.0 if speed > 165.0 else -24.0)
 		play()
+		return true
+	return false
 
 func open_door() -> void:
 	stream = door

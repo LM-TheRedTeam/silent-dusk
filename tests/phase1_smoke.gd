@@ -145,19 +145,43 @@ func _run() -> void:
 	session.interact_nearby()
 	await get_tree().create_timer(0.85).timeout
 	check(session.current_area_id == &"corridor", "Return from Room 04")
-	# Observe actual AI: quiet crouch keeps walker unaware; standing in front alerts it.
+	# Perception and timing: real ray occlusion, range, last-known target and dodging.
 	var infected: SDWalker = session.walker
-	session.player.position = Vector2(infected.position.x - 90, 427)
+	infected.position.x = 1030
+	infected.facing = -1
+	infected.state = SDWalker.State.IDLE
+	infected.state_time = 0.0
+	session.player.position = Vector2(810, 427)
 	session.player.velocity = Vector2.ZERO
 	Input.action_press("crouch")
-	await _frames(35)
-	check(infected.state == SDWalker.State.IDLE and session.health == 100, "Quiet crouch avoids first infected")
+	await _frames(2)
+	check(not infected.can_see(session.player, true), "Crouch behind cart occludes vision")
+	check(infected.can_see(session.player, false), "Standing above cart is visible")
+	check(not infected.hear_noise(session.player.global_position, 50.0), "Quiet footsteps out of hearing range")
+	check(infected.hear_noise(session.player.global_position, 440.0), "Loud noise travels through attenuating cover")
+	check(infected.state == SDWalker.State.INVESTIGATE and absf(infected.last_known - 810.0) < 1.0, "Investigation records sound position")
+	session.player.position = Vector2(680, 427)
+	await _frames(12)
+	check(absf(infected.last_known - 810.0) < 1.0, "Unseen player does not update remembered position")
 	Input.action_release("crouch")
-	await _frames(55)
-	check(infected.state == SDWalker.State.CHASE, "Standing in detection range alerts walker")
-	session.player.position.x = infected.position.x - 10
-	await _frames(8)
-	check(session.health == 75, "Walker contact deals damage with cooldown")
+	infected.position.x = 1030
+	infected.facing = -1
+	session.player.position = Vector2(945, 427)
+	await _frames(38)
+	check(infected.state in [SDWalker.State.CHASE, SDWalker.State.ATTACK], "Standing in frontal range alerts walker")
+	session.player.position.x = infected.position.x - 18
+	infected.cooldown = 0.0
+	await _frames(4)
+	check(infected.state == SDWalker.State.ATTACK and session.health == 100, "Attack has a readable wind-up")
+	session.player.position.x = infected.position.x - 95
+	await _frames(22)
+	check(session.health == 100, "Retreat during wind-up avoids damage")
+	await _frames(32)
+	infected.cooldown = 0.0
+	infected.facing = -1
+	session.player.position.x = infected.position.x - 18
+	await _frames(25)
+	check(session.health == 75, "Committed attack damages only in reach")
 	session._use_bandage()
 	check(session.health == 100 and session.inventory.count(&"BANDAGE") == 0, "Bandage restores condition and is consumed")
 	session.player.position = Vector2(1423, 427)
@@ -166,7 +190,7 @@ func _run() -> void:
 	session.interact_nearby()
 	await get_tree().create_timer(0.85).timeout
 	check(session.current_area_id == &"reception", "Corridor connects to reception")
-	check(not session.walker_memory.is_empty() and int(session.walker_memory["state"]) == SDWalker.State.CHASE, "Walker state remembered when leaving")
+	check(not session.walker_memory.is_empty() and int(session.walker_memory["state"]) in [SDWalker.State.CHASE, SDWalker.State.ATTACK, SDWalker.State.SEARCH], "Walker state remembered when leaving")
 	session.player.position = Vector2(490, 427)
 	await _frames(2)
 	session.interact_nearby()

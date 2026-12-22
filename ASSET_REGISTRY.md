@@ -39,3 +39,15 @@ All original source-built prototype art, no third-party game assets. Generator t
 - assets/characters/minh_wake.png 768×128 — 6 original pose cells; final cell reuses own Minh atlas. walker_atlas.png 1024×128 — 8 original infected walk cells.
 - evidence_room overlay regenerated to avoid duplicate water/receipt.
 - SDLodgingFoley: original procedural step (indoor/road) and door cues; infected groan derives from own synthesized vocal asset. Prototype review required.
+
+### New 0.1.5 assets
+| Asset | Dimensions | Source / status |
+|---|---:|---|
+| `environment/lodging_corridor_hd.webp` | 1600×540 | Original AI-assisted illustration generated from project corridor layout; prototype, commercial rights/quality/Steam AI disclosure review pending |
+| `environment/rental_room_hd.webp` | 1280×540 | Original AI-assisted illustration generated from project Room 02 layout; same review pending |
+| `characters/minh_polished.png` | 1024×896 | Original scripted pixel art derived from project's own adult actor drawing, 7 state rows; prototype |
+| `characters/walker_polished.png` | 1024×384 | Original scripted pixel art, 3 state rows; prototype |
+| `environment/lodging_cart.png` | 100×94 | Original scripted pixel art, foreground sight cover; prototype |
+| `lighting/contact_shadow.png` | 80×24 | Original procedural alpha mask; prototype |
+
+Reproduce authored sprites/cart/shadow with `python tools/polish_actors.py`; backgrounds are separately authored and not overwritten by generators. All legacy art retained.
